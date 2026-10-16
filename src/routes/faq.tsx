@@ -1,0 +1,38 @@
+import { createFileRoute } from "@tanstack/react-router";
+import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
+import { PageHero, Section, CTA } from "@/components/site";
+import { meta } from "@/lib/site";
+
+export const Route = createFileRoute("/faq")({
+  head: () => meta("FAQ — Embeddly Hardware Internship", "Answers about duration, venue, seats and what you receive in the Embeddly hardware internship."),
+  component: Faq,
+});
+
+const faqs = [
+  ["How long is the program?", "Approximately two weeks."],
+  ["When does it start?", "The proposed start is late November 2026. The exact date will be confirmed to registered students."],
+  ["Is it online or offline?", "Offline, hands-on learning."],
+  ["Where is it held?", "Sai Foundation, Sona College of Technology, Salem, Tamil Nadu."],
+  ["How many seats are there?", "The first batch is limited to 18 students."],
+  ["What do I receive?", "A 30+ electronics component kit, mentor guidance and an internship certificate."],
+  ["How do I register?", "Use any \"Register & Pay\" button on this site to complete registration through our secure Razorpay page."],
+] as const;
+
+function Faq() {
+  return (
+    <>
+      <PageHero eyebrow="FAQ" title="Questions, answered." />
+      <Section>
+        <Accordion type="single" collapsible className="max-w-3xl">
+          {faqs.map(([q, a]) => (
+            <AccordionItem key={q} value={q}>
+              <AccordionTrigger className="text-left text-lg">{q}</AccordionTrigger>
+              <AccordionContent className="text-muted-foreground">{a}</AccordionContent>
+            </AccordionItem>
+          ))}
+        </Accordion>
+      </Section>
+      <CTA />
+    </>
+  );
+}
