@@ -16,7 +16,7 @@ const faqs = [
   ["How many seats are there?", "The first batch is limited to 18 students."],
   ["What do I receive?", "A 30+ electronics component kit, mentor guidance and an internship certificate."],
   ["How do I register?", "Use any \"Register & Pay\" button on this site to complete registration through our secure Razorpay page."],
-];
+] as const;
 
 function Faq() {
   return (
