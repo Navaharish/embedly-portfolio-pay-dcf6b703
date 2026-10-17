@@ -114,6 +114,11 @@
   box-shadow: var(--glow);
 }
 
+/* Light chip so the dark-purple Embeddly wordmark stays on-brand on dark surfaces */
+@utility logo-chip {
+  background-color: oklch(0.98 0.005 270);
+}
+
 @keyframes fade-up {
   from { opacity: 0; transform: translateY(16px); }
   to { opacity: 1; transform: none; }
