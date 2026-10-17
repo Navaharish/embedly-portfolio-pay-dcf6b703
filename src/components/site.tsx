@@ -51,6 +51,7 @@ export function Header() {
           {NAV.map((n) => (
             <Link key={n.to} to={n.to} onClick={() => setOpen(false)} className="text-muted-foreground">{n.label}</Link>
           ))}
+          <AccountMenu />
           <RegisterButton>Apply Now</RegisterButton>
         </nav>
       )}
