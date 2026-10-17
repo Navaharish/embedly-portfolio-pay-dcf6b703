@@ -28,7 +28,7 @@ export function AccountMenu() {
   }
 
   const name =
-    (user.user_metadata?.full_name as string | undefined)?.trim() ||
+    (user.user_metadata?.["full_name"] as string | undefined)?.trim() ||
     user.email?.split("@")[0] ||
     "Your account";
 

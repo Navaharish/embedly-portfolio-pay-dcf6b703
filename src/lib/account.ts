@@ -24,7 +24,8 @@ export function sanitizeRedirect(raw: string | null | undefined): AppPath | null
     return null;
   }
 
-  pathname = pathname.split("?")[0].split("#")[0];
+  const [cleanPath = ""] = pathname.split(/[?#]/);
+  pathname = cleanPath;
 
   const navMatch = NAV.find((item) => item.to === pathname);
   if (navMatch) return navMatch.to;
