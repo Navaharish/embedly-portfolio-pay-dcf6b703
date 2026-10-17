@@ -18,12 +18,6 @@ const facts: { n?: number; suffix?: string; text?: string; label: string }[] = [
   { text: "Offline", label: "Hands-on mode" },
 ];
 
-const trainerStats = [
-  { icon: Rocket, n: 7, suffix: "+", label: "Years in hardware" },
-  { icon: Satellite, text: "World Record", label: "Smallest wooden femto satellite" },
-  { icon: Award, text: "NASA", label: "Scientist for a Day 2020–21" },
-];
-
 function Index() {
   return (
     <>
