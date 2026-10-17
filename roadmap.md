@@ -1,7 +1,7 @@
 # Roadmap
 
 - [ ] Add student login and payment tracking — awaiting profile preferences and Razorpay access details
-- [ ] Review SEO and present findings without changing the website
+- [x] Review SEO and present findings without changing the website
 
 - [x] Plan and obtain approval for a logo-purple, complementary-colour redesign without gradients or glows
 - [x] Apply the approved redesign across all pages while preserving information and links
