@@ -62,111 +62,50 @@
 }
 
 :root {
-  --radius: 0.75rem;
-  --background: oklch(0.17 0.04 265);
-  --foreground: oklch(0.97 0.01 250);
-  --card: oklch(0.21 0.045 265);
-  --card-foreground: oklch(0.97 0.01 250);
-  --popover: oklch(0.21 0.045 265);
-  --popover-foreground: oklch(0.97 0.01 250);
-  --primary: oklch(0.68 0.16 245);
-  --primary-foreground: oklch(0.15 0.04 265);
-  --secondary: oklch(0.25 0.05 265);
-  --secondary-foreground: oklch(0.97 0.01 250);
-  --muted: oklch(0.24 0.04 265);
-  --muted-foreground: oklch(0.72 0.03 255);
-  --accent: oklch(0.28 0.06 260);
-  --accent-foreground: oklch(0.97 0.01 250);
-  --destructive: oklch(0.65 0.2 25);
-  --destructive-foreground: oklch(0.98 0 0);
-  --border: oklch(1 0 0 / 10%);
-  --input: oklch(1 0 0 / 14%);
-  --ring: oklch(0.68 0.16 245);
-  --chart-1: oklch(0.68 0.16 245);
-  --chart-2: oklch(0.7 0.12 200);
-  --chart-3: oklch(0.6 0.1 280);
-  --chart-4: oklch(0.8 0.1 90);
-  --chart-5: oklch(0.7 0.15 30);
-  --sidebar: oklch(0.21 0.045 265);
-  --sidebar-foreground: oklch(0.97 0.01 250);
-  --sidebar-primary: oklch(0.68 0.16 245);
-  --sidebar-primary-foreground: oklch(0.15 0.04 265);
-  --sidebar-accent: oklch(0.28 0.06 260);
-  --sidebar-accent-foreground: oklch(0.97 0.01 250);
-  --sidebar-border: oklch(1 0 0 / 10%);
-  --sidebar-ring: oklch(0.68 0.16 245);
-  /* Embeddly logo purple (#261059) lifted for dark surfaces */
-  --brand: oklch(0.66 0.19 292);
-  --brand-deep: oklch(0.26 0.13 285);
-  --gradient-brand: linear-gradient(120deg, var(--primary), var(--brand));
-  --glow: 0 0 40px -10px color-mix(in oklab, var(--primary) 60%, transparent);
+  --radius: 0.5rem;
+  --background: oklch(1 0 0);
+  --foreground: oklch(0.255 0.016 302);
+  --card: oklch(1 0 0);
+  --card-foreground: var(--foreground);
+  --popover: var(--background);
+  --popover-foreground: var(--foreground);
+  --primary: oklch(0.26 0.119 293);
+  --primary-foreground: oklch(1 0 0);
+  --secondary: oklch(0.558 0.08 121);
+  --secondary-foreground: oklch(1 0 0);
+  --muted: oklch(0.97 0.003 286);
+  --muted-foreground: oklch(0.47 0.015 300);
+  --accent: oklch(0.955 0.013 295);
+  --accent-foreground: var(--primary);
+  --destructive: oklch(0.55 0.19 25);
+  --destructive-foreground: oklch(1 0 0);
+  --border: oklch(0.89 0.007 295);
+  --input: var(--border);
+  --ring: var(--primary);
+  --chart-1: var(--primary);
+  --chart-2: var(--secondary);
+  --chart-3: oklch(0.65 0.05 295);
+  --chart-4: oklch(0.75 0.06 120);
+  --chart-5: oklch(0.5 0.02 300);
+  --sidebar: var(--muted);
+  --sidebar-foreground: var(--foreground);
+  --sidebar-primary: var(--primary);
+  --sidebar-primary-foreground: var(--primary-foreground);
+  --sidebar-accent: var(--accent);
+  --sidebar-accent-foreground: var(--primary);
+  --sidebar-border: var(--border);
+  --sidebar-ring: var(--ring);
+  --hero-overlay: oklch(0.22 0.08 293 / 76%);
+  --hero-foreground: oklch(1 0 0);
+  --hero-muted: oklch(0.91 0.01 295);
 }
 
 @theme inline {
-  --color-brand: var(--brand);
-  --color-brand-deep: var(--brand-deep);
+  --color-hero-overlay: var(--hero-overlay);
+  --color-hero-foreground: var(--hero-foreground);
+  --color-hero-muted: var(--hero-muted);
   --font-display: "Space Grotesk", sans-serif;
   --font-sans: "DM Sans", sans-serif;
-}
-
-@utility circuit-bg {
-  background-image:
-    linear-gradient(color-mix(in oklab, var(--primary) 7%, transparent) 1px, transparent 1px),
-    linear-gradient(90deg, color-mix(in oklab, var(--primary) 7%, transparent) 1px, transparent 1px);
-  background-size: 48px 48px;
-}
-
-@utility shadow-glow {
-  box-shadow: var(--glow);
-}
-
-/* Light chip so the dark-purple Embeddly wordmark stays on-brand on dark surfaces */
-@utility logo-chip {
-  background-color: oklch(0.98 0.005 270);
-}
-
-@keyframes fade-up {
-  from { opacity: 0; transform: translateY(16px); }
-  to { opacity: 1; transform: none; }
-}
-@utility animate-fade-up {
-  animation: fade-up 0.7s ease-out both;
-}
-
-@utility text-gradient-brand {
-  background-image: var(--gradient-brand);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
-}
-
-@keyframes float-glow {
-  0%, 100% { transform: translateY(0); opacity: 0.7; }
-  50% { transform: translateY(-12px); opacity: 1; }
-}
-@utility animate-float-glow {
-  animation: float-glow 6s ease-in-out infinite;
-}
-
-@keyframes pulse-glow {
-  0%, 100% { box-shadow: 0 0 0 0 color-mix(in oklab, var(--brand) 55%, transparent); }
-  70% { box-shadow: 0 0 0 14px transparent; }
-}
-@utility btn-brand {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.5rem;
-  border-radius: 9999px;
-  padding: 0.8rem 1.6rem;
-  font-size: 0.875rem;
-  font-weight: 600;
-  color: var(--color-primary-foreground);
-  background-image: var(--gradient-brand);
-  animation: pulse-glow 2.8s ease-out infinite;
-  transition: transform 0.2s ease, filter 0.2s ease;
-}
-@media (prefers-reduced-motion: reduce) {
-  .btn-brand { animation: none; }
 }
 
 @layer base {
@@ -181,6 +120,10 @@
   }
   h1, h2, h3, h4 {
     font-family: var(--font-display);
-    letter-spacing: -0.02em;
+    letter-spacing: 0;
   }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
 }

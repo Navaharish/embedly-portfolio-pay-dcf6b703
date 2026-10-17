@@ -8,3 +8,6 @@
 > Commits you push to the connected branch sync back to Lovable and show up in
 > the editor, so keep the branch in a working state.
 <!-- LOVABLE:END -->
+
+- Define website colours through semantic tokens in `src/styles.css`, and use shared Button variants for calls to action; this keeps the visual system consistent across all pages.
+- Keep the reusable trainer profile in a shared component used by Home and Training Program; this keeps credentials and profile navigation identical in both places.

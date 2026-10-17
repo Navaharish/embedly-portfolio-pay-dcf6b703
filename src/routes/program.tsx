@@ -31,7 +31,7 @@ function Program() {
         A practical, mentor-guided learning experience for students interested in electronics and hardware development.
       </PageHero>
       <Section>
-        <div className="grid gap-px overflow-hidden rounded-2xl border border-border bg-border md:grid-cols-2">
+        <div className="grid gap-px overflow-hidden rounded-lg border border-border bg-border md:grid-cols-2">
           {details.map(([I, k, v]) => (
             <div key={k} className="flex gap-4 bg-card p-6">
               <I className="mt-1 h-5 w-5 shrink-0 text-primary" />
@@ -48,7 +48,7 @@ function Program() {
         <h2 className="text-3xl font-bold md:text-4xl">From Components to Working Prototypes</h2>
         <div className="mt-10 grid gap-6 md:grid-cols-2">
           {learn.map(([t, d], i) => (
-            <div key={t} className="rounded-xl border border-border bg-card p-7 transition-colors hover:border-primary/50">
+            <div key={t} className="rounded-lg border border-border bg-card p-7 transition-colors hover:border-primary/50">
               <span className="font-display text-sm text-primary">0{i + 1}</span>
               <h3 className="mt-3 text-xl font-semibold">{t}</h3>
               <p className="mt-2 text-muted-foreground">{d}</p>
@@ -60,7 +60,7 @@ function Program() {
           {[[Package, "30+ electronics component kit"], [GraduationCap, "Mentor guidance"], [Award, "Internship certificate"]].map(([I, t]) => {
             const Icon = I as typeof Package;
             return (
-              <div key={t as string} className="flex items-center gap-3 rounded-xl border border-border bg-card p-5">
+              <div key={t as string} className="flex items-center gap-3 rounded-lg border border-border bg-card p-5">
                 <Icon className="h-5 w-5 text-primary" /> {t as string}
               </div>
             );
