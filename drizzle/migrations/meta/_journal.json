@@ -1,5 +1,13 @@
 {
   "version": "7",
   "dialect": "postgresql",
-  "entries": []
+  "entries": [
+    {
+      "idx": 0,
+      "version": "7",
+      "when": 1792199291794,
+      "tag": "0000_add_accounts_and_payments",
+      "breakpoints": true
+    }
+  ]
 }
