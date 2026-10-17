@@ -36,7 +36,7 @@ function Contact() {
             <h3 className="mt-4 text-lg font-semibold">Email</h3>
             <p className="mt-1 text-sm text-muted-foreground">{CONTACT_EMAIL}</p>
           </a>
-          <a href={`tel:${CONTACT_PHONES[0].replace(/\s/g, "")}`} className="rounded-xl border border-border bg-card p-6">
+          <a href={CONTACT_TEL} className="rounded-xl border border-border bg-card p-6">
             <Phone className="h-6 w-6 text-primary" />
             <h3 className="mt-4 text-lg font-semibold">Phone</h3>
             <p className="mt-1 text-sm text-muted-foreground">{CONTACT_PHONES.join(" / ")}</p>
