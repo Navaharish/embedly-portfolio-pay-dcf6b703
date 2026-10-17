@@ -1,5 +1,5 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { Cpu, CircuitBoard, Wrench, MapPin, CalendarDays } from "locide-placeholder";
+import { Cpu, CircuitBoard, Wrench, MapPin, CalendarDays } from "lucide-react";
 import { CountUp } from "@/components/count-up";
 import hero from "@/assets/hero-pcb.jpg";
 import { RegisterButton, Section, CTA } from "@/components/site";
