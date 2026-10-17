@@ -19,9 +19,10 @@ export function RegisterButton({ children = "Register & Pay", variant = "solid" 
 
 export function Logo() {
   return (
-    <Link to="/" className="flex items-center gap-2 font-display text-xl font-bold">
-      <span className="grid h-8 w-8 place-items-center rounded-md border border-primary/50 text-primary">E</span>
-      Embeddly
+    <Link to="/" aria-label="Embeddly home" className="flex items-center">
+      <span className="logo-chip rounded-lg px-2.5 py-1.5">
+        <img src={embeddlyLogo.url} alt="Embeddly" className="block h-6 w-auto" />
+      </span>
     </Link>
   );
 }
@@ -62,8 +63,15 @@ export function Footer() {
       <div className="mx-auto flex max-w-6xl flex-col gap-6 px-5 py-10 md:flex-row md:items-center md:justify-between">
         <div>
           <Logo />
-          <p className="mt-2 text-sm text-muted-foreground">Learn by Building. Build by Doing.</p>
-          <p className="text-sm text-muted-foreground">An initiative by Squaroots Technology LLP.</p>
+          <p className="mt-3 text-sm text-muted-foreground">Learn by Building. Build by Doing.</p>
+          <div className="mt-3 flex items-center gap-3">
+            <img src={squarootsLogo.url} alt="Squaroots" className="h-8 w-auto rounded-md" />
+            <span className="text-sm text-muted-foreground">An initiative by Squaroots Technology LLP.</span>
+          </div>
+          <div className="mt-3 space-y-1 text-sm text-muted-foreground">
+            <p><a href={`mailto:${CONTACT_EMAIL}`} className="hover:text-foreground">{CONTACT_EMAIL}</a></p>
+            <p>{CONTACT_PHONES.join(" / ")}</p>
+          </div>
         </div>
         <div className="flex gap-6 text-sm text-muted-foreground">
           <a href={LINKEDIN_URL} target="_blank" rel="noopener noreferrer" className="hover:text-foreground">LinkedIn</a>
