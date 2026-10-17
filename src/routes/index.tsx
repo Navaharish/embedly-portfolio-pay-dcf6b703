@@ -11,7 +11,7 @@ export const Route = createFileRoute("/")({
 
 const facts = [
   ["2 weeks", "Approx. duration"],
-  ["18", "Seats only"],
+  ["24", "Seats only"],
   ["30+", "Component kit"],
   ["Offline", "Hands-on mode"],
 ];
