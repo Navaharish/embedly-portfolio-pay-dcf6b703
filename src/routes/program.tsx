@@ -5,6 +5,7 @@ import { TrainerProfile } from "@/components/trainer-profile";
 import { meta } from "@/lib/site";
 
 export const Route = createFileRoute("/program")({
+  staticData: { sitemap: true },
   head: () => meta("Hardware Internship Training Program — Embeddly", "Two-week offline, mentor-guided hardware internship in Salem: electronics, PCB design and fabrication, prototyping."),
   component: Program,
 });
