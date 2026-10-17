@@ -15,6 +15,7 @@ import { Route as ContactRouteImport } from './routes/contact'
 import { Route as ExperienceRouteImport } from './routes/experience'
 import { Route as FaqRouteImport } from './routes/faq'
 import { Route as ProgramRouteImport } from './routes/program'
+import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
 import { Route as TrainerRouteImport } from './routes/trainer'
 
 const IndexRoute = IndexRouteImport.update({
@@ -47,6 +48,11 @@ const ProgramRoute = ProgramRouteImport.update({
   path: '/program',
   getParentRoute: () => rootRouteImport,
 } as any)
+const SitemapDotxmlRoute = SitemapDotxmlRouteImport.update({
+  id: '/sitemap.xml',
+  path: '/sitemap.xml',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const TrainerRoute = TrainerRouteImport.update({
   id: '/trainer',
   path: '/trainer',
@@ -60,6 +66,7 @@ export interface FileRoutesByFullPath {
   '/experience': typeof ExperienceRoute
   '/faq': typeof FaqRoute
   '/program': typeof ProgramRoute
+  '/sitemap.xml': typeof SitemapDotxmlRoute
   '/trainer': typeof TrainerRoute
 }
 export interface FileRoutesByTo {
@@ -69,6 +76,7 @@ export interface FileRoutesByTo {
   '/experience': typeof ExperienceRoute
   '/faq': typeof FaqRoute
   '/program': typeof ProgramRoute
+  '/sitemap.xml': typeof SitemapDotxmlRoute
   '/trainer': typeof TrainerRoute
 }
 export interface FileRoutesById {
@@ -79,6 +87,7 @@ export interface FileRoutesById {
   '/experience': typeof ExperienceRoute
   '/faq': typeof FaqRoute
   '/program': typeof ProgramRoute
+  '/sitemap.xml': typeof SitemapDotxmlRoute
   '/trainer': typeof TrainerRoute
 }
 export interface FileRouteTypes {
@@ -90,6 +99,7 @@ export interface FileRouteTypes {
     | '/experience'
     | '/faq'
     | '/program'
+    | '/sitemap.xml'
     | '/trainer'
   fileRoutesByTo: FileRoutesByTo
   to:
@@ -99,6 +109,7 @@ export interface FileRouteTypes {
     | '/experience'
     | '/faq'
     | '/program'
+    | '/sitemap.xml'
     | '/trainer'
   id:
     | '__root__'
@@ -108,6 +119,7 @@ export interface FileRouteTypes {
     | '/experience'
     | '/faq'
     | '/program'
+    | '/sitemap.xml'
     | '/trainer'
   fileRoutesById: FileRoutesById
 }
@@ -118,6 +130,7 @@ export interface RootRouteChildren {
   ExperienceRoute: typeof ExperienceRoute
   FaqRoute: typeof FaqRoute
   ProgramRoute: typeof ProgramRoute
+  SitemapDotxmlRoute: typeof SitemapDotxmlRoute
   TrainerRoute: typeof TrainerRoute
 }
 
@@ -165,6 +178,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ProgramRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/sitemap.xml': {
+      id: '/sitemap.xml'
+      path: '/sitemap.xml'
+      fullPath: '/sitemap.xml'
+      preLoaderRoute: typeof SitemapDotxmlRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/trainer': {
       id: '/trainer'
       path: '/trainer'
@@ -182,6 +202,7 @@ const rootRouteChildren: RootRouteChildren = {
   ExperienceRoute: ExperienceRoute,
   FaqRoute: FaqRoute,
   ProgramRoute: ProgramRoute,
+  SitemapDotxmlRoute: SitemapDotxmlRoute,
   TrainerRoute: TrainerRoute,
 }
 export const routeTree = rootRouteImport
