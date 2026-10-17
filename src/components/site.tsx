@@ -5,6 +5,7 @@ import { NAV, RAZORPAY_URL, LINKEDIN_URL, CONTACT_EMAIL, CONTACT_PHONES } from "
 import embeddlyLogo from "@/assets/embeddly-logo.png.asset.json";
 import squarootsLogo from "@/assets/squaroots-logo.png.asset.json";
 import { Button } from "@/components/ui/button";
+import { AccountMenu } from "@/components/account-menu";
 
 export function RegisterButton({ children = "Register & Pay", variant = "solid" }: { children?: ReactNode; variant?: "solid" | "ghost" }) {
   return (
@@ -37,7 +38,10 @@ export function Header() {
             </Link>
           ))}
         </nav>
-        <div className="hidden lg:block"><RegisterButton>Apply Now</RegisterButton></div>
+        <div className="hidden items-center gap-3 lg:flex">
+          <AccountMenu />
+          <RegisterButton>Apply Now</RegisterButton>
+        </div>
         <Button variant="ghost" size="icon" className="lg:hidden" onClick={() => setOpen(!open)} aria-label="Menu" aria-expanded={open} aria-controls="mobile-navigation">
           {open ? <X /> : <Menu />}
         </Button>
@@ -47,6 +51,7 @@ export function Header() {
           {NAV.map((n) => (
             <Link key={n.to} to={n.to} onClick={() => setOpen(false)} className="text-muted-foreground">{n.label}</Link>
           ))}
+          <AccountMenu />
           <RegisterButton>Apply Now</RegisterButton>
         </nav>
       )}

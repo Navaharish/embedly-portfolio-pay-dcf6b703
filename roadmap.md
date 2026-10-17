@@ -1,6 +1,7 @@
 # Roadmap
 
-- [ ] Add student login and payment tracking — awaiting profile preferences and Razorpay access details
+- [x] Add student login and payment tracking — accounts, account page, seat reservation and payment confirmation wired end to end
+- [ ] Connect automatic payment confirmation — needs the Razorpay webhook secret from the account that owns the payment link
 - [x] Review SEO and present findings without changing the website
 
 - [x] Plan and obtain approval for a logo-purple, complementary-colour redesign without gradients or glows
