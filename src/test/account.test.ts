@@ -61,7 +61,7 @@ describe("Post-sign-in redirects", () => {
   it("only allows pages this site serves", () => {
     expect(sanitizeRedirect("/dashboard")).toBe("/dashboard");
     expect(sanitizeRedirect("/program")).toBe("/program");
-    expect(sanitizeRedirect("http://localhost:8080/faq?x=1")).toBe("/faq");
+    expect(sanitizeRedirect(`${window.location.origin}/faq?x=1`)).toBe("/faq");
   });
 
   it("rejects off-site and malformed targets", () => {
