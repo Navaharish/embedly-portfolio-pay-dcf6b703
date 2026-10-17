@@ -104,8 +104,8 @@
   --color-hero-overlay: var(--hero-overlay);
   --color-hero-foreground: var(--hero-foreground);
   --color-hero-muted: var(--hero-muted);
-  --font-display: "Space Grotesk", sans-serif;
-  --font-sans: "DM Sans", sans-serif;
+  --font-display: "Chillax", sans-serif;
+  --font-sans: "Chillax", sans-serif;
 }
 
 @layer base {
@@ -120,6 +120,7 @@
   }
   h1, h2, h3, h4 {
     font-family: var(--font-display);
+    font-weight: 600 !important;
     letter-spacing: 0;
   }
 }
