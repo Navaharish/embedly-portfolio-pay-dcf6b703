@@ -12,3 +12,4 @@
 - Define website colours through semantic tokens in `src/styles.css`, and use shared Button variants for calls to action; this keeps the visual system consistent across all pages.
 - Keep the reusable trainer profile in a shared component used by Home and Training Program; this keeps credentials and profile navigation identical in both places.
 - Derive sitemap URLs from the router using required staticData.sitemap decisions; exclude private subtrees and omit lastmod without authoritative page-specific timestamps so discovery stays accurate as routes change.
+- Keep scroll navigation in a shared component using IntersectionObserver and an accessible modal, with CSS-sized rings; this avoids scroll polling and preserves keyboard focus and mobile sizing.

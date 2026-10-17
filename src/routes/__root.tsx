@@ -14,6 +14,7 @@ import appCss from "../styles.css?url";
 import { reportLovableError } from "../lib/lovable-error-reporting";
 import { Header, Footer } from "../components/site";
 import { startSessionSync, subscribeSession } from "../lib/session";
+import { ScrollNavigation } from "../components/scroll-navigation";
 
 function NotFoundComponent() {
   return (
@@ -136,6 +137,7 @@ function RootComponent() {
         <Outlet />
       </main>
       <Footer />
+      <ScrollNavigation />
     </QueryClientProvider>
   );
 }

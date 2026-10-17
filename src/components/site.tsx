@@ -28,7 +28,7 @@ export function Logo() {
 export function Header() {
   const [open, setOpen] = useState(false);
   return (
-    <header className="sticky top-0 z-50 border-b border-border bg-background">
+    <header className="relative z-40 border-b border-border bg-background">
       <div className="mx-auto flex max-w-6xl items-center justify-between px-5 py-4">
         <Logo />
         <nav className="hidden items-center gap-6 lg:flex">
