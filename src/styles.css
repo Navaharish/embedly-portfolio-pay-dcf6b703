@@ -148,6 +148,27 @@
   animation: float-glow 6s ease-in-out infinite;
 }
 
+@keyframes pulse-glow {
+  0%, 100% { box-shadow: 0 0 0 0 color-mix(in oklab, var(--brand) 55%, transparent); }
+  70% { box-shadow: 0 0 0 14px transparent; }
+}
+@utility btn-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  border-radius: 9999px;
+  padding: 0.8rem 1.6rem;
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--color-primary-foreground);
+  background-image: var(--gradient-brand);
+  animation: pulse-glow 2.8s ease-out infinite;
+  transition: transform 0.2s ease, filter 0.2s ease;
+}
+@media (prefers-reduced-motion: reduce) {
+  .btn-brand { animation: none; }
+}
+
 @layer base {
   * {
     border-color: var(--color-border);

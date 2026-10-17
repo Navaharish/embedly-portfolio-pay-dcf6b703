@@ -1,10 +1,10 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { Cpu, CircuitBoard, Wrench, MapPin, CalendarDays, Award, Rocket, Satellite } from "lucide-react";
-import trainer from "@/assets/trainer.png.asset.json";
+import { Cpu, CircuitBoard, Wrench, MapPin, CalendarDays } from "lucide-react";
 import { CountUp } from "@/components/count-up";
 import hero from "@/assets/hero-pcb.jpg";
 import { RegisterButton, Section, CTA } from "@/components/site";
-import { meta, LINKEDIN_URL } from "@/lib/site";
+import { TrainerProfile } from "@/components/trainer-profile";
+import { meta } from "@/lib/site";
 
 export const Route = createFileRoute("/")({
   head: () => meta("Embeddly — Learn Hardware by Building It", "Hands-on electronics, embedded systems and PCB design internship training by Embeddly, an initiative of Squaroots Technology LLP."),
@@ -16,12 +16,6 @@ const facts: { n?: number; suffix?: string; text?: string; label: string }[] = [
   { n: 24, label: "Seats only" },
   { n: 30, suffix: "+", label: "Component kit" },
   { text: "Offline", label: "Hands-on mode" },
-];
-
-const trainerStats = [
-  { icon: Rocket, n: 7, suffix: "+", label: "Years in hardware" },
-  { icon: Satellite, text: "World Record", label: "Smallest wooden femto satellite" },
-  { icon: Award, text: "NASA", label: "Scientist for a Day 2020–21" },
 ];
 
 function Index() {
@@ -59,33 +53,7 @@ function Index() {
       </Section>
 
       <Section className="pt-0">
-        <div className="relative overflow-hidden rounded-2xl border border-border bg-card p-8 md:p-12">
-          <div className="pointer-events-none absolute -left-24 -top-24 h-72 w-72 animate-float-glow rounded-full bg-brand/25 blur-3xl" />
-          <div className="relative grid items-center gap-10 md:grid-cols-[280px_1fr]">
-            <div className="relative">
-              <div className="absolute -inset-1 rounded-2xl bg-[image:var(--gradient-brand)] opacity-70 blur-sm" />
-              <img src={trainer.url} alt="Akshay V, Embeddly trainer" className="relative aspect-square w-full rounded-2xl object-cover" />
-            </div>
-            <div>
-              <p className="text-xs font-semibold uppercase tracking-[0.2em] text-brand">Meet your trainer</p>
-              <h2 className="mt-3 text-4xl font-bold">Akshay V</h2>
-              <p className="mt-2 text-muted-foreground">Co-founder, Squaroots Technology LLP · Kalam's World Record holder for the world's smallest & lightest wooden femto-category satellite.</p>
-              <div className="mt-8 grid gap-4 sm:grid-cols-3">
-                {trainerStats.map(({ icon: I, n, suffix, text, label }) => (
-                  <div key={label} className="rounded-xl border border-border bg-background/60 p-4">
-                    <I className="h-5 w-5 text-brand" />
-                    <div className="mt-3 font-display text-2xl font-bold">{n !== undefined ? <CountUp to={n} suffix={suffix} /> : text}</div>
-                    <div className="mt-1 text-xs text-muted-foreground">{label}</div>
-                  </div>
-                ))}
-              </div>
-              <div className="mt-8 flex flex-wrap gap-6 text-sm">
-                <Link to="/trainer" className="text-primary hover:underline">Full profile & achievements →</Link>
-                <a href={LINKEDIN_URL} target="_blank" rel="noopener noreferrer" className="text-brand hover:underline">LinkedIn →</a>
-              </div>
-            </div>
-          </div>
-        </div>
+        <TrainerProfile />
       </Section>
 
       <Section className="pt-0">
