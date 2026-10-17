@@ -1,5 +1,7 @@
 export const RAZORPAY_URL = "https://rzp.io/rzp/embeddly";
 export const LINKEDIN_URL = "https://www.linkedin.com/in/akshay-venkatesan";
+export const CONTACT_EMAIL = "admin@squaroots.com";
+export const CONTACT_PHONES = ["+91 82480 74812", "+91 91502 55738"];
 
 export const NAV = [
   { to: "/", label: "Home" },

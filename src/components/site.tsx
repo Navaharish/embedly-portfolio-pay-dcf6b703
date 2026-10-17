@@ -1,7 +1,9 @@
 import { Link } from "@tanstack/react-router";
 import { useState, type ReactNode } from "react";
 import { Menu, X, ArrowUpRight } from "lucide-react";
-import { NAV, RAZORPAY_URL, LINKEDIN_URL } from "@/lib/site";
+import { NAV, RAZORPAY_URL, LINKEDIN_URL, CONTACT_EMAIL, CONTACT_PHONES } from "@/lib/site";
+import embeddlyLogo from "@/assets/embeddly-logo.png.asset.json";
+import squarootsLogo from "@/assets/squaroots-logo.png.asset.json";
 
 export function RegisterButton({ children = "Register & Pay", variant = "solid" }: { children?: ReactNode; variant?: "solid" | "ghost" }) {
   const base = "inline-flex items-center gap-2 rounded-full px-6 py-3 text-sm font-semibold transition-all";
