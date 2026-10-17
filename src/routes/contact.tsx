@@ -1,7 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { MapPin, Linkedin, CreditCard, Mail, Phone } from "lucide-react";
 import { PageHero, Section, RegisterButton } from "@/components/site";
-import { meta, LINKEDIN_URL, RAZORPAY_URL, CONTACT_EMAIL, CONTACT_PHONES } from "@/lib/site";
+import { meta, LINKEDIN_URL, RAZORPAY_URL, CONTACT_EMAIL, CONTACT_PHONES, CONTACT_TEL } from "@/lib/site";
 
 export const Route = createFileRoute("/contact")({
   head: () => meta("Contact & Register — Embeddly", "Register and pay for the Embeddly Hardware Internship Training Program securely via Razorpay."),
