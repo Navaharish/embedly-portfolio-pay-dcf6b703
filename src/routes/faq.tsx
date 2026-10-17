@@ -13,7 +13,7 @@ const faqs = [
   ["When does it start?", "The proposed start is late November 2026. The exact date will be confirmed to registered students."],
   ["Is it online or offline?", "Offline, hands-on learning."],
   ["Where is it held?", "Sai Foundation, Sona College of Technology, Salem, Tamil Nadu."],
-  ["How many seats are there?", "The first batch is limited to 18 students."],
+  ["How many seats are there?", "The first batch is limited to 24 students."],
   ["What do I receive?", "A 30+ electronics component kit, mentor guidance and an internship certificate."],
   ["How do I register?", "Use any \"Register & Pay\" button on this site to complete registration through our secure Razorpay page."],
 ] as const;

@@ -95,10 +95,16 @@
   --sidebar-accent-foreground: oklch(0.97 0.01 250);
   --sidebar-border: oklch(1 0 0 / 10%);
   --sidebar-ring: oklch(0.68 0.16 245);
+  /* Embeddly logo purple (#261059) lifted for dark surfaces */
+  --brand: oklch(0.66 0.19 292);
+  --brand-deep: oklch(0.26 0.13 285);
+  --gradient-brand: linear-gradient(120deg, var(--primary), var(--brand));
   --glow: 0 0 40px -10px color-mix(in oklab, var(--primary) 60%, transparent);
 }
 
 @theme inline {
+  --color-brand: var(--brand);
+  --color-brand-deep: var(--brand-deep);
   --font-display: "Space Grotesk", sans-serif;
   --font-sans: "DM Sans", sans-serif;
 }
@@ -125,6 +131,21 @@
 }
 @utility animate-fade-up {
   animation: fade-up 0.7s ease-out both;
+}
+
+@utility text-gradient-brand {
+  background-image: var(--gradient-brand);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+@keyframes float-glow {
+  0%, 100% { transform: translateY(0); opacity: 0.7; }
+  50% { transform: translateY(-12px); opacity: 1; }
+}
+@utility animate-float-glow {
+  animation: float-glow 6s ease-in-out infinite;
 }
 
 @layer base {
