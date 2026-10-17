@@ -23,7 +23,7 @@ const facts: { n?: number; suffix?: string; text?: string; label: string }[] = [
 function Index() {
   return (
     <>
-      <section className="relative overflow-hidden border-b border-border">
+      <section data-navigation-intro className="relative overflow-hidden border-b border-border">
         <img src={hero} alt="Soldering a circuit board" width={1600} height={1104} className="absolute inset-0 h-full w-full object-cover" />
         <div className="absolute inset-0 bg-hero-overlay" />
         <div className="relative mx-auto max-w-6xl px-5 py-12 md:py-24 text-hero-foreground">
