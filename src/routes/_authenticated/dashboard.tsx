@@ -1,3 +1,4 @@
+import { useState } from "react";
 import { createFileRoute } from "@tanstack/react-router";
 import { useSuspenseQuery } from "@tanstack/react-query";
 import { useServerFn } from "@tanstack/react-start";
@@ -250,5 +251,3 @@ function DetailsCard({ profile }: { profile: AccountSnapshot["profile"] }) {
     </section>
   );
 }
-
-import { useState } from "react";
