@@ -1,9 +1,11 @@
 import { useEffect, useState } from "react";
 import { Link, useLocation } from "@tanstack/react-router";
 import * as Dialog from "@radix-ui/react-dialog";
-import { Target, X } from "lucide-react";
+import { X } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { NAV } from "@/lib/site";
+
+const MENU_ITEMS = [...NAV].reverse();
 
 export function ScrollNavigation() {
   const pathname = useLocation({ select: (location) => location.pathname });
@@ -38,7 +40,13 @@ export function ScrollNavigation() {
           tabIndex={visible ? 0 : -1}
           aria-hidden={!visible}
         >
-          <Target aria-hidden="true" />
+          <svg viewBox="0 0 120 120" aria-hidden="true" className="scroll-menu-bullseye">
+            <circle cx="60" cy="60" r="50" />
+            <circle cx="60" cy="60" r="40" />
+            <circle cx="60" cy="60" r="30" />
+            <circle cx="60" cy="60" r="20" />
+            <circle cx="60" cy="60" r="10" />
+          </svg>
         </Button>
       </Dialog.Trigger>
       <Dialog.Portal>
@@ -46,10 +54,10 @@ export function ScrollNavigation() {
         <Dialog.Content className="scroll-menu-panel" aria-describedby={undefined}>
           <Dialog.Title className="sr-only">Embeddly navigation</Dialog.Title>
           <nav aria-label="Circular navigation" className="scroll-menu-rings">
-            {[...NAV].reverse().map((item, index) => (
+            {MENU_ITEMS.map((item, index) => (
               <Button asChild variant="ghost" key={item.to} className="scroll-menu-ring" data-ring={NAV.length - index}>
-                <Link to={item.to} onClick={() => setOpen(false)} aria-current={pathname === item.to ? "page" : undefined}>
-                  <span className="scroll-menu-label">{item.label}</span>
+                <Link to={item.to} onClick={() => setOpen(false)} aria-label={item.label} aria-current={pathname === item.to ? "page" : undefined}>
+                  <span className="scroll-menu-label">{item.to === "/program" ? "Program" : item.to === "/experience" ? "Experience" : item.label}</span>
                 </Link>
               </Button>
             ))}

@@ -1,6 +1,7 @@
 # Roadmap
 
 - [ ] Adapt the supplied circular navigation with a smaller scroll-only trigger and verify navigation on desktop and mobile
+- [ ] Match the supplied bullseye reference more closely, including the alternating rings and opening interaction
 
 - [x] Add student login and payment tracking — accounts, account page, seat reservation and payment confirmation wired end to end
 - [ ] Connect automatic payment confirmation — needs the Razorpay webhook secret from the account that owns the payment link
