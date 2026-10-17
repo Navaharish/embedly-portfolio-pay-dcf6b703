@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { createFileRoute } from "@tanstack/react-router";
-import { useSuspenseQuery } from "@tanstack/react-query";
+import { useQueryClient, useSuspenseQuery } from "@tanstack/react-query";
 import { useServerFn } from "@tanstack/react-start";
 import { CheckCircle2, Clock, Loader2, XCircle } from "lucide-react";
 
@@ -121,6 +121,7 @@ function EnrollmentCard({
 }) {
   const seat = enrollments.find((entry) => entry.seat_number != null)?.seat_number;
   const reserve = useServerFn(reserveSeat);
+  const queryClient = useQueryClient();
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
@@ -129,6 +130,7 @@ function EnrollmentCard({
     setError(null);
     try {
       await reserve();
+      await queryClient.invalidateQueries({ queryKey: ["account"] });
     } catch (err) {
       setError(err instanceof Error ? err.message : "Could not save your place.");
     } finally {
@@ -184,6 +186,7 @@ function EnrollmentCard({
 
 function DetailsCard({ profile }: { profile: AccountSnapshot["profile"] }) {
   const save = useServerFn(updateProfile);
+  const queryClient = useQueryClient();
   const [fullName, setFullName] = useState(profile.full_name ?? "");
   const [phone, setPhone] = useState(profile.phone ?? "");
   const [busy, setBusy] = useState(false);
@@ -197,6 +200,7 @@ function DetailsCard({ profile }: { profile: AccountSnapshot["profile"] }) {
     setSaved(false);
     try {
       await save({ data: { full_name: fullName, phone } });
+      await queryClient.invalidateQueries({ queryKey: ["account"] });
       setSaved(true);
     } catch (err) {
       setError(err instanceof Error ? err.message : "Could not save your details.");
