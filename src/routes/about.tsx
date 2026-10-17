@@ -18,13 +18,13 @@ function About() {
             <p>Embeddly is a hands-on technical learning initiative by Squaroots Technology LLP. Our focus is to help students develop practical engineering skills through electronics, embedded systems, PCB development, and guided hardware projects.</p>
             <p>We believe students understand technology better when they experiment, build circuits, test ideas, troubleshoot failures, and turn concepts into working prototypes.</p>
           </div>
-          <img src={pcb.url} alt="PCB layout design" loading="lazy" className="rounded-2xl border border-border" />
+          <img src={pcb.url} alt="PCB layout design" loading="lazy" className="rounded-lg border border-border" />
         </div>
       </Section>
       <Section className="pt-0">
         <div className="grid gap-6 md:grid-cols-3">
           {["Learn by Doing", "Build Real Hardware", "Develop Practical Engineering Skills"].map((t, i) => (
-            <div key={t} className="rounded-xl border border-border bg-card p-6">
+            <div key={t} className="rounded-lg border border-border bg-card p-6">
               <span className="font-display text-sm text-primary">0{i + 1}</span>
               <h3 className="mt-3 text-xl font-semibold">{t}</h3>
             </div>
