@@ -104,8 +104,8 @@
   --color-hero-overlay: var(--hero-overlay);
   --color-hero-foreground: var(--hero-foreground);
   --color-hero-muted: var(--hero-muted);
-  --font-display: "Chillax", sans-serif;
-  --font-sans: "Chillax", sans-serif;
+  --font-display: "Poppins", sans-serif;
+  --font-sans: "Poppins", sans-serif;
 }
 
 @layer base {
