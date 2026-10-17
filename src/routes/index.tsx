@@ -25,9 +25,9 @@ function Index() {
       <section className="relative overflow-hidden border-b border-border">
         <img src={hero} alt="Soldering a circuit board" width={1600} height={1104} className="absolute inset-0 h-full w-full object-cover" />
         <div className="absolute inset-0 bg-hero-overlay" />
-        <div className="relative mx-auto max-w-6xl px-5 py-20 md:py-24 text-hero-foreground">
+        <div className="relative mx-auto max-w-6xl px-5 py-12 md:py-24 text-hero-foreground">
           <p className="text-sm font-semibold text-hero-muted">Learn by Building. Build by Doing.</p>
-          <h1 className="mt-5 max-w-3xl text-5xl font-bold leading-[1.05] md:text-7xl">Learn Hardware by <span>Building It.</span></h1>
+          <h1 className="mt-5 max-w-3xl text-4xl font-bold leading-[1.05] md:text-7xl">Learn Hardware by <span>Building It.</span></h1>
           <p className="mt-6 max-w-xl text-lg text-hero-muted">Get hands-on experience in electronics, embedded systems, PCB design, and hardware prototyping through Embeddly's practical internship training program.</p>
           <div className="mt-10 flex flex-wrap gap-4">
             <RegisterButton>Register Your Interest</RegisterButton>
