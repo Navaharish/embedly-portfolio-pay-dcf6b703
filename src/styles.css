@@ -4,6 +4,17 @@
 
 @custom-variant dark (&:is(.dark *));
 
+/* Regular (400) is the uploaded Exo-Regular.ttf, served from the CDN.
+   Heavier weights come from the same Exo family via the <link> in __root.tsx. */
+@font-face {
+  font-family: "Exo";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("/__l5e/assets-v1/c662e9e0-69fc-4dde-93ab-6bf5153e94ff/Exo-Regular.ttf")
+    format("truetype");
+}
+
 /*
  * Design system definition.
  *
@@ -104,8 +115,8 @@
   --color-hero-overlay: var(--hero-overlay);
   --color-hero-foreground: var(--hero-foreground);
   --color-hero-muted: var(--hero-muted);
-  --font-display: "Poppins", sans-serif;
-  --font-sans: "Poppins", sans-serif;
+  --font-display: "Exo", sans-serif;
+  --font-sans: "Exo", sans-serif;
 }
 
 @layer base {
