@@ -1,6 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { Clock, CalendarDays, Hand, MapPin, Users, Package, GraduationCap, Award } from "lucide-react";
 import { PageHero, Section, CTA, RegisterButton } from "@/components/site";
+import { TrainerProfile } from "@/components/trainer-profile";
 import { meta } from "@/lib/site";
 
 export const Route = createFileRoute("/program")({
