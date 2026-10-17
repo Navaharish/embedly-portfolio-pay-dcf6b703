@@ -9,6 +9,7 @@ import { PageHero, Section, CTA } from "@/components/site";
 import { meta, LINKEDIN_URL } from "@/lib/site";
 
 export const Route = createFileRoute("/trainer")({
+  staticData: { sitemap: true },
   head: () => meta("Trainer Akshay V — Embeddly", "Meet Akshay V, co-founder of Squaroots Technology LLP and world record holder for the smallest, lightest wooden femto-category satellite."),
   component: Trainer,
 });

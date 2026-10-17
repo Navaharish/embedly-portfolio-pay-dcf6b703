@@ -4,6 +4,7 @@ import { PageHero, Section, RegisterButton } from "@/components/site";
 import { meta, LINKEDIN_URL, RAZORPAY_URL, CONTACT_EMAIL, CONTACT_PHONES, CONTACT_TEL } from "@/lib/site";
 
 export const Route = createFileRoute("/contact")({
+  staticData: { sitemap: true },
   head: () => meta("Contact & Register — Embeddly", "Register and pay for the Embeddly Hardware Internship Training Program securely via Razorpay."),
   component: Contact,
 });

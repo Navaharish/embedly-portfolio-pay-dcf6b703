@@ -4,6 +4,7 @@ import { PageHero, Section, CTA } from "@/components/site";
 import { meta } from "@/lib/site";
 
 export const Route = createFileRoute("/faq")({
+  staticData: { sitemap: true },
   head: () => meta("FAQ — Embeddly Hardware Internship", "Answers about duration, venue, seats and what you receive in the Embeddly hardware internship."),
   component: Faq,
 });
