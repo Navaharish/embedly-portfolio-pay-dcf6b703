@@ -32,9 +32,11 @@ export function TrainerProfile({ eyebrow = "Meet your trainer" }: { eyebrow?: st
               </div>
             ))}
           </div>
-          <div className="mt-8 flex flex-wrap gap-6 text-sm">
-            <Link to="/trainer" className="text-primary hover:underline">Full profile & achievements →</Link>
-            <a href={LINKEDIN_URL} target="_blank" rel="noopener noreferrer" className="text-brand hover:underline">LinkedIn →</a>
+          <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-3">
+            <Link to="/trainer" className="btn-brand hover:-translate-y-0.5 hover:brightness-110">
+              Full profile & achievements <ArrowUpRight className="h-4 w-4" />
+            </Link>
+            <a href={LINKEDIN_URL} target="_blank" rel="noopener noreferrer" className="text-sm text-brand hover:underline">LinkedIn →</a>
           </div>
         </div>
       </div>
