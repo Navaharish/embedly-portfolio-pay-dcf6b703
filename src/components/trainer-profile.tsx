@@ -1,5 +1,5 @@
 import { Link } from "@tanstack/react-router";
-import { Award, Rocket, Satellite } from "lucide-react";
+import { ArrowUpRight, Award, Rocket, Satellite } from "lucide-react";
 import trainer from "@/assets/trainer.png.asset.json";
 import { CountUp } from "@/components/count-up";
 import { LINKEDIN_URL } from "@/lib/site";
