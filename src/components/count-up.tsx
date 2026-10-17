@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 
-export function CountUp({ to, suffix = "", duration = 1400 }: { to: number; suffix?: string; duration?: number }) {
+export function CountUp({ to, suffix = "", duration = 1400 }: { to: number; suffix?: string | undefined; duration?: number }) {
   const [n, setN] = useState(0);
   const ref = useRef<HTMLSpanElement>(null);
   useEffect(() => {
