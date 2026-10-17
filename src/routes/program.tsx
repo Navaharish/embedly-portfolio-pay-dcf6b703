@@ -13,7 +13,7 @@ const details = [
   [CalendarDays, "Start date", "Late November 2026 (proposed)"],
   [Hand, "Mode", "Offline, hands-on learning"],
   [MapPin, "Venue", "Sai Foundation, Sona College of Technology, Salem, Tamil Nadu"],
-  [Users, "Batch capacity", "18 students only"],
+  [Users, "Batch capacity", "24 students only"],
 ] as const;
 
 const learn = [

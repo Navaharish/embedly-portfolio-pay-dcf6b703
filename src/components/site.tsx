@@ -104,7 +104,7 @@ export function CTA() {
     <Section>
       <div className="circuit-bg rounded-2xl border border-primary/30 bg-card p-10 text-center md:p-16">
         <h2 className="text-3xl font-bold md:text-4xl">Ready to build real hardware?</h2>
-        <p className="mx-auto mt-3 max-w-xl text-muted-foreground">Only 18 seats in the first batch. Secure your place in the Hardware Internship Training Program.</p>
+        <p className="mx-auto mt-3 max-w-xl text-muted-foreground">Only 24 seats in the first batch. Secure your place in the Hardware Internship Training Program.</p>
         <div className="mt-8 flex justify-center"><RegisterButton /></div>
       </div>
     </Section>

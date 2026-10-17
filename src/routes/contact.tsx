@@ -12,7 +12,7 @@ function Contact() {
   return (
     <>
       <PageHero eyebrow="Contact & register" title="Secure your seat.">
-        Registration and payment are handled securely through Razorpay. Only 18 seats in the first batch.
+        Registration and payment are handled securely through Razorpay. Only 24 seats in the first batch.
       </PageHero>
       <Section>
         <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
