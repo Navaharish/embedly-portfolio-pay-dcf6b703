@@ -15,7 +15,7 @@ import "@lovable.dev/cloud-auth-js/styles.css";
 export const Route = createFileRoute("/auth")({
   staticData: { sitemap: false },
   validateSearch: (search: Record<string, unknown>): { redirect?: string } =>
-    typeof search.redirect === "string" ? { redirect: search.redirect } : {},
+    typeof search["redirect"] === "string" ? { redirect: search["redirect"] } : {},
   head: () =>
     meta(
       "Sign in — Embeddly",

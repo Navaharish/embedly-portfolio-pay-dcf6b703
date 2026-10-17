@@ -26,28 +26,28 @@ async function handleWebhook(request: Request) {
     return json({ received: false, reason: "invalid_signature" }, 401);
   }
 
-  let event: Record<string, any>;
+  let event: unknown;
   try {
     event = JSON.parse(rawBody);
   } catch {
     return json({ received: false, reason: "unparseable_body" }, 400);
   }
 
-  const eventType: string = typeof event.event === "string" ? event.event : "";
-  const payload = (event.payload ?? {}) as Record<string, any>;
-  const link = (payload.payment_link?.entity ?? {}) as Record<string, any>;
-  const payment = (payload.payment?.entity ?? {}) as Record<string, any>;
-  const refund = (payload.refund?.entity ?? {}) as Record<string, any>;
+  const eventType = text(event, "event") ?? "";
+  const link = path(event, "payload", "payment_link", "entity");
+  const payment = path(event, "payload", "payment", "entity");
+  const refund = path(event, "payload", "refund", "entity");
 
   const expectedLinkId = process.env["RAZORPAY_PAYMENT_LINK_ID"];
-  if (expectedLinkId && typeof link.id === "string" && link.id !== expectedLinkId) {
+  const linkId = text(link, "id");
+  if (expectedLinkId && linkId && linkId !== expectedLinkId) {
     return json({ received: true, ignored: "other_payment_link" });
   }
 
   const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
 
   if (eventType === "refund.processed" || eventType === "refund.created") {
-    const paymentId = asString(refund.payment_id) ?? asString(payment.id);
+    const paymentId = text(refund, "payment_id") ?? text(payment, "id");
     if (!paymentId) return json({ received: true, ignored: "no_payment_reference" });
 
     const { data: existing } = await supabaseAdmin
@@ -74,20 +74,20 @@ async function handleWebhook(request: Request) {
     return json({ received: true, refunded: true });
   }
 
-  const paymentId = asString(payment.id) ?? asString(link.last_payment_id);
+  const paymentId = text(payment, "id") ?? text(link, "last_payment_id");
   const email = normalizeEmail(
-    asString(link.customer_details?.email) ??
-      asString(link.prefill?.email) ??
-      asString(payload.order?.entity?.customer_details?.email) ??
-      asString(payment.email),
+    text(link, "customer_details", "email") ??
+      text(link, "prefill", "email") ??
+      text(path(event, "payload", "order", "entity"), "customer_details", "email") ??
+      text(payment, "email"),
   );
 
   if (!paymentId || !email) {
     return json({ received: true, ignored: "missing_payment_or_email" });
   }
 
-  // Only a verified account email can claim a payment — a stranger typing
-  // someone else's address into the checkout form must not unlock a seat.
+  // Only an account whose email was confirmed by the auth provider can claim a
+  // payment, so typing someone else's address at checkout cannot unlock a seat.
   const { data: profile } = await supabaseAdmin
     .from("profiles")
     .select("id, email")
@@ -98,8 +98,9 @@ async function handleWebhook(request: Request) {
     return json({ received: true, matched: false, reason: "no_account_for_email" });
   }
 
-  const amountPaise = asNumber(payment.amount) ?? asNumber(link.amount_paid) ?? asNumber(link.amount);
-  const status = asString(payment.status) ?? "captured";
+  const amountPaise =
+    number(payment, "amount") ?? number(link, "amount_paid") ?? number(link, "amount");
+  const status = text(payment, "status") ?? "captured";
 
   const { error: paymentError } = await supabaseAdmin
     .from("payments")
@@ -107,11 +108,11 @@ async function handleWebhook(request: Request) {
       {
         user_id: profile.id,
         razorpay_payment_id: paymentId,
-        razorpay_order_id: asString(payment.order_id) ?? asString(link.order_id) ?? null,
-        razorpay_payment_link_id: asString(link.id) ?? null,
+        razorpay_order_id: text(payment, "order_id") ?? text(link, "order_id") ?? null,
+        razorpay_payment_link_id: linkId ?? null,
         amount_paise: amountPaise,
-        currency: asString(payment.currency) ?? asString(link.currency) ?? "INR",
-        method: asString(payment.method) ?? null,
+        currency: text(payment, "currency") ?? text(link, "currency") ?? "INR",
+        method: text(payment, "method") ?? null,
         status,
         paid_at: new Date().toISOString(),
       },
@@ -126,7 +127,12 @@ async function handleWebhook(request: Request) {
     await supabaseAdmin
       .from("enrollments")
       .upsert(
-        { user_id: profile.id, course: COURSE_NAME, status: "confirmed", updated_at: new Date().toISOString() },
+        {
+          user_id: profile.id,
+          course: COURSE_NAME,
+          status: "confirmed",
+          updated_at: new Date().toISOString(),
+        },
         { onConflict: "user_id,course" },
       );
   }
@@ -146,7 +152,9 @@ async function signatureMatches(rawBody: string, secret: string, signature: stri
     ["sign"],
   );
   const digest = await crypto.subtle.sign("HMAC", key, encoder.encode(rawBody));
-  const expected = [...new Uint8Array(digest)].map((byte) => byte.toString(16).padStart(2, "0")).join("");
+  const expected = [...new Uint8Array(digest)]
+    .map((byte) => byte.toString(16).padStart(2, "0"))
+    .join("");
 
   if (expected.length !== signature.length) return false;
 
@@ -157,16 +165,29 @@ async function signatureMatches(rawBody: string, secret: string, signature: stri
   return difference === 0;
 }
 
-function normalizeEmail(value: string | null) {
-  return value ? value.trim().toLowerCase() : null;
+function path(source: unknown, ...keys: string[]): unknown {
+  let current = source;
+  for (const key of keys) current = field(current, key);
+  return current;
 }
 
-function asString(value: unknown): string | null {
+function field(source: unknown, key: string): unknown {
+  if (typeof source !== "object" || source === null) return undefined;
+  return (source as Record<string, unknown>)[key];
+}
+
+function text(source: unknown, ...keys: string[]): string | null {
+  const value = path(source, ...keys);
   return typeof value === "string" && value.trim() ? value.trim() : null;
 }
 
-function asNumber(value: unknown): number | null {
+function number(source: unknown, ...keys: string[]): number | null {
+  const value = path(source, ...keys);
   return typeof value === "number" && Number.isFinite(value) ? Math.round(value) : null;
+}
+
+function normalizeEmail(value: string | null) {
+  return value ? value.trim().toLowerCase() : null;
 }
 
 function json(body: unknown, status = 200) {
