@@ -15,6 +15,9 @@ export const NAV = [
   { to: "/contact", label: "Contact" },
 ] as const;
 
+export const SITE_URL = "https://embeddly.in";
+export const OG_IMAGE_URL = `${SITE_URL}/og-image.png`;
+
 export function meta(title: string, description: string) {
   return {
     meta: [
@@ -23,7 +26,9 @@ export function meta(title: string, description: string) {
       { property: "og:title", content: title },
       { property: "og:description", content: description },
       { property: "og:type", content: "website" },
+      { property: "og:image", content: OG_IMAGE_URL },
       { name: "twitter:card", content: "summary_large_image" },
+      { name: "twitter:image", content: OG_IMAGE_URL },
     ],
   };
 }
