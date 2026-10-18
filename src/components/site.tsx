@@ -1,16 +1,16 @@
 import { Link } from "@tanstack/react-router";
 import { useState, type ReactNode } from "react";
 import { Menu, X, ArrowUpRight } from "lucide-react";
-import { NAV, RAZORPAY_URL, LINKEDIN_URL, CONTACT_EMAIL, CONTACT_PHONES } from "@/lib/site";
+import { NAV, REGISTRATION_URL, LINKEDIN_URL, CONTACT_EMAIL, CONTACT_PHONES } from "@/lib/site";
 import embeddlyLogo from "@/assets/embeddly-logo.png.asset.json";
 import squarootsLogo from "@/assets/squaroots-logo.png.asset.json";
 import { Button } from "@/components/ui/button";
 import { AccountMenu } from "@/components/account-menu";
 
-export function RegisterButton({ children = "Register & Pay", variant = "solid" }: { children?: ReactNode; variant?: "solid" | "ghost" }) {
+export function RegisterButton({ children = "Register Your Interest", variant = "solid" }: { children?: ReactNode; variant?: "solid" | "ghost" }) {
   return (
     <Button asChild variant={variant === "solid" ? "default" : "outline"} size="lg" className="h-auto min-h-12 whitespace-normal text-center font-semibold">
-    <a href={RAZORPAY_URL} target="_blank" rel="noopener noreferrer">
+    <a href={REGISTRATION_URL} target="_blank" rel="noopener noreferrer">
       {children} <ArrowUpRight className="h-4 w-4" />
     </a>
     </Button>
@@ -40,7 +40,7 @@ export function Header() {
         </nav>
         <div className="hidden items-center gap-3 lg:flex">
           <AccountMenu />
-          <RegisterButton>Apply Now</RegisterButton>
+          <RegisterButton>Register Your Interest</RegisterButton>
         </div>
         <Button variant="ghost" size="icon" className="lg:hidden" onClick={() => setOpen(!open)} aria-label="Menu" aria-expanded={open} aria-controls="mobile-navigation">
           {open ? <X /> : <Menu />}
@@ -52,7 +52,7 @@ export function Header() {
             <Link key={n.to} to={n.to} onClick={() => setOpen(false)} className="text-muted-foreground">{n.label}</Link>
           ))}
           <AccountMenu />
-          <RegisterButton>Apply Now</RegisterButton>
+          <RegisterButton>Register Your Interest</RegisterButton>
         </nav>
       )}
     </header>
@@ -77,7 +77,7 @@ export function Footer() {
         </div>
         <div className="flex flex-wrap gap-x-6 gap-y-3 text-sm text-muted-foreground">
           <a href={LINKEDIN_URL} target="_blank" rel="noopener noreferrer" className="hover:text-foreground">LinkedIn</a>
-          <a href={RAZORPAY_URL} target="_blank" rel="noopener noreferrer" className="hover:text-foreground">Register</a>
+          <a href={REGISTRATION_URL} target="_blank" rel="noopener noreferrer" className="hover:text-foreground">Register</a>
           <span>© 2026 Squaroots Technology LLP</span>
         </div>
       </div>

@@ -16,7 +16,7 @@ const faqs = [
   ["Where is it held?", "Sai Foundation, Sona College of Technology, Salem, Tamil Nadu."],
   ["How many seats are there?", "The first batch is limited to 24 students."],
   ["What do I receive?", "A 30+ electronics component kit, mentor guidance and an internship certificate."],
-  ["How do I register?", "Use any \"Register & Pay\" button on this site to complete registration through our secure Razorpay page."],
+  ["How do I register?", "Use any \"Register Your Interest\" button on this site to fill our registration form — we'll get back to you with the next steps."],
 ] as const;
 
 function Faq() {

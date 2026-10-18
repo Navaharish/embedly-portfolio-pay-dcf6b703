@@ -22,7 +22,7 @@ import {
   type AccountSnapshot,
 } from "@/lib/account.functions";
 import { accountQueryOptions } from "@/lib/account-queries";
-import { meta, RAZORPAY_URL } from "@/lib/site";
+import { meta, REGISTRATION_URL } from "@/lib/site";
 
 export const Route = createFileRoute("/_authenticated/dashboard")({
   staticData: { sitemap: false },
@@ -102,7 +102,7 @@ function PaymentCard({
             Once your payment on the registration link goes through, it appears here automatically.
           </p>
           <div className="mt-5">
-            <RegisterButton>Register &amp; Pay</RegisterButton>
+            <RegisterButton>Register Your Interest</RegisterButton>
           </div>
         </>
       )}
@@ -243,12 +243,12 @@ function DetailsCard({ profile }: { profile: AccountSnapshot["profile"] }) {
           {saved && <span className="text-sm text-primary">Saved</span>}
           {error && <span className="text-sm text-destructive">{error}</span>}
           <a
-            href={RAZORPAY_URL}
+            href={REGISTRATION_URL}
             target="_blank"
             rel="noopener noreferrer"
             className="text-sm text-muted-foreground underline-offset-4 hover:text-foreground hover:underline"
           >
-            Open payment link
+            Open registration form
           </a>
         </div>
       </form>
