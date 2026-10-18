@@ -102,7 +102,7 @@ function PaymentCard({
             Once your payment on the registration link goes through, it appears here automatically.
           </p>
           <div className="mt-5">
-            <RegisterButton>Register &amp; Pay</RegisterButton>
+            <RegisterButton>Register Your Interest</RegisterButton>
           </div>
         </>
       )}
