@@ -77,7 +77,7 @@ export function Footer() {
         </div>
         <div className="flex flex-wrap gap-x-6 gap-y-3 text-sm text-muted-foreground">
           <a href={LINKEDIN_URL} target="_blank" rel="noopener noreferrer" className="hover:text-foreground">LinkedIn</a>
-          <a href={RAZORPAY_URL} target="_blank" rel="noopener noreferrer" className="hover:text-foreground">Register</a>
+          <a href={REGISTRATION_URL} target="_blank" rel="noopener noreferrer" className="hover:text-foreground">Register</a>
           <span>© 2026 Squaroots Technology LLP</span>
         </div>
       </div>
