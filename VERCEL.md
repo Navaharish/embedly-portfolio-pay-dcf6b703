@@ -7,6 +7,16 @@
 - `/dashboard` remains a private account page. The interest form remains separate from login.
 - Moving hosting does not require creating another database or copying existing users.
 
+## Get the code: GitHub, then VS Code
+
+1. In Lovable, open **Project settings → Git** and connect GitHub. This creates a private repository and pushes the site's code to it. Connecting needs the project owner or admin.
+2. In VS Code, run **Git: Clone** (Command Palette, or `Ctrl+Shift+P` / `Cmd+Shift+P`) and paste the repository address, or run it in a terminal:
+   `git clone https://github.com/<your-account>/<repo-name>.git`
+3. Open the cloned folder in VS Code, then install and run it locally:
+   `bun install` then `bun run dev` (Bun is the package manager this project uses; install it from bun.sh).
+4. Edit locally and push with `git push`. Commits on the connected branch sync back into Lovable, so keep that branch working.
+5. Alternative without GitHub: **Project settings → Git → Download codebase** gives the same source as a folder.
+
 ## Deploy the website
 
 1. Connect this project to GitHub from **Lovable → Project settings → Git**. The connection creates a repository; connecting it requires the project owner or admin.
