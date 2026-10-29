@@ -19,7 +19,7 @@ export const Route = createFileRoute("/auth")({
   head: () =>
     meta(
       "Sign in — Embeddly",
-      "Sign in to your Embeddly account to track your seat, payment and program updates.",
+      "Sign in to your Embeddly account to manage your name and phone details.",
     ),
   component: AuthPage,
 });
@@ -134,7 +134,7 @@ function AuthPage() {
           <h1 className="font-heading text-2xl font-bold text-foreground">Confirm your email</h1>
           <p className="mt-3 text-sm text-muted-foreground">
             We sent a confirmation link to <span className="font-medium text-foreground">{email}</span>. Open
-            it, then come back and sign in to see your seat and payment status.
+             it, then come back and sign in to your account.
           </p>
           <Button className="mt-6 w-full" onClick={() => setAwaitingConfirmation(false)}>
             Back to sign in
@@ -152,8 +152,8 @@ function AuthPage() {
         </h1>
         <p className="mt-2 text-sm text-muted-foreground">
           {mode === "signin"
-            ? "Track your seat, payment and program updates in one place."
-            : "An account keeps your registration, payment and certificate details together."}
+            ? "Manage your name and phone details."
+            : "Save your name and phone details in your Embeddly account."}
         </p>
 
         <div className="mt-6 space-y-4">
