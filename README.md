@@ -27,3 +27,7 @@ npm run dev
 - TypeScript
 - React
 - Tailwind CSS
+
+## Vercel hosting
+
+See [VERCEL.md](./VERCEL.md) for deployment steps, environment variables, and the required Google sign-in checks. Website hosting moves to Vercel; existing accounts and profile storage stay in Lovable Cloud.
