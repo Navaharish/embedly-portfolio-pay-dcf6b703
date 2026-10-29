@@ -17,4 +17,5 @@
 
 - [x] Confirm existing Google sign-in and name/phone account storage
 - [x] Prepare Vercel hosting configuration and deployment instructions while keeping Lovable Cloud accounts
+- [x] Push the site's code to GitHub at Navaharish/embedly-portfolio-pay
 - [ ] Deploy to Vercel and verify Google sign-in there — awaiting the user's Vercel project and final address
