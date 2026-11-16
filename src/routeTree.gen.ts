@@ -17,6 +17,7 @@ import { Route as ContactRouteImport } from './routes/contact'
 import { Route as EnrolRouteImport } from './routes/enrol'
 import { Route as ExperienceRouteImport } from './routes/experience'
 import { Route as FaqRouteImport } from './routes/faq'
+import { Route as PaymentCompleteRouteImport } from './routes/payment-complete'
 import { Route as ProgramRouteImport } from './routes/program'
 import { Route as ResetPasswordRouteImport } from './routes/reset-password'
 import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
@@ -63,6 +64,11 @@ const FaqRoute = FaqRouteImport.update({
   path: '/faq',
   getParentRoute: () => rootRouteImport,
 } as any)
+const PaymentCompleteRoute = PaymentCompleteRouteImport.update({
+  id: '/payment-complete',
+  path: '/payment-complete',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ProgramRoute = ProgramRouteImport.update({
   id: '/program',
   path: '/program',
@@ -103,6 +109,7 @@ export interface FileRoutesByFullPath {
   '/enrol': typeof EnrolRoute
   '/experience': typeof ExperienceRoute
   '/faq': typeof FaqRoute
+  '/payment-complete': typeof PaymentCompleteRoute
   '/program': typeof ProgramRoute
   '/reset-password': typeof ResetPasswordRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
@@ -118,6 +125,7 @@ export interface FileRoutesByTo {
   '/enrol': typeof EnrolRoute
   '/experience': typeof ExperienceRoute
   '/faq': typeof FaqRoute
+  '/payment-complete': typeof PaymentCompleteRoute
   '/program': typeof ProgramRoute
   '/reset-password': typeof ResetPasswordRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
@@ -135,6 +143,7 @@ export interface FileRoutesById {
   '/enrol': typeof EnrolRoute
   '/experience': typeof ExperienceRoute
   '/faq': typeof FaqRoute
+  '/payment-complete': typeof PaymentCompleteRoute
   '/program': typeof ProgramRoute
   '/reset-password': typeof ResetPasswordRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
@@ -152,6 +161,7 @@ export interface FileRouteTypes {
     | '/enrol'
     | '/experience'
     | '/faq'
+    | '/payment-complete'
     | '/program'
     | '/reset-password'
     | '/sitemap.xml'
@@ -167,6 +177,7 @@ export interface FileRouteTypes {
     | '/enrol'
     | '/experience'
     | '/faq'
+    | '/payment-complete'
     | '/program'
     | '/reset-password'
     | '/sitemap.xml'
@@ -183,6 +194,7 @@ export interface FileRouteTypes {
     | '/enrol'
     | '/experience'
     | '/faq'
+    | '/payment-complete'
     | '/program'
     | '/reset-password'
     | '/sitemap.xml'
@@ -200,6 +212,7 @@ export interface RootRouteChildren {
   EnrolRoute: typeof EnrolRoute
   ExperienceRoute: typeof ExperienceRoute
   FaqRoute: typeof FaqRoute
+  PaymentCompleteRoute: typeof PaymentCompleteRoute
   ProgramRoute: typeof ProgramRoute
   ResetPasswordRoute: typeof ResetPasswordRoute
   SitemapDotxmlRoute: typeof SitemapDotxmlRoute
@@ -263,6 +276,13 @@ declare module '@tanstack/react-router' {
       path: '/faq'
       fullPath: '/faq'
       preLoaderRoute: typeof FaqRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/payment-complete': {
+      id: '/payment-complete'
+      path: '/payment-complete'
+      fullPath: '/payment-complete'
+      preLoaderRoute: typeof PaymentCompleteRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/program': {
@@ -330,6 +350,7 @@ const rootRouteChildren: RootRouteChildren = {
   EnrolRoute: EnrolRoute,
   ExperienceRoute: ExperienceRoute,
   FaqRoute: FaqRoute,
+  PaymentCompleteRoute: PaymentCompleteRoute,
   ProgramRoute: ProgramRoute,
   ResetPasswordRoute: ResetPasswordRoute,
   SitemapDotxmlRoute: SitemapDotxmlRoute,
