@@ -14,6 +14,7 @@ import { Route as AuthenticatedRouteRouteImport } from './routes/_authenticated/
 import { Route as AboutRouteImport } from './routes/about'
 import { Route as AuthRouteImport } from './routes/auth'
 import { Route as ContactRouteImport } from './routes/contact'
+import { Route as EnrolRouteImport } from './routes/enrol'
 import { Route as ExperienceRouteImport } from './routes/experience'
 import { Route as FaqRouteImport } from './routes/faq'
 import { Route as ProgramRouteImport } from './routes/program'
@@ -45,6 +46,11 @@ const AuthRoute = AuthRouteImport.update({
 const ContactRoute = ContactRouteImport.update({
   id: '/contact',
   path: '/contact',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const EnrolRoute = EnrolRouteImport.update({
+  id: '/enrol',
+  path: '/enrol',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ExperienceRoute = ExperienceRouteImport.update({
@@ -94,6 +100,7 @@ export interface FileRoutesByFullPath {
   '/about': typeof AboutRoute
   '/auth': typeof AuthRoute
   '/contact': typeof ContactRoute
+  '/enrol': typeof EnrolRoute
   '/experience': typeof ExperienceRoute
   '/faq': typeof FaqRoute
   '/program': typeof ProgramRoute
@@ -108,6 +115,7 @@ export interface FileRoutesByTo {
   '/about': typeof AboutRoute
   '/auth': typeof AuthRoute
   '/contact': typeof ContactRoute
+  '/enrol': typeof EnrolRoute
   '/experience': typeof ExperienceRoute
   '/faq': typeof FaqRoute
   '/program': typeof ProgramRoute
@@ -124,6 +132,7 @@ export interface FileRoutesById {
   '/about': typeof AboutRoute
   '/auth': typeof AuthRoute
   '/contact': typeof ContactRoute
+  '/enrol': typeof EnrolRoute
   '/experience': typeof ExperienceRoute
   '/faq': typeof FaqRoute
   '/program': typeof ProgramRoute
@@ -140,6 +149,7 @@ export interface FileRouteTypes {
     | '/about'
     | '/auth'
     | '/contact'
+    | '/enrol'
     | '/experience'
     | '/faq'
     | '/program'
@@ -154,6 +164,7 @@ export interface FileRouteTypes {
     | '/about'
     | '/auth'
     | '/contact'
+    | '/enrol'
     | '/experience'
     | '/faq'
     | '/program'
@@ -169,6 +180,7 @@ export interface FileRouteTypes {
     | '/about'
     | '/auth'
     | '/contact'
+    | '/enrol'
     | '/experience'
     | '/faq'
     | '/program'
@@ -185,6 +197,7 @@ export interface RootRouteChildren {
   AboutRoute: typeof AboutRoute
   AuthRoute: typeof AuthRoute
   ContactRoute: typeof ContactRoute
+  EnrolRoute: typeof EnrolRoute
   ExperienceRoute: typeof ExperienceRoute
   FaqRoute: typeof FaqRoute
   ProgramRoute: typeof ProgramRoute
@@ -229,6 +242,13 @@ declare module '@tanstack/react-router' {
       path: '/contact'
       fullPath: '/contact'
       preLoaderRoute: typeof ContactRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/enrol': {
+      id: '/enrol'
+      path: '/enrol'
+      fullPath: '/enrol'
+      preLoaderRoute: typeof EnrolRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/experience': {
@@ -307,6 +327,7 @@ const rootRouteChildren: RootRouteChildren = {
   AboutRoute: AboutRoute,
   AuthRoute: AuthRoute,
   ContactRoute: ContactRoute,
+  EnrolRoute: EnrolRoute,
   ExperienceRoute: ExperienceRoute,
   FaqRoute: FaqRoute,
   ProgramRoute: ProgramRoute,

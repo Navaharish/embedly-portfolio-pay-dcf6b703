@@ -19,3 +19,5 @@
 - [x] Prepare Vercel hosting configuration and deployment instructions while keeping Lovable Cloud accounts
 - [x] Push the site's code to GitHub at Navaharish/embedly-portfolio-pay
 - [ ] Deploy to Vercel and verify Google sign-in there — awaiting the user's Vercel project and final address
+- [x] Enrolment journey: plans, location, kit, details, matching Razorpay link, Pending records
+- [ ] WhatsApp assistant: answers leads 24/7, quotes prices, books a time, hands off to owner (needs WhatsApp Business connection + booking details)

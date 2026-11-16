@@ -10,13 +10,15 @@ export const Route = createFileRoute("/faq")({
 });
 
 const faqs = [
-  ["How long is the program?", "Approximately two weeks."],
-  ["When does it start?", "The proposed start is late November 2026. The exact date will be confirmed to registered students."],
-  ["Is it online or offline?", "Offline, hands-on learning."],
-  ["Where is it held?", "Sai Foundation, Sona College of Technology, Salem, Tamil Nadu."],
-  ["How many seats are there?", "The first batch is limited to 24 students."],
-  ["What do I receive?", "A 30+ electronics component kit, mentor guidance and an internship certificate."],
-  ["How do I register?", "Use any \"Register Your Interest\" button on this site to fill our registration form — we'll get back to you with the next steps."],
+  ["How long is the program?", "The Basic Plan is 1 week (₹2,900). The Classic Plan is 2 weeks (₹5,500)."],
+  ["When does it start?", "Training starts from 7 December 2026."],
+  ["Where is it held?", "Choose Salem (Sai Foundation, Sona College of Technology) or Chennai (No. 19, 2nd Floor, Thiruneermalai Road, Pammal, Chennai – 600075). The fee is the same at both locations."],
+  ["How many seats are there?", "The batch is limited to 24 students."],
+  ["Do I get a certificate?", "Yes. Both plans include an internship and training certificate."],
+  ["Do I have to buy the electronics kit?", "No. You can use the 30+ components and tools at the training office. The personal kit (+₹3,000) is optional, for owning it and practising at home."],
+  ["What are the mentor sessions?", "The Classic Plan includes a two-day special session with Balaji Shastri, who brings 40+ years of electronics expertise."],
+  ["What is the KKR Robotics visit?", "The Classic Plan includes a two-day visit to KKR Robotics, Chennai, for drone technology exposure — including for students training in Salem. Travel, food and accommodation are not included unless confirmed separately."],
+  ["How do I enrol?", "Use any \"Enrol Now\" button, choose your plan, location and kit, fill in your details and continue to the secure Razorpay payment page."],
 ] as const;
 
 function Faq() {

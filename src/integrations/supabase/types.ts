@@ -129,6 +129,60 @@ export type Database = {
         }
         Relationships: []
       }
+      registrations: {
+        Row: {
+          amount_inr: number
+          college: string
+          created_at: string
+          department: string
+          email: string
+          full_name: string
+          id: string
+          location: string
+          paid_at: string | null
+          payment_status: string
+          phone: string
+          plan: string
+          razorpay_payment_id: string | null
+          with_kit: boolean
+          year_of_study: string
+        }
+        Insert: {
+          amount_inr: number
+          college: string
+          created_at?: string
+          department: string
+          email: string
+          full_name: string
+          id?: string
+          location: string
+          paid_at?: string | null
+          payment_status?: string
+          phone: string
+          plan: string
+          razorpay_payment_id?: string | null
+          with_kit?: boolean
+          year_of_study: string
+        }
+        Update: {
+          amount_inr?: number
+          college?: string
+          created_at?: string
+          department?: string
+          email?: string
+          full_name?: string
+          id?: string
+          location?: string
+          paid_at?: string | null
+          payment_status?: string
+          phone?: string
+          plan?: string
+          razorpay_payment_id?: string | null
+          with_kit?: boolean
+          year_of_study?: string
+        }
+        Relationships: []
+      }
       user_roles: {
         Row: {
           id: string

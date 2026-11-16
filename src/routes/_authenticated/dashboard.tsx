@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute, Link } from "@tanstack/react-router";
 import { useQueryClient, useSuspenseQuery } from "@tanstack/react-query";
 import { useServerFn } from "@tanstack/react-start";
 import { Loader2 } from "lucide-react";
@@ -9,7 +9,7 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { updateProfile, type AccountSnapshot } from "@/lib/account.functions";
 import { accountQueryOptions } from "@/lib/account-queries";
-import { meta, REGISTRATION_URL } from "@/lib/site";
+import { meta } from "@/lib/site";
 
 export const Route = createFileRoute("/_authenticated/dashboard")({
   staticData: { sitemap: false },
@@ -96,14 +96,12 @@ function DetailsCard({ profile }: { profile: AccountSnapshot["profile"] }) {
           </Button>
           {saved && <span className="text-sm text-primary">Saved</span>}
           {error && <span className="text-sm text-destructive">{error}</span>}
-          <a
-            href={REGISTRATION_URL}
-            target="_blank"
-            rel="noopener noreferrer"
+          <Link
+            to="/enrol"
             className="text-sm text-muted-foreground underline-offset-4 hover:text-foreground hover:underline"
           >
-            Register Your Interest
-          </a>
+            Enrol Now
+          </Link>
         </div>
       </form>
     </section>

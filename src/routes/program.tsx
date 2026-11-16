@@ -11,10 +11,10 @@ export const Route = createFileRoute("/program")({
 });
 
 const details = [
-  [Clock, "Duration", "Approximately 2 weeks"],
-  [CalendarDays, "Start date", "Late November 2026 (proposed)"],
+  [Clock, "Duration", "1 week (Basic) or 2 weeks (Classic)"],
+  [CalendarDays, "Start date", "From 7 December 2026"],
   [Hand, "Mode", "Offline, hands-on learning"],
-  [MapPin, "Venue", "Sai Foundation, Sona College of Technology, Salem, Tamil Nadu"],
+  [MapPin, "Venue", "Salem (Sona College of Technology) or Chennai (Pammal)"],
   [Users, "Batch capacity", "24 students only"],
 ] as const;
 

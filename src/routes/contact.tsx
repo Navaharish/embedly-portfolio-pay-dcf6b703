@@ -1,7 +1,7 @@
-import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute, Link } from "@tanstack/react-router";
 import { MapPin, Linkedin, CreditCard, Mail, Phone } from "lucide-react";
 import { PageHero, Section, RegisterButton } from "@/components/site";
-import { meta, LINKEDIN_URL, REGISTRATION_URL, CONTACT_EMAIL, CONTACT_PHONES, CONTACT_TEL } from "@/lib/site";
+import { meta, LINKEDIN_URL, CONTACT_EMAIL, CONTACT_PHONES, CONTACT_TEL } from "@/lib/site";
 
 export const Route = createFileRoute("/contact")({
   staticData: { sitemap: true },
@@ -13,19 +13,19 @@ function Contact() {
   return (
     <>
       <PageHero eyebrow="Contact & register" title="Secure your seat.">
-        Registration starts with a quick interest form. Only 24 seats in the first batch.
+        Pick your plan, location and kit, then pay securely. Only 24 seats; starts from 7 December 2026.
       </PageHero>
       <Section>
         <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-          <a href={REGISTRATION_URL} target="_blank" rel="noopener noreferrer" className="rounded-lg border border-primary/40 bg-card p-6">
+          <Link to="/enrol" className="rounded-lg border border-primary/40 bg-card p-6">
             <CreditCard className="h-6 w-6 text-primary" />
-            <h3 className="mt-4 text-lg font-semibold">Register Your Interest</h3>
-            <p className="mt-1 text-sm text-muted-foreground">Fill the registration form</p>
-          </a>
+            <h3 className="mt-4 text-lg font-semibold">Enrol Now</h3>
+            <p className="mt-1 text-sm text-muted-foreground">Choose a plan and pay securely</p>
+          </Link>
           <div className="rounded-lg border border-border bg-card p-6">
             <MapPin className="h-6 w-6 text-primary" />
             <h3 className="mt-4 text-lg font-semibold">Venue</h3>
-            <p className="mt-1 text-sm text-muted-foreground">Sai Foundation, Sona College of Technology, Salem, Tamil Nadu</p>
+            <p className="mt-1 text-sm text-muted-foreground">Salem: Sai Foundation, Sona College of Technology. Chennai: No. 19, 2nd Floor, Thiruneermalai Road, Pammal – 600075.</p>
           </div>
           <a href={LINKEDIN_URL} target="_blank" rel="noopener noreferrer" className="rounded-lg border border-border bg-card p-6">
             <Linkedin className="h-6 w-6 text-primary" />

@@ -1,6 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
 
-import { COURSE_NAME } from "@/lib/site";
 
 export const Route = createFileRoute("/api/public/razorpay-webhook")({
   staticData: { sitemap: false },
@@ -11,7 +10,6 @@ export const Route = createFileRoute("/api/public/razorpay-webhook")({
   },
 });
 
-const PAID_STATUSES = new Set(["captured", "succeeded", "processed", "paid", "completed"]);
 
 async function handleWebhook(request: Request) {
   const secret = process.env["RAZORPAY_WEBHOOK_SECRET"];
@@ -34,109 +32,38 @@ async function handleWebhook(request: Request) {
   }
 
   const eventType = text(event, "event") ?? "";
-  const link = path(event, "payload", "payment_link", "entity");
   const payment = path(event, "payload", "payment", "entity");
-  const refund = path(event, "payload", "refund", "entity");
-
-  const expectedLinkId = process.env["RAZORPAY_PAYMENT_LINK_ID"];
-  const linkId = text(link, "id");
-  if (expectedLinkId && linkId && linkId !== expectedLinkId) {
-    return json({ received: true, ignored: "other_payment_link" });
+  if (eventType !== "payment.captured" && eventType !== "payment_link.paid" && eventType !== "payment_page.paid") {
+    return json({ received: true, ignored: eventType });
+  }
+  const paymentId = text(payment, "id");
+  const email = normalizeEmail(text(payment, "email") ?? text(payment, "notes", "email"));
+  const amountPaise = number(payment, "amount");
+  if (!paymentId || !email || !amountPaise || text(payment, "status") !== "captured") {
+    return json({ received: true, ignored: "missing_or_uncaptured" });
   }
 
   const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
+  const { data: already } = await supabaseAdmin.from("registrations").select("id").eq("razorpay_payment_id", paymentId).maybeSingle();
+  if (already) return json({ received: true, duplicate: true });
 
-  if (eventType === "refund.processed" || eventType === "refund.created") {
-    const paymentId = text(refund, "payment_id") ?? text(payment, "id");
-    if (!paymentId) return json({ received: true, ignored: "no_payment_reference" });
-
-    const { data: existing } = await supabaseAdmin
-      .from("payments")
-      .select("user_id")
-      .eq("razorpay_payment_id", paymentId)
-      .maybeSingle();
-
-    if (!existing?.user_id) return json({ received: true, ignored: "unknown_payment" });
-
-    await supabaseAdmin
-      .from("payments")
-      .update({ status: eventType === "refund.processed" ? "refunded" : "refund_pending" })
-      .eq("razorpay_payment_id", paymentId);
-
-    if (eventType === "refund.processed") {
-      await supabaseAdmin
-        .from("enrollments")
-        .update({ status: "pending", updated_at: new Date().toISOString() })
-        .eq("user_id", existing.user_id)
-        .eq("course", COURSE_NAME);
-    }
-
-    return json({ received: true, refunded: true });
-  }
-
-  const paymentId = text(payment, "id") ?? text(link, "last_payment_id");
-  const email = normalizeEmail(
-    text(link, "customer_details", "email") ??
-      text(link, "prefill", "email") ??
-      text(path(event, "payload", "order", "entity"), "customer_details", "email") ??
-      text(payment, "email"),
-  );
-
-  if (!paymentId || !email) {
-    return json({ received: true, ignored: "missing_payment_or_email" });
-  }
-
-  // Only an account whose email was confirmed by the auth provider can claim a
-  // payment, so typing someone else's address at checkout cannot unlock a seat.
-  const { data: profile } = await supabaseAdmin
-    .from("profiles")
-    .select("id, email")
+  // Match the most recent pending registration with the same email and exact amount.
+  const { data: reg } = await supabaseAdmin
+    .from("registrations")
+    .select("id")
     .eq("email", email)
+    .eq("amount_inr", Math.round(amountPaise / 100))
+    .eq("payment_status", "pending")
+    .order("created_at", { ascending: false })
+    .limit(1)
     .maybeSingle();
+  if (!reg) return json({ received: true, matched: false });
 
-  if (!profile?.id) {
-    return json({ received: true, matched: false, reason: "no_account_for_email" });
-  }
-
-  const amountPaise =
-    number(payment, "amount") ?? number(link, "amount_paid") ?? number(link, "amount");
-  const status = text(payment, "status") ?? "captured";
-
-  const { error: paymentError } = await supabaseAdmin
-    .from("payments")
-    .upsert(
-      {
-        user_id: profile.id,
-        razorpay_payment_id: paymentId,
-        razorpay_order_id: text(payment, "order_id") ?? text(link, "order_id") ?? null,
-        razorpay_payment_link_id: linkId ?? null,
-        amount_paise: amountPaise,
-        currency: text(payment, "currency") ?? text(link, "currency") ?? "INR",
-        method: text(payment, "method") ?? null,
-        status,
-        paid_at: new Date().toISOString(),
-      },
-      { onConflict: "razorpay_payment_id" },
-    );
-
-  if (paymentError) {
-    return json({ received: false, reason: paymentError.message }, 500);
-  }
-
-  if (PAID_STATUSES.has(status.toLowerCase())) {
-    await supabaseAdmin
-      .from("enrollments")
-      .upsert(
-        {
-          user_id: profile.id,
-          course: COURSE_NAME,
-          status: "confirmed",
-          updated_at: new Date().toISOString(),
-        },
-        { onConflict: "user_id,course" },
-      );
-  }
-
+  const { error } = await supabaseAdmin
+    .from("registrations")
+    .update({ payment_status: "paid", razorpay_payment_id: paymentId, paid_at: new Date().toISOString() })
+    .eq("id", reg.id);
+  if (error) return json({ received: false }, 500);
   return json({ received: true, matched: true });
 }
 

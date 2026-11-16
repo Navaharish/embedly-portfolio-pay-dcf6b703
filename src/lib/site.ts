@@ -1,4 +1,3 @@
-export const REGISTRATION_URL = "https://docs.google.com/forms/d/e/1FAIpQLSdzJmpaxI66ItK05FitoIQ7jOeOrA_vra4jAW717RMDhlQ1pw/viewform";
 export const COURSE_NAME = "Hardware Internship (2 weeks)";
 export const LINKEDIN_URL = "https://www.linkedin.com/in/akshay-venkatesan-3b589b28a/";
 export const CONTACT_EMAIL = "admin@squaroots.com";
