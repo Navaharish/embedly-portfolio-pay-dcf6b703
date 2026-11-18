@@ -35,7 +35,9 @@ const PaymentConfirmation = ({
 
   return (
     <Html lang="en" dir="ltr">
-      <Head />
+      <Head>
+        <meta name="viewport" content="width=device-width, initial-scale=1" />
+      </Head>
       <Preview>Thank you for registering for Embeddly. Your payment is confirmed.</Preview>
       <Body style={main}>
         <Container style={container}>
@@ -90,9 +92,11 @@ const main = {
 };
 
 const container = {
+  boxSizing: "border-box" as const,
   margin: "0 auto",
   maxWidth: "600px",
   padding: "32px 24px",
+  width: "100%",
 };
 
 const brand = {
