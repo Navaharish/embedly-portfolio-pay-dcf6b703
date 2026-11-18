@@ -24,4 +24,4 @@
 - [ ] Email students once payment is confirmed
 - [x] "Back to website" return page after Razorpay payment
 - [x] Industry collaborators section on the homepage: ETALVIS and KarthiKesh Robotics logo cards, each linking to its own LinkedIn profile
-- [ ] Apply the Chennai mandatory-kit rule to the enrolment page — awaiting the user's answer
+- [x] Kit rule confirmed with the user: optional for both cities, so the enrolment page stays as it is
