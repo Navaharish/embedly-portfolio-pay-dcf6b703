@@ -43,14 +43,19 @@ async function handleWebhook(request: Request) {
     return json({ received: true, ignored: "missing_or_uncaptured" });
   }
 
+  const registrationFields = "id, full_name, email, plan, location, with_kit, amount_inr";
   const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
-  const { data: already } = await supabaseAdmin.from("registrations").select("id").eq("razorpay_payment_id", paymentId).maybeSingle();
-  if (already) return json({ received: true, duplicate: true });
+  const { data: already } = await supabaseAdmin
+    .from("registrations")
+    .select(registrationFields)
+    .eq("razorpay_payment_id", paymentId)
+    .maybeSingle();
+  if (already) return paymentResponse(already, paymentId, { received: true, duplicate: true });
 
   // Match the most recent pending registration with the same email and exact amount.
   const { data: reg } = await supabaseAdmin
     .from("registrations")
-    .select("id")
+    .select(registrationFields)
     .eq("email", email)
     .eq("amount_inr", Math.round(amountPaise / 100))
     .eq("payment_status", "pending")
@@ -64,7 +69,76 @@ async function handleWebhook(request: Request) {
     .update({ payment_status: "paid", razorpay_payment_id: paymentId, paid_at: new Date().toISOString() })
     .eq("id", reg.id);
   if (error) return json({ received: false }, 500);
-  return json({ received: true, matched: true });
+  return paymentResponse(reg, paymentId, { received: true, matched: true });
+}
+
+type EmailRegistration = {
+  id: string;
+  full_name: string;
+  email: string;
+  plan: string;
+  location: string;
+  with_kit: boolean;
+  amount_inr: number;
+};
+
+async function paymentResponse(
+  registration: EmailRegistration,
+  paymentId: string,
+  result: Record<string, unknown>,
+) {
+  try {
+    const email = await sendPaymentConfirmation(registration, paymentId);
+    if (email.retryAfterSeconds) {
+      return new Response(JSON.stringify({ received: false, reason: "email_rate_limited" }), {
+        status: 503,
+        headers: {
+          "Content-Type": "application/json",
+          "Cache-Control": "no-store",
+          "Retry-After": String(email.retryAfterSeconds),
+        },
+      });
+    }
+    return json({ ...result, email });
+  } catch (error) {
+    console.error("Payment confirmed but confirmation email failed", { paymentId, error });
+    return json({ received: false, reason: "email_failed" }, 500);
+  }
+}
+
+async function sendPaymentConfirmation(registration: EmailRegistration, paymentId: string) {
+  const { EmailAPIError } = await import("@lovable.dev/email-js");
+  try {
+    const { sendTemplateEmail } = await import("@/lib/email-templates/send-email");
+    const result = await sendTemplateEmail("payment-confirmation", registration.email, {
+      templateData: {
+        fullName: registration.full_name,
+        plan: registration.plan === "classic" ? "Classic Plan" : "Basic Plan",
+        location: registration.location === "chennai" ? "Chennai" : "Salem",
+        withKit: registration.with_kit,
+        amountInr: registration.amount_inr,
+        paymentId,
+      },
+      idempotencyKey: `payment-confirmation-${paymentId}`,
+    });
+    return result.sent
+      ? { sent: true as const, retryAfterSeconds: null }
+      : { sent: false as const, reason: result.reason, retryAfterSeconds: null };
+  } catch (error) {
+    if (error instanceof EmailAPIError) {
+      if (error.code === "domain_not_verified" || error.code === "emails_disabled") {
+        return { sent: false as const, reason: error.code, retryAfterSeconds: null };
+      }
+      if (error.status === 429) {
+        return {
+          sent: false as const,
+          reason: "rate_limited",
+          retryAfterSeconds: error.retryAfterSeconds ?? 60,
+        };
+      }
+    }
+    throw error;
+  }
 }
 
 async function signatureMatches(rawBody: string, secret: string, signature: string) {
