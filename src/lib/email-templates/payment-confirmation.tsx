@@ -36,17 +36,19 @@ const PaymentConfirmation = ({
   return (
     <Html lang="en" dir="ltr">
       <Head />
-      <Preview>Your Embeddly hardware internship payment is confirmed.</Preview>
+      <Preview>Thank you for registering for Embeddly. Your payment is confirmed.</Preview>
       <Body style={main}>
         <Container style={container}>
           <Text style={brand}>Embeddly</Text>
-          <Heading style={heading}>Payment confirmed</Heading>
+          <Heading style={heading}>Thank you for registering!</Heading>
           <Text style={paragraph}>Hi {fullName || "there"},</Text>
           <Text style={paragraph}>
-            We’ve confirmed your payment for the Embeddly Hardware Internship Training Program. Your registration is now marked as paid.
+            Thank you for registering for the Embeddly Hardware Internship Training Program. Your payment is confirmed, and your registration is now marked as paid.
           </Text>
 
           <Section style={details}>
+            <Text style={sectionTitle}>Billing details</Text>
+            <Text style={detailLine}><strong>Payment status:</strong> Paid</Text>
             <Text style={detailLine}><strong>Plan:</strong> {plan || "Hardware Internship"}</Text>
             <Text style={detailLine}><strong>Training location:</strong> {location || "Confirmed separately"}</Text>
             <Text style={detailLine}><strong>Personal kit:</strong> {withKit ? "Included" : "Not included"}</Text>
@@ -54,12 +56,14 @@ const PaymentConfirmation = ({
             {paymentId ? <Text style={detailLine}><strong>Payment reference:</strong> {paymentId}</Text> : null}
           </Section>
 
-          <Text style={paragraph}>Training starts from 7 December 2026. Keep this email for your records.</Text>
+          <Text style={paragraph}><strong>Your course starts from 7 December 2026.</strong> We look forward to building practical hardware skills with you. Keep this email as your payment receipt.</Text>
           <Button style={button} href="https://embeddly.in/payment-complete">Back to Embeddly</Button>
           <Hr style={rule} />
-          <Text style={footer}>
-            Questions? Email <Link style={link} href="mailto:admin@squaroots.com">admin@squaroots.com</Link> or call +91 82480 74812 / +91 91502 55738.
-          </Text>
+          <Text style={footer}><strong>Need help?</strong></Text>
+          <Text style={footer}>Akshay V: <Link style={link} href="tel:+918248074812">+91 82480 74812</Link></Text>
+          <Text style={footer}>Navaharish: <Link style={link} href="tel:+919150255738">+91 91502 55738</Link></Text>
+          <Text style={footer}>Email: <Link style={link} href="mailto:admin@squaroots.com">admin@squaroots.com</Link></Text>
+          <Text style={signoff}>Embeddly Team · Squaroots Technology LLP</Text>
         </Container>
       </Body>
     </Html>
@@ -68,7 +72,7 @@ const PaymentConfirmation = ({
 
 export const template = {
   component: PaymentConfirmation,
-  subject: "Your Embeddly payment is confirmed",
+  subject: "Thank you for registering — your Embeddly payment is confirmed",
   displayName: "Payment confirmation",
   previewData: {
     fullName: "Aarav",
@@ -120,6 +124,13 @@ const details = {
   margin: "24px 0",
 };
 
+const sectionTitle = {
+  color: "#30175b",
+  fontSize: "17px",
+  fontWeight: "600",
+  margin: "12px 0",
+};
+
 const detailLine = {
   color: "#332f38",
   fontSize: "15px",
@@ -148,6 +159,13 @@ const footer = {
   fontSize: "14px",
   lineHeight: "1.6",
   margin: "0",
+};
+
+const signoff = {
+  color: "#625c69",
+  fontSize: "13px",
+  lineHeight: "1.6",
+  margin: "16px 0 0",
 };
 
 const link = {

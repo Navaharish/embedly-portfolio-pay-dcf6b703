@@ -1,5 +1,5 @@
 import { Link } from "@tanstack/react-router";
-import { ArrowUpRight, Award, Rocket, Satellite } from "lucide-react";
+import { ArrowUpRight, Award, Linkedin, Rocket, Satellite } from "lucide-react";
 import trainer from "@/assets/trainer.png.asset.json";
 import { CountUp } from "@/components/count-up";
 import { Button } from "@/components/ui/button";
@@ -35,7 +35,11 @@ export function TrainerProfile({ eyebrow = "Meet your trainer" }: { eyebrow?: st
             <Button asChild size="lg" className="h-auto min-h-12 whitespace-normal text-center"><Link to="/trainer">
               Full profile & achievements <ArrowUpRight className="h-4 w-4" />
             </Link></Button>
-            <a href={LINKEDIN_URL} target="_blank" rel="noopener noreferrer" className="text-sm text-secondary hover:underline">LinkedIn →</a>
+            <Button asChild variant="outline" size="lg" className="h-auto min-h-12">
+              <a href={LINKEDIN_URL} target="_blank" rel="noopener noreferrer" aria-label="Open Akshay V on LinkedIn">
+                <Linkedin className="h-4 w-4" /> Akshay V on LinkedIn
+              </a>
+            </Button>
           </div>
         </div>
       </div>
