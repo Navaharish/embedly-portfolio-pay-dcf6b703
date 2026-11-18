@@ -73,7 +73,7 @@ function Enrol() {
             <li key={s} className={`rounded-full border px-3 py-1 ${stepDone[i] ? "border-primary bg-primary text-primary-foreground" : i === current ? "border-primary text-primary" : "border-border text-muted-foreground"}`}>{i + 1}. {s}</li>
           ))}
         </ol>
-        <div className="grid gap-10 lg:grid-cols-[1fr_320px]">
+        <div className="space-y-12">
           <div className="space-y-12">
             <div>
               <h2 className="text-2xl font-bold">1. Choose your plan</h2>
@@ -116,8 +116,9 @@ function Enrol() {
               </div>
             </div>
           </div>
-          <aside className="lg:sticky lg:top-6 h-fit rounded-lg border border-border bg-card p-6">
-            <h2 className="text-lg font-bold">Order summary</h2>
+          <aside className="rounded-lg border border-border bg-card p-6 md:p-8">
+            <h2 className="text-2xl font-bold">5. Review and pay</h2>
+            <h3 className="mt-4 text-lg font-semibold">Order summary</h3>
             <dl className="mt-4 space-y-2 text-sm">
               <Row k="Plan" v={plan ? PLANS[plan].name : "—"} />
               <Row k="Duration" v={plan ? PLANS[plan].duration : "—"} />
@@ -132,9 +133,11 @@ function Enrol() {
               <Checkbox checked={confirmed} onCheckedChange={(c) => setConfirmed(c === true)} className="mt-0.5" />
               I have reviewed my course selection, training location, kit preference, and total fee.
             </label>
-            <Button className="mt-5 w-full" size="lg" disabled={!valid || busy} onClick={pay}>{busy ? "Saving…" : "Continue to Payment"}</Button>
-            {error && <p className="mt-3 text-sm text-destructive" role="alert">{error}</p>}
-            {!valid && <p className="mt-3 text-xs text-muted-foreground">Complete every step, enter a valid phone and email, and tick the box to continue.</p>}
+            <div className="mt-6 flex flex-col items-stretch gap-3 sm:items-end">
+              <Button className="w-full sm:w-auto" size="lg" disabled={!valid || busy} onClick={pay}>{busy ? "Saving…" : "Continue to Payment"}</Button>
+              {error && <p className="text-sm text-destructive sm:text-right" role="alert">{error}</p>}
+              {!valid && <p className="text-xs text-muted-foreground sm:text-right">Complete every step, enter a valid phone and email, and tick the box to continue.</p>}
+            </div>
           </aside>
         </div>
       </Section>

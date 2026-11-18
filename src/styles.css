@@ -153,6 +153,9 @@
 }
 .scroll-menu-trigger {
   z-index: 45;
+  left: auto;
+  right: max(24px, env(safe-area-inset-right));
+  transform: none;
   color: var(--primary);
   border-color: var(--primary);
   opacity: 0;
