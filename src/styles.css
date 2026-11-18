@@ -172,7 +172,9 @@
   --menu-step: min(44px, 6vw, 6svh);
   position: fixed;
   z-index: 61;
-  left: 50%;
+  /* ring centre sits exactly on the trigger button (bottom-right) */
+  left: auto;
+  right: calc(max(24px, env(safe-area-inset-right)) + 28px);
   bottom: calc(max(24px, env(safe-area-inset-bottom)) + 28px);
   width: 0;
   height: 0;
@@ -208,24 +210,34 @@
 .scroll-menu-ring[data-ring="7"] { --ring-index: 7; }
 .scroll-menu-label {
   position: absolute;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: var(--menu-step);
-  display: flex;
-  align-items: center;
-  justify-content: center;
+  top: calc(var(--menu-step) / 2);
+  left: 50%;
+  transform: translate(-100%, -50%);
+  width: max-content;
+  max-width: 60vw;
+  display: block;
+  padding: 1px 10px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: var(--background);
+  color: var(--primary);
   font-family: var(--font-sans);
-  font-size: 16px;
+  font-size: clamp(12px, 2.6vw, 16px);
   font-weight: 600;
   line-height: 1.2;
   letter-spacing: 0;
   text-transform: lowercase;
+  white-space: nowrap;
   transition: transform 180ms ease;
 }
 .scroll-menu-ring:hover .scroll-menu-label,
-.scroll-menu-ring:focus-visible .scroll-menu-label { transform: translateY(-2px); text-decoration: underline; text-underline-offset: 4px; }
-.scroll-menu-close { border: 1px solid var(--primary-foreground); }
+.scroll-menu-ring:focus-visible .scroll-menu-label { transform: translate(-100%, calc(-50% - 3px)); text-decoration: underline; text-underline-offset: 4px; }
+.scroll-menu-close {
+  border: 1px solid var(--primary-foreground);
+  left: auto;
+  right: max(24px, env(safe-area-inset-right));
+  transform: none;
+}
 .scroll-menu-close svg { width: 24px; height: 24px; }
 @keyframes menu-reveal {
   from { opacity: 0; transform: translate(-50%, -50%) scale(.9); }
