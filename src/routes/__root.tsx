@@ -83,7 +83,10 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
       { title: "Embeddly — Hands-on Hardware Learning" },
-      { name: "description", content: "Embeddly by Squaroots Technology LLP: hands-on hardware internship training." },
+      {
+        name: "description",
+        content: "Embeddly by Squaroots Technology LLP offers practical training in electronics, embedded systems and PCB design through hands-on hardware projects.",
+      },
     ],
     links: [
       {
