@@ -93,7 +93,7 @@ function Enrol() {
                 ))}
               </div>
               {plan === "classic" && location === "salem" && (
-                <p className="mt-4 flex gap-2 rounded-lg border border-border bg-muted p-4 text-sm"><Info className="mt-0.5 h-4 w-4 shrink-0 text-primary" />Your Classic Plan also includes the two-day KKR Robotics visit in Chennai.</p>
+                <p className="mt-4 flex gap-2 rounded-lg border border-border bg-muted p-4 text-sm"><Info className="mt-0.5 h-4 w-4 shrink-0 text-primary" />Your Classic Plan also includes the two-day KarthiKesh Robotics visit in Chennai.</p>
               )}
             </div>
             <div>

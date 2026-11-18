@@ -23,3 +23,5 @@
 - [ ] (paused: user skipped WhatsApp connection) WhatsApp assistant: answers leads 24/7, quotes prices, books a time, hands off to owner (needs WhatsApp Business connection + booking details)
 - [ ] Email students once payment is confirmed
 - [x] "Back to website" return page after Razorpay payment
+- [x] Industry collaborators section on the homepage: ETALVIS and KarthiKesh Robotics logo cards, each linking to its own LinkedIn profile
+- [ ] Apply the Chennai mandatory-kit rule to the enrolment page — awaiting the user's answer

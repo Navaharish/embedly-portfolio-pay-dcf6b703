@@ -16,8 +16,8 @@ const faqs = [
   ["How many seats are there?", "The batch is limited to 24 students."],
   ["Do I get a certificate?", "Yes. Both plans include an internship and training certificate."],
   ["Do I have to buy the electronics kit?", "No. You can use the 30+ components and tools at the training office. The personal kit (+₹3,000) is optional, for owning it and practising at home."],
-  ["What are the mentor sessions?", "The Classic Plan includes a two-day special session with Balaji Shastri, who brings 40+ years of electronics expertise."],
-  ["What is the KKR Robotics visit?", "The Classic Plan includes a two-day visit to KKR Robotics, Chennai, for drone technology exposure — including for students training in Salem. Travel, food and accommodation are not included unless confirmed separately."],
+  ["What are the mentor sessions?", "The Classic Plan includes a two-day mentoring session with Balajee Seshadri, who brings 40+ years of electronics expertise."],
+  ["What is the KarthiKesh Robotics visit?", "The Classic Plan includes a two-day visit to KarthiKesh Robotics, Chennai, for drone technology exposure — including for students training in Salem. Travel, food and accommodation are not included unless confirmed separately."],
   ["How do I enrol?", "Use any \"Enrol Now\" button, choose your plan, location and kit, fill in your details and continue to the secure Razorpay payment page."],
 ] as const;
 
