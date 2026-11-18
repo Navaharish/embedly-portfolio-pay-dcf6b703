@@ -21,7 +21,10 @@
 - [ ] Deploy to Vercel and verify Google sign-in there — awaiting the user's Vercel project and final address
 - [x] Enrolment journey: plans, location, kit, details, matching Razorpay link, Pending records
 - [ ] (paused: user skipped WhatsApp connection) WhatsApp assistant: answers leads 24/7, quotes prices, books a time, hands off to owner (needs WhatsApp Business connection + booking details)
-- [ ] Email students once payment is confirmed
+- [ ] Verify Razorpay payments and mark registrations Paid through the signed webhook — awaiting RAZORPAY_WEBHOOK_SECRET
+- [ ] Send the thank-you, billing, contact and 7 December 2026 course-start email after verified payment — awaiting sender-domain verification
+- [ ] Add a basic website chatbot for plans, prices, locations, kit, dates, enrolment and contact handoff
+- [ ] Reproduce and fix the homepage trainer LinkedIn card 404
 - [x] "Back to website" return page after Razorpay payment
 - [x] Industry collaborators section on the homepage: ETALVIS and KarthiKesh Robotics logo cards, each linking to its own LinkedIn profile
 - [x] Kit rule confirmed with the user: optional for both cities, so the enrolment page stays as it is
