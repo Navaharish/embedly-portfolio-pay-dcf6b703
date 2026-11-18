@@ -23,6 +23,7 @@ function Experience() {
         Every day is spent at the bench — experimenting, building and fixing, guided by a mentor.
       </PageHero>
       <Section>
+        <h2 className="mb-10 max-w-3xl text-3xl font-bold text-primary md:text-4xl">From components to a working prototype</h2>
         <ol className="relative space-y-10 border-l border-primary/30 pl-8">
           {steps.map(([t, d], i) => (
             <li key={t} className="relative">

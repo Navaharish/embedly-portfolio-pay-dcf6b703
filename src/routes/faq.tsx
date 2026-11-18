@@ -26,6 +26,7 @@ function Faq() {
     <>
       <PageHero eyebrow="FAQ" title="Questions, answered." />
       <Section>
+        <h2 className="mb-8 max-w-3xl text-3xl font-bold text-primary md:text-4xl">Hardware internship FAQs</h2>
         <Accordion type="single" collapsible className="max-w-3xl">
           {faqs.map(([q, a]) => (
             <AccordionItem key={q} value={q}>

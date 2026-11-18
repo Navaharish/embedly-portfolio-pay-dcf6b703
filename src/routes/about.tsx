@@ -14,6 +14,7 @@ function About() {
     <>
       <PageHero eyebrow="About Embeddly" title="Beyond Theory. Into Real Hardware." />
       <Section>
+        <h2 className="mb-8 max-w-3xl text-3xl font-bold text-primary md:text-4xl">Practical engineering, learned through building</h2>
         <div className="grid items-center gap-12 md:grid-cols-2">
           <div className="space-y-5 text-lg text-muted-foreground">
             <p>Embeddly is a hands-on technical learning initiative by Squaroots Technology LLP. Our focus is to help students develop practical engineering skills through electronics, embedded systems, PCB development, and guided hardware projects.</p>
@@ -23,6 +24,7 @@ function About() {
         </div>
       </Section>
       <Section className="pt-0">
+        <h2 className="mb-6 text-3xl font-bold text-primary md:text-4xl">What you develop</h2>
         <div className="grid gap-6 md:grid-cols-3">
           {["Learn by Doing", "Build Real Hardware", "Develop Practical Engineering Skills"].map((t, i) => (
             <div key={t} className="rounded-lg border border-border bg-card p-6">
