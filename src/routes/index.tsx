@@ -7,6 +7,8 @@ import { PlanCard } from "@/components/plan-cards";
 import { LOCATIONS, KIT_FEE, inr } from "@/lib/plans";
 import { TrainerProfile } from "@/components/trainer-profile";
 import { Collaborators } from "@/components/collaborators";
+import { KitContents } from "@/components/kit-contents";
+import { KIT_INTRO } from "@/lib/kit";
 import { Button } from "@/components/ui/button";
 import { meta } from "@/lib/site";
 
@@ -111,9 +113,15 @@ function Index() {
           <div className="rounded-lg border border-border bg-card p-6">
             <h3 className="text-lg font-semibold">Optional personal kit · {inr(KIT_FEE)}</h3>
             <p className="mt-1 text-sm text-muted-foreground">Not required — the training office provides 30+ components and tools. Buy your own kit only if you want to keep practising at home.</p>
+            <p className="mt-2 text-sm text-primary">See the full list of what's included below.</p>
           </div>
         </div>
         <div className="mt-8"><RegisterButton>Enrol Now</RegisterButton></div>
+      </Section>
+      <Section className="pt-0">
+        <h2 className="text-3xl font-bold md:text-4xl">What's in the kit</h2>
+        <p className="mt-3 max-w-2xl text-muted-foreground">{KIT_INTRO} The personal kit is optional at {inr(KIT_FEE)} — here is exactly what you receive.</p>
+        <KitContents className="mt-8" />
       </Section>
       <CTA />
     </>

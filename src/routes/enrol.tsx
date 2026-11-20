@@ -4,6 +4,7 @@ import { useState } from "react";
 import { MapPin, Package, Info } from "lucide-react";
 import { PageHero, Section } from "@/components/site";
 import { PlanCard } from "@/components/plan-cards";
+import { KitContents } from "@/components/kit-contents";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -32,6 +33,7 @@ function Enrol() {
   const [plan, setPlan] = useState<PlanId | null>(null);
   const [location, setLocation] = useState<LocationId | null>(null);
   const [withKit, setWithKit] = useState(false);
+  const [showKit, setShowKit] = useState(false);
   const [form, setForm] = useState({ fullName: "", phone: "", email: "", college: "", department: "", year: "" });
   const [confirmed, setConfirmed] = useState(false);
   const [busy, setBusy] = useState(false);
@@ -103,6 +105,10 @@ function Enrol() {
                 <Choice selected={!withKit} onClick={() => setWithKit(false)}><div className="font-semibold">No, thanks</div><p className="mt-1 text-sm text-muted-foreground">I will use the components available at the training office.</p></Choice>
                 <Choice selected={withKit} onClick={() => setWithKit(true)}><div className="flex items-center gap-2 font-semibold"><Package className="h-4 w-4 text-primary" />Yes, add my own kit (+{inr(KIT_FEE)})</div><p className="mt-1 text-sm text-muted-foreground">I want my own electronics kit to practise at home.</p></Choice>
               </div>
+              <Button type="button" variant="outline" className="mt-4" aria-expanded={showKit} aria-controls="kit-contents" onClick={() => setShowKit(!showKit)}>
+                {showKit ? "Hide what's in the kit" : "See what's in the kit"}
+              </Button>
+              {showKit && <div id="kit-contents" className="mt-4"><KitContents /></div>}
             </div>
             <div>
               <h2 className="text-2xl font-bold">4. Your details</h2>
