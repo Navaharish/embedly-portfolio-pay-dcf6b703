@@ -4,11 +4,9 @@ import { CountUp } from "@/components/count-up";
 import hero from "@/assets/hero-pcb.jpg";
 import { RegisterButton, Section, CTA } from "@/components/site";
 import { PlanCard } from "@/components/plan-cards";
-import { LOCATIONS, KIT_FEE, inr } from "@/lib/plans";
+import { LOCATIONS } from "@/lib/plans";
 import { TrainerProfile } from "@/components/trainer-profile";
 import { Collaborators } from "@/components/collaborators";
-import { KitContents } from "@/components/kit-contents";
-import { KIT_INTRO } from "@/lib/kit";
 import { Button } from "@/components/ui/button";
 import { meta } from "@/lib/site";
 
@@ -21,7 +19,7 @@ export const Route = createFileRoute("/")({
 const facts: { n?: number; suffix?: string; text?: string; label: string }[] = [
   { text: "1–2 wks", label: "Basic or Classic" },
   { n: 24, label: "Seats only" },
-  { n: 30, suffix: "+", label: "Component kit" },
+  { n: 2, label: "Cities" },
   { text: "Offline", label: "Hands-on mode" },
 ];
 
@@ -102,7 +100,7 @@ function Index() {
         </div>
       </Section>
       <Section className="pt-0">
-        <div className="grid gap-6 md:grid-cols-3">
+        <div className="grid gap-6 md:grid-cols-2">
           {(["salem", "chennai"] as const).map((id) => (
             <div key={id} className="rounded-lg border border-border bg-card p-6">
               <MapPin className="h-5 w-5 text-primary" />
@@ -110,18 +108,8 @@ function Index() {
               <p className="mt-1 text-sm text-muted-foreground">{LOCATIONS[id].address}</p>
             </div>
           ))}
-          <div className="rounded-lg border border-border bg-card p-6">
-            <h3 className="text-lg font-semibold">Optional personal kit · {inr(KIT_FEE)}</h3>
-            <p className="mt-1 text-sm text-muted-foreground">Not required — the training office provides 30+ components and tools. Buy your own kit only if you want to keep practising at home.</p>
-            <p className="mt-2 text-sm text-primary">See the full list of what's included below.</p>
-          </div>
         </div>
         <div className="mt-8"><RegisterButton>Enrol Now</RegisterButton></div>
-      </Section>
-      <Section className="pt-0">
-        <h2 className="text-3xl font-bold md:text-4xl">What's in the kit</h2>
-        <p className="mt-3 max-w-2xl text-muted-foreground">{KIT_INTRO} The personal kit is optional at {inr(KIT_FEE)} — here is exactly what you receive.</p>
-        <KitContents className="mt-8" />
       </Section>
       <CTA />
     </>
