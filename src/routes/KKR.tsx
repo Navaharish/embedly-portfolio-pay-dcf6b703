@@ -27,7 +27,7 @@ export const Route = createFileRoute("/KKR")({
   component: KkrPage,
 });
 
-const STATS = [["4500+", "Students trained"], ["65+", "Trainings conducted"], ["40+", "Partner institutions"], ["15+", "Robots delivered"]];
+const STATS = [["4500+", "Students trained"], ["65+", "Trainings conducted"], ["40+", "Partner institutions"], ["15+", "Robots delivered"]] as const;
 
 const PORTFOLIO = [
   { name: "Sparky AMR", img: sparkyImg.url, alt: "Sparky 100, 250, 500 and 1000 autonomous mobile robots", desc: "A family of autonomous mobile robots for material handling on factory and warehouse floors, in 100, 250, 500 and 1000 kg payload classes that run as one managed fleet.", tech: "ROS 2 · Nav2 · 2D LiDAR SLAM · Fleet management · Autonomous docking" },
@@ -40,7 +40,7 @@ const SERVICES = [
   ["ROS 2 & robotics masterclasses", "From nodes and transforms through SLAM, Nav2 and live deployment."],
   ["Deployment & fleet management", "Site survey, mapping, commissioning and support for AMR fleets."],
   ["Community", "ROS Tamil Nadu chapter and the Rookies Community of 2500+ members."],
-];
+] as const;
 
 const LEARN = [
   [CircuitBoard, "Practical electronics", "Components, circuits and safe soldering."],
@@ -62,7 +62,7 @@ const FAQ = [
   ["What technologies will students explore?", "Electronics, Arduino and ESP32, sensors, PCB design and printing, robotics and drone technology exposure."],
   ["How can students register?", "Fill in the registration form on this page and continue to the secure Razorpay payment page."],
   ["How does payment confirmation work?", "Your registration is saved as Pending. It is marked Paid only after Razorpay confirms your payment, and then you receive a confirmation."],
-];
+] as const;
 
 const EMPTY = { fullName: "", phone: "", whatsapp: "", email: "", college: "", department: "", year: "", city: "", preferredLocation: "Chennai", state: "Tamil Nadu", interest: "", experience: "" };
 
