@@ -28,3 +28,4 @@
 - [x] "Back to website" return page after Razorpay payment
 - [x] Industry collaborators section on the homepage: ETALVIS and KarthiKesh Robotics logo cards, each linking to its own LinkedIn profile
 - [x] Kit rule confirmed with the user: optional for both cities, so the enrolment page stays as it is
+- [x] KKR Robotics Chennai page at /KKR: fixed ₹8,500, mandatory kit, full registration, Razorpay redirect

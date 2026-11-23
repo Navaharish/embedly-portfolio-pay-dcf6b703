@@ -132,52 +132,76 @@ export type Database = {
       registrations: {
         Row: {
           amount_inr: number
+          city: string | null
           college: string
           created_at: string
           department: string
           email: string
+          experience: string | null
           full_name: string
           id: string
+          interest: string | null
+          kit_status: string | null
           location: string
           paid_at: string | null
           payment_status: string
           phone: string
           plan: string
+          preferred_location: string | null
+          program: string
           razorpay_payment_id: string | null
+          state: string | null
+          whatsapp: string | null
           with_kit: boolean
           year_of_study: string
         }
         Insert: {
           amount_inr: number
+          city?: string | null
           college: string
           created_at?: string
           department: string
           email: string
+          experience?: string | null
           full_name: string
           id?: string
+          interest?: string | null
+          kit_status?: string | null
           location: string
           paid_at?: string | null
           payment_status?: string
           phone: string
           plan: string
+          preferred_location?: string | null
+          program?: string
           razorpay_payment_id?: string | null
+          state?: string | null
+          whatsapp?: string | null
           with_kit?: boolean
           year_of_study: string
         }
         Update: {
           amount_inr?: number
+          city?: string | null
           college?: string
           created_at?: string
           department?: string
           email?: string
+          experience?: string | null
           full_name?: string
           id?: string
+          interest?: string | null
+          kit_status?: string | null
           location?: string
           paid_at?: string | null
           payment_status?: string
           phone?: string
           plan?: string
+          preferred_location?: string | null
+          program?: string
           razorpay_payment_id?: string | null
+          state?: string | null
+          whatsapp?: string | null
           with_kit?: boolean
           year_of_study?: string
         }

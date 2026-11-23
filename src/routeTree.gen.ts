@@ -10,6 +10,7 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as KKRRouteImport } from './routes/KKR'
 import { Route as AboutRouteImport } from './routes/about'
 import { Route as ContactRouteImport } from './routes/contact'
 import { Route as EnrolRouteImport } from './routes/enrol'
@@ -25,6 +26,11 @@ import { Route as LovableEmailTransactionalPreviewRouteImport } from './routes/l
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const KKRRoute = KKRRouteImport.update({
+  id: '/KKR',
+  path: '/KKR',
   getParentRoute: () => rootRouteImport,
 } as any)
 const AboutRoute = AboutRouteImport.update({
@@ -87,6 +93,7 @@ const LovableEmailTransactionalPreviewRoute =
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/KKR': typeof KKRRoute
   '/about': typeof AboutRoute
   '/contact': typeof ContactRoute
   '/enrol': typeof EnrolRoute
@@ -101,6 +108,7 @@ export interface FileRoutesByFullPath {
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/KKR': typeof KKRRoute
   '/about': typeof AboutRoute
   '/contact': typeof ContactRoute
   '/enrol': typeof EnrolRoute
@@ -116,6 +124,7 @@ export interface FileRoutesByTo {
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/KKR': typeof KKRRoute
   '/about': typeof AboutRoute
   '/contact': typeof ContactRoute
   '/enrol': typeof EnrolRoute
@@ -132,6 +141,7 @@ export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
     | '/'
+    | '/KKR'
     | '/about'
     | '/contact'
     | '/enrol'
@@ -146,6 +156,7 @@ export interface FileRouteTypes {
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
+    | '/KKR'
     | '/about'
     | '/contact'
     | '/enrol'
@@ -160,6 +171,7 @@ export interface FileRouteTypes {
   id:
     | '__root__'
     | '/'
+    | '/KKR'
     | '/about'
     | '/contact'
     | '/enrol'
@@ -175,6 +187,7 @@ export interface FileRouteTypes {
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  KKRRoute: typeof KKRRoute
   AboutRoute: typeof AboutRoute
   ContactRoute: typeof ContactRoute
   EnrolRoute: typeof EnrolRoute
@@ -195,6 +208,13 @@ declare module '@tanstack/react-router' {
       path: '/'
       fullPath: '/'
       preLoaderRoute: typeof IndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/KKR': {
+      id: '/KKR'
+      path: '/KKR'
+      fullPath: '/KKR'
+      preLoaderRoute: typeof KKRRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/about': {
@@ -279,6 +299,7 @@ declare module '@tanstack/react-router' {
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  KKRRoute: KKRRoute,
   AboutRoute: AboutRoute,
   ContactRoute: ContactRoute,
   EnrolRoute: EnrolRoute,
