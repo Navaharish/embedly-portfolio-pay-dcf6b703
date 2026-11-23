@@ -5,7 +5,6 @@ import { KKR_FEE, KKR_PROGRAM_ID, KKR_ROBOTICS_PAYMENT_URL } from "./kkr";
 const phone = z.string().trim().regex(/^\+?[0-9 ]{10,15}$/);
 export const kkrSchema = z.object({
   fullName: z.string().trim().min(2).max(100),
-  phone,
   whatsapp: phone,
   email: z.string().trim().email().max(200),
   college: z.string().trim().min(2).max(150),
@@ -33,11 +32,11 @@ export const createKkrRegistration = createServerFn({ method: "POST" })
       .eq("program", KKR_PROGRAM_ID).eq("email", email).eq("payment_status", "pending")
       .order("created_at", { ascending: false }).limit(1).maybeSingle();
     const fields = {
-      full_name: data.fullName, phone: data.phone, whatsapp: data.whatsapp, email,
+      full_name: data.fullName, phone: data.whatsapp, whatsapp: data.whatsapp, email,
       college: data.college, department: data.department, year_of_study: data.year,
       city: data.city, state: data.state, preferred_location: data.preferredLocation,
       interest: data.interest, experience: data.experience || null,
-      plan: "classic", location: "chennai", with_kit: true, kit_status: "Mandatory / Included",
+      plan: "classic", location: data.preferredLocation.toLowerCase(), with_kit: true, kit_status: "Mandatory / Included",
       amount_inr: KKR_FEE, program: KKR_PROGRAM_ID,
     };
     const q = existing
@@ -47,7 +46,7 @@ export const createKkrRegistration = createServerFn({ method: "POST" })
     if (error || !row) throw new Error("Could not save your registration. Please try again.");
     const link = new URL(KKR_ROBOTICS_PAYMENT_URL);
     link.searchParams.set("email", data.email);
-    link.searchParams.set("phone", data.phone.replace(/\D/g, "").slice(-10));
+    link.searchParams.set("phone", data.whatsapp.replace(/\D/g, "").slice(-10));
     link.searchParams.set("name", data.fullName);
     return { id: row.id, paymentUrl: link.toString() };
   });

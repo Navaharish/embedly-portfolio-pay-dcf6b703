@@ -15,13 +15,14 @@ import { KKR_DURATION, KKR_FEE, KKR_START } from "@/lib/kkr";
 import { createKkrRegistration, kkrSchema } from "@/lib/kkr-registration.functions";
 import { meta, CONTACT_EMAIL, CONTACT_PHONES } from "@/lib/site";
 import kkrLogo from "@/assets/karthikesh-robotics-logo.png.asset.json";
+import ceoImg from "@/assets/kkr-ceo-karthikesh.jpg.asset.json";
 import sparkyImg from "@/assets/kkr-sparky-amr.jpg.asset.json";
 import bumpyImg from "@/assets/kkr-bumpy-robot.png.asset.json";
 
 export const Route = createFileRoute("/KKR")({
   staticData: { sitemap: true },
   head: () => {
-    const h = meta("Embeddly × KKR Robotics — Chennai Program (₹8,500)", "A 2-week Chennai program by Embeddly and KarthiKesh Robotics: electronics, embedded systems, PCB design and robotics exposure, with your own 30+ component kit included for ₹8,500.");
+    const h = meta("Embeddly × KKR Robotics — Salem & Chennai Program (₹8,500)", "A 2-week program by Embeddly and KarthiKesh Robotics in Salem or Chennai: electronics, embedded systems, PCB design and robotics exposure, with your own 30+ component kit included for ₹8,500.");
     return { ...h, links: [{ rel: "canonical", href: "https://embeddly.in/KKR" }] };
   },
   component: KkrPage,
@@ -48,13 +49,13 @@ const LEARN = [
   [Radio, "Sensors & interfacing", "Temperature, gas, ultrasonic, PIR, relays and servos."],
   [Wrench, "PCB design & printing", "From layout to a printed board you made."],
   [Bot, "Robotics exposure", "See how electronics and code drive real robots at KKR."],
-  [Plane, "Drone technology", "Exposure to drone technology in Chennai."],
+  [Plane, "Drone technology", "Exposure to drone technology."],
 ] as const;
 
 const FAQ = [
-  ["What is the Embeddly × KKR Robotics program?", "A Chennai-focused program where Embeddly teaches practical electronics and embedded systems, and KarthiKesh Robotics gives you exposure to real robotics technology."],
-  ["Who can register?", "Engineering students who want to attend the Chennai-based KKR Robotics collaboration program."],
-  ["Is this program specific to Chennai?", "Yes. Training takes place in Chennai. If you are from outside Chennai you can still register, and we'll confirm participation arrangements with you."],
+  ["What is the Embeddly × KKR Robotics program?", "A program where Embeddly teaches practical electronics and embedded systems, and KarthiKesh Robotics gives you exposure to real robotics technology."],
+  ["Who can register?", "Engineering students who want to attend the KKR Robotics collaboration program in Salem or Chennai."],
+  ["Where does the training happen?", "In Salem or Chennai — you choose your preferred location in the registration form."],
   ["What is the program duration?", `${KKR_DURATION}, ${KKR_START.toLowerCase()}.`],
   ["What does the ₹8,500 fee include?", "Program training and practical learning, the KKR Robotics collaboration experience and your own personal electronics kit. There are no other charges."],
   ["Is the electronics kit compulsory?", "Yes, for this program the kit is mandatory and already included in ₹8,500."],
@@ -64,7 +65,7 @@ const FAQ = [
   ["How does payment confirmation work?", "Your registration is saved as Pending. It is marked Paid only after Razorpay confirms your payment, and then you receive a confirmation."],
 ] as const;
 
-const EMPTY = { fullName: "", phone: "", whatsapp: "", email: "", college: "", department: "", year: "", city: "", preferredLocation: "Chennai", state: "Tamil Nadu", interest: "", experience: "" };
+const EMPTY = { fullName: "", whatsapp: "", email: "", college: "", department: "", year: "", city: "", preferredLocation: "Chennai", state: "Tamil Nadu", interest: "", experience: "" };
 
 function KkrPage() {
   const [form, setForm] = useState(EMPTY);
@@ -75,7 +76,6 @@ function KkrPage() {
   const submit = useServerFn(createKkrRegistration);
   const payload = { ...form, ...checks };
   const valid = kkrSchema.safeParse(payload).success;
-  const outsideChennai = form.city.trim().length > 2 && !/chennai/i.test(form.city);
 
   async function pay() {
     if (!valid) return;
@@ -102,13 +102,13 @@ function KkrPage() {
       <section className="border-b border-border bg-muted">
         <div className="mx-auto grid max-w-6xl items-center gap-10 px-5 py-16 md:grid-cols-2 md:py-20">
           <div>
-            <p className="text-sm font-semibold text-secondary">Exclusive Chennai region program · {KKR_START}</p>
+            <p className="text-sm font-semibold text-secondary">Salem & Chennai program · {KKR_START}</p>
             <h1 className="mt-4 text-4xl font-bold text-primary md:text-6xl">Embeddly × KKR Robotics</h1>
             <p className="mt-5 text-lg text-muted-foreground">Learn Electronics. Explore Robotics. Build Real-World Technology.</p>
-            <p className="mt-4 text-muted-foreground">Embeddly teaches practical electronics and embedded systems. KarthiKesh Robotics shows you how that knowledge powers real robots. {KKR_DURATION}, in Chennai, with your own kit included.</p>
+            <p className="mt-4 text-muted-foreground">Embeddly teaches practical electronics and embedded systems. KarthiKesh Robotics shows you how that knowledge powers real robots. {KKR_DURATION}, in Salem or Chennai, with your own kit included.</p>
             <div className="mt-8 flex flex-wrap items-center gap-4">
               <Button asChild size="lg"><a href="#register">Register for {inr(KKR_FEE)}</a></Button>
-              <span className="flex items-center gap-2 text-sm text-muted-foreground"><MapPin className="h-4 w-4 text-primary" />Chennai</span>
+              <span className="flex items-center gap-2 text-sm text-muted-foreground"><MapPin className="h-4 w-4 text-primary" />Salem · Chennai</span>
             </div>
           </div>
           <img src={sparkyImg.url} alt="KKR Sparky autonomous mobile robots" className="w-full rounded-lg border border-border bg-card" />
@@ -126,6 +126,14 @@ function KkrPage() {
               {STATS.map(([n, l]) => <div key={l} className="rounded-lg border border-border bg-card p-4"><dt className="text-2xl font-bold text-primary">{n}</dt><dd className="text-xs text-muted-foreground">{l}</dd></div>)}
             </dl>
             <p className="mt-2 text-xs text-muted-foreground">Figures from the KKR brochure, as of October 2025.</p>
+            <div className="mt-8 flex items-center gap-4 rounded-lg border border-border bg-card p-4">
+              <img src={ceoImg.url} alt="Karthikesh J G, Founder and CEO of KarthiKesh Robotics" className="h-16 w-16 rounded-full border border-border object-cover" />
+              <div>
+                <div className="font-semibold">Karthikesh J G</div>
+                <div className="text-sm text-secondary">Founder & CEO, KarthiKesh Robotics</div>
+                <p className="mt-1 text-sm text-muted-foreground">Leads KKR's robotics products, training and industry deployments — and hosts this program's robotics exposure.</p>
+              </div>
+            </div>
           </div>
         </div>
       </Section>
@@ -171,25 +179,34 @@ function KkrPage() {
             <div className="mt-1 text-5xl font-bold text-primary">{inr(KKR_FEE)}</div>
             <p className="mt-1 text-xs text-muted-foreground">Fixed · one package · no add-ons</p>
             <ul className="mt-5 space-y-2 text-sm">
-              {[`${KKR_DURATION} training, ${KKR_START.toLowerCase()}`, "Practical electronics & embedded learning", "KKR Robotics collaboration experience", "Your own 30+ component kit (mandatory)", "Training in Chennai"].map((i) => <li key={i} className="flex gap-2"><Check className="mt-0.5 h-4 w-4 shrink-0 text-primary" />{i}</li>)}
+              {[`${KKR_DURATION} training, ${KKR_START.toLowerCase()}`, "Practical electronics & embedded learning", "KKR Robotics collaboration experience", "Your own 30+ component kit (mandatory)", "Training in Salem or Chennai"].map((i) => <li key={i} className="flex gap-2"><Check className="mt-0.5 h-4 w-4 shrink-0 text-primary" />{i}</li>)}
             </ul>
           </aside>
           <div className="rounded-lg border border-border bg-card p-6 md:p-8">
             <h2 className="text-2xl font-bold">Student registration</h2>
             <h3 className="mt-6 font-semibold">Personal details</h3>
-            <div className="mt-3 grid gap-4 md:grid-cols-2">{f("fullName", "Full name")}{f("email", "Email address", "email")}{f("phone", "Mobile number", "tel")}{f("whatsapp", "WhatsApp number", "tel")}</div>
+            <div className="mt-3 grid gap-4 md:grid-cols-2">{f("fullName", "Full name")}{f("email", "Email address", "email")}{f("whatsapp", "WhatsApp number", "tel")}</div>
             <h3 className="mt-6 font-semibold">Academic details</h3>
             <div className="mt-3 grid gap-4 md:grid-cols-3">{f("college", "College name")}{f("department", "Department / Branch")}{f("year", "Current year of study")}</div>
             <h3 className="mt-6 font-semibold">Location details</h3>
-            <div className="mt-3 grid gap-4 md:grid-cols-3">{f("city", "City")}{f("preferredLocation", "Preferred training location")}{f("state", "State")}</div>
-            {outsideChennai && <p className="mt-3 rounded-lg border border-border bg-muted p-3 text-sm">This program is Chennai-focused. You can still register — we'll contact you to confirm participation arrangements.</p>}
+            <div className="mt-3 grid gap-4 md:grid-cols-3">
+              {f("city", "City")}
+              <div className="space-y-1.5">
+                <Label htmlFor="preferredLocation">Preferred training location</Label>
+                <select id="preferredLocation" value={form.preferredLocation} onChange={(e) => setForm({ ...form, preferredLocation: e.target.value })} className="flex h-9 w-full rounded-md border border-input bg-background px-3 py-1 text-sm shadow-sm focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring">
+                  <option value="Chennai">Chennai</option>
+                  <option value="Salem">Salem</option>
+                </select>
+              </div>
+              {f("state", "State")}
+            </div>
             <h3 className="mt-6 font-semibold">Additional details</h3>
             <div className="mt-3 space-y-4">
               <div className="space-y-1.5"><Label htmlFor="interest">Why are you interested in this program?</Label><Textarea id="interest" value={form.interest} onChange={(e) => setForm({ ...form, interest: e.target.value })} /></div>
               <div className="space-y-1.5"><Label htmlFor="experience">Previous electronics or robotics experience (optional)</Label><Textarea id="experience" value={form.experience} onChange={(e) => setForm({ ...form, experience: e.target.value })} /></div>
             </div>
             <div className="mt-6 space-y-3">
-              {box("c1", "I understand that this is a Chennai-focused KKR Robotics collaboration program.")}
+              {box("c1", "I understand that this is a KKR Robotics collaboration program held in Salem or Chennai.")}
               {box("c2", `I understand that the personal electronics kit is mandatory and included in the ${inr(KKR_FEE)} fee.`)}
               {box("c3", "I have reviewed the program details and applicable terms and conditions.")}
               {box("c4", "I consent to the use of my information for registration and program communication.")}
