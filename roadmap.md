@@ -27,5 +27,6 @@
 - [x] Replace the homepage trainer LinkedIn text with a clear button using the same verified address as Contact; browser clicks reach LinkedIn without a site 404
 - [x] "Back to website" return page after Razorpay payment
 - [x] Industry collaborators section on the homepage: ETALVIS and KarthiKesh Robotics logo cards, each linking to its own LinkedIn profile
+- [x] Remove the homepage industry collaborators section at the user's request
 - [x] Kit rule confirmed with the user: optional for both cities, so the enrolment page stays as it is
 - [x] KKR Robotics Chennai page at /KKR: fixed ₹8,500, mandatory kit, full registration, Razorpay redirect

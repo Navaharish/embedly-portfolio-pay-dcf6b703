@@ -6,7 +6,6 @@ import { RegisterButton, Section, CTA } from "@/components/site";
 import { PlanCard } from "@/components/plan-cards";
 import { LOCATIONS } from "@/lib/plans";
 import { TrainerProfile } from "@/components/trainer-profile";
-import { Collaborators } from "@/components/collaborators";
 import { Button } from "@/components/ui/button";
 import { meta } from "@/lib/site";
 
@@ -91,7 +90,6 @@ function Index() {
           ))}
         </div>
       </Section>
-      <Collaborators className="pt-0" />
       <Section className="pt-0">
         <h2 className="text-3xl font-bold md:text-4xl">Course plans</h2>
         <div className="mt-8 grid gap-6 md:grid-cols-2">
