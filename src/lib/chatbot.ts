@@ -27,7 +27,7 @@ export function answerFor(question: string): ChatAnswer {
 
   if (mentions("price", "prices", "cost", "fee", "fees", "plan")) {
     return {
-      text: `Basic is ${inr(PLANS.basic.price)} for 1 week. Classic is ${inr(PLANS.classic.price)} for 2 weeks and adds the mentor session and KarthiKesh Robotics visit. A personal kit is optional at ${inr(KIT_FEE)}.`,
+      text: `Basic is ${inr(PLANS.basic.price)} for 1 week. Classic is ${inr(PLANS.classic.price)} for 2 weeks and adds the KarthiKesh Robotics visit. A personal kit is optional at ${inr(KIT_FEE)}.`,
       action: { label: "Compare and enrol", to: "/enrol" },
     };
   }

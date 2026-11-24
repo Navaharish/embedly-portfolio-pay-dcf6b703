@@ -16,7 +16,6 @@ const faqs = [
   ["How many seats are there?", "The batch is limited to 24 students."],
   ["Do I get a certificate?", "Yes. Both plans include an internship and training certificate."],
   ["Do I have to buy the electronics kit?", "No. You can use the 30+ components and tools at the training office. The personal kit (+₹3,000) is optional, for owning it and practising at home. It includes Arduino UNO SMD, ESP32, breadboard and copper-clad board, soldering iron with stand and lead, digital multimeter, jumper wires, SG90 servo, DHT/LM35, DHT11, MQ-2, ultrasonic, LDR and PIR sensors, 5V relay, buzzer, LEDs, general-purpose PCB, resistors and resistor box, 10K potentiometer, female pin headers, and safety gloves, mask and protective glasses (2 sets)."],
-  ["What are the mentor sessions?", "The Classic Plan includes a two-day mentoring session with Balajee Seshadri, who brings 40+ years of electronics expertise."],
   ["What is the KarthiKesh Robotics visit?", "The Classic Plan includes a two-day visit to KarthiKesh Robotics, Chennai, for drone technology exposure — including for students training in Salem. Travel, food and accommodation are not included unless confirmed separately."],
   ["How do I enrol?", "Use any \"Enrol Now\" button, choose your plan, location and kit, fill in your details and continue to the secure Razorpay payment page."],
 ] as const;

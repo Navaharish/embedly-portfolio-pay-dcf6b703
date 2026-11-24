@@ -16,7 +16,7 @@ export const PLANS = {
       "PCB printing",
       "Practical hardware learning and project activities",
     ],
-    excludes: ["Two-day mentoring session with Balajee Seshadri", "Two-day KarthiKesh Robotics Chennai visit"],
+    excludes: ["Two-day KarthiKesh Robotics Chennai visit"],
   },
   classic: {
     name: "Classic Plan",
@@ -27,7 +27,6 @@ export const PLANS = {
       "Internship and training certificate",
       "Access to 30+ electronic components and tools at the training office",
       "PCB design and PCB printing",
-      "Two-day mentoring session with Balajee Seshadri (40+ years of electronics expertise)",
       "Two-day visit to KarthiKesh Robotics, Chennai, for drone technology exposure",
     ],
     excludes: [] as string[],

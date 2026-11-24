@@ -26,7 +26,7 @@
 - [x] Add a basic website chatbot for plans, prices, locations, kit, dates, enrolment and contact handoff; tested on desktop and mobile
 - [x] Replace the homepage trainer LinkedIn text with a clear button using the same verified address as Contact; browser clicks reach LinkedIn without a site 404
 - [x] "Back to website" return page after Razorpay payment
-- [x] Industry collaborators section on the homepage: ETALVIS and KarthiKesh Robotics logo cards, each linking to its own LinkedIn profile
-- [x] Remove the homepage industry collaborators section at the user's request
+- [x] Industry collaborators section on the homepage: KarthiKesh Robotics logo card linking to its own LinkedIn page
+- [x] Remove Balajee Seshadri / ETALVIS from the whole site (card, plan inclusions, FAQ, chatbot) while keeping KarthiKesh Robotics and the /KKR page
 - [x] Kit rule confirmed with the user: optional for both cities, so the enrolment page stays as it is
 - [x] KKR Robotics Chennai page at /KKR: fixed ₹8,500, mandatory kit, full registration, Razorpay redirect

@@ -1,4 +1,3 @@
-import etalvisLogo from "@/assets/etalvis-logo.png.asset.json";
 import karthikeshLogo from "@/assets/karthikesh-robotics-logo.png.asset.json";
 
 export type Collaborator = {
@@ -13,15 +12,6 @@ export type Collaborator = {
 };
 
 export const COLLABORATORS: Collaborator[] = [
-  {
-    name: "Balajee Seshadri",
-    role: "Electronics Industry Mentor · Embedded Systems Engineer",
-    line: "40+ years of electronics industry experience. Mentors Embeddly students on fundamentals, practical skills and core-engineering career readiness.",
-    logo: etalvisLogo.url,
-    logoAlt: "ETALVIS",
-    linkedin: "https://www.linkedin.com/in/balajeeseshadri/",
-    linkedinLabel: "View LinkedIn profile",
-  },
   {
     name: "KarthiKesh Robotics Private Limited",
     role: "Robotics & Technology Collaborator",
