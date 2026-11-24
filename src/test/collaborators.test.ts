@@ -18,6 +18,7 @@ describe("industry collaborators", () => {
   it("keeps KarthiKesh Robotics as the collaborator with its own links", () => {
     expect(COLLABORATORS).toHaveLength(1);
     const c = COLLABORATORS[0];
+    if (!c) throw new Error("KarthiKesh Robotics collaborator entry is missing");
     expect(c.name).toBe("KarthiKesh Robotics Private Limited");
     expect(c.linkedin).toBe("https://www.linkedin.com/company/89769577/");
     expect(c.website).toBe("https://www.karthikeshrobotics.in/");
