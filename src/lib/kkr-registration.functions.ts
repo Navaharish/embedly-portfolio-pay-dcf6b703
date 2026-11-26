@@ -26,11 +26,7 @@ export const createKkrRegistration = createServerFn({ method: "POST" })
   .handler(async ({ data }) => {
     const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
     const email = data.email.toLowerCase();
-    // Reuse a pending KKR registration for the same email so retries don't duplicate.
-    const { data: existing } = await supabaseAdmin
-      .from("registrations").select("id")
-      .eq("program", KKR_PROGRAM_ID).eq("email", email).eq("payment_status", "pending")
-      .order("created_at", { ascending: false }).limit(1).maybeSingle();
+    // Always create a new row: callers are anonymous, so they must never modify existing registrations.
     const fields = {
       full_name: data.fullName, phone: data.whatsapp, whatsapp: data.whatsapp, email,
       college: data.college, department: data.department, year_of_study: data.year,
@@ -39,10 +35,8 @@ export const createKkrRegistration = createServerFn({ method: "POST" })
       plan: "classic", location: data.preferredLocation.toLowerCase(), with_kit: true, kit_status: "Mandatory / Included",
       amount_inr: KKR_FEE, program: KKR_PROGRAM_ID,
     };
-    const q = existing
-      ? supabaseAdmin.from("registrations").update(fields).eq("id", existing.id).select("id").single()
-      : supabaseAdmin.from("registrations").insert(fields).select("id").single();
-    const { data: row, error } = await q;
+    const { data: row, error } = await supabaseAdmin
+      .from("registrations").insert(fields).select("id").single();
     if (error || !row) throw new Error("Could not save your registration. Please try again.");
     const link = new URL(KKR_ROBOTICS_PAYMENT_URL);
     link.searchParams.set("email", data.email);
