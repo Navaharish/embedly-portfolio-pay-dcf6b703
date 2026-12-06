@@ -36,6 +36,13 @@
       "when": 1795420758383,
       "tag": "0004_kkr_registration_fields",
       "breakpoints": true
+    },
+    {
+      "idx": 5,
+      "version": "7",
+      "when": 1796561612935,
+      "tag": "0005_restrict_role_checks_to_caller",
+      "breakpoints": true
     }
   ]
 }

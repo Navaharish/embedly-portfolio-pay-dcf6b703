@@ -24,6 +24,7 @@ export type Database = {
           updated_at: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           course?: string
           created_at?: string
@@ -66,6 +67,7 @@ export type Database = {
           status: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           amount_paise?: number | null
           created_at?: string
@@ -111,6 +113,7 @@ export type Database = {
           phone: string | null
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           email?: string | null
@@ -155,6 +158,7 @@ export type Database = {
           with_kit: boolean
           year_of_study: string
         }
+        ComputedFields: never
         Insert: {
           amount_inr: number
           city?: string | null
@@ -213,6 +217,7 @@ export type Database = {
           role: Database["public"]["Enums"]["app_role"]
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           id?: string
           role: Database["public"]["Enums"]["app_role"]
