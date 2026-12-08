@@ -30,3 +30,6 @@
 - [x] Remove Balajee Seshadri / ETALVIS from the whole site (card, plan inclusions, FAQ, chatbot) while keeping KarthiKesh Robotics and the /KKR page
 - [x] Kit rule confirmed with the user: optional for both cities, so the enrolment page stays as it is
 - [x] KKR Robotics Chennai page at /KKR: fixed ₹8,500, mandatory kit, full registration, Razorpay redirect
+- [x] Add independent /pcbworkshop page with confirmed event details, payment-coming-soon notice and secondary WhatsApp community link
+- [x] Prepare and test the PCB workshop confirmation email template without connecting any send trigger
+- [x] Verify the workshop page and existing home/enrolment flows on desktop and mobile

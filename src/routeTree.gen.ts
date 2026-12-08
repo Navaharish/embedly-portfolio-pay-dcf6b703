@@ -17,6 +17,7 @@ import { Route as EnrolRouteImport } from './routes/enrol'
 import { Route as ExperienceRouteImport } from './routes/experience'
 import { Route as FaqRouteImport } from './routes/faq'
 import { Route as PaymentCompleteRouteImport } from './routes/payment-complete'
+import { Route as PcbworkshopRouteImport } from './routes/pcbworkshop'
 import { Route as ProgramRouteImport } from './routes/program'
 import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
 import { Route as TrainerRouteImport } from './routes/trainer'
@@ -63,6 +64,11 @@ const PaymentCompleteRoute = PaymentCompleteRouteImport.update({
   path: '/payment-complete',
   getParentRoute: () => rootRouteImport,
 } as any)
+const PcbworkshopRoute = PcbworkshopRouteImport.update({
+  id: '/pcbworkshop',
+  path: '/pcbworkshop',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ProgramRoute = ProgramRouteImport.update({
   id: '/program',
   path: '/program',
@@ -100,6 +106,7 @@ export interface FileRoutesByFullPath {
   '/experience': typeof ExperienceRoute
   '/faq': typeof FaqRoute
   '/payment-complete': typeof PaymentCompleteRoute
+  '/pcbworkshop': typeof PcbworkshopRoute
   '/program': typeof ProgramRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/trainer': typeof TrainerRoute
@@ -115,6 +122,7 @@ export interface FileRoutesByTo {
   '/experience': typeof ExperienceRoute
   '/faq': typeof FaqRoute
   '/payment-complete': typeof PaymentCompleteRoute
+  '/pcbworkshop': typeof PcbworkshopRoute
   '/program': typeof ProgramRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/trainer': typeof TrainerRoute
@@ -131,6 +139,7 @@ export interface FileRoutesById {
   '/experience': typeof ExperienceRoute
   '/faq': typeof FaqRoute
   '/payment-complete': typeof PaymentCompleteRoute
+  '/pcbworkshop': typeof PcbworkshopRoute
   '/program': typeof ProgramRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/trainer': typeof TrainerRoute
@@ -148,6 +157,7 @@ export interface FileRouteTypes {
     | '/experience'
     | '/faq'
     | '/payment-complete'
+    | '/pcbworkshop'
     | '/program'
     | '/sitemap.xml'
     | '/trainer'
@@ -163,6 +173,7 @@ export interface FileRouteTypes {
     | '/experience'
     | '/faq'
     | '/payment-complete'
+    | '/pcbworkshop'
     | '/program'
     | '/sitemap.xml'
     | '/trainer'
@@ -178,6 +189,7 @@ export interface FileRouteTypes {
     | '/experience'
     | '/faq'
     | '/payment-complete'
+    | '/pcbworkshop'
     | '/program'
     | '/sitemap.xml'
     | '/trainer'
@@ -194,6 +206,7 @@ export interface RootRouteChildren {
   ExperienceRoute: typeof ExperienceRoute
   FaqRoute: typeof FaqRoute
   PaymentCompleteRoute: typeof PaymentCompleteRoute
+  PcbworkshopRoute: typeof PcbworkshopRoute
   ProgramRoute: typeof ProgramRoute
   SitemapDotxmlRoute: typeof SitemapDotxmlRoute
   TrainerRoute: typeof TrainerRoute
@@ -259,6 +272,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof PaymentCompleteRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/pcbworkshop': {
+      id: '/pcbworkshop'
+      path: '/pcbworkshop'
+      fullPath: '/pcbworkshop'
+      preLoaderRoute: typeof PcbworkshopRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/program': {
       id: '/program'
       path: '/program'
@@ -306,6 +326,7 @@ const rootRouteChildren: RootRouteChildren = {
   ExperienceRoute: ExperienceRoute,
   FaqRoute: FaqRoute,
   PaymentCompleteRoute: PaymentCompleteRoute,
+  PcbworkshopRoute: PcbworkshopRoute,
   ProgramRoute: ProgramRoute,
   SitemapDotxmlRoute: SitemapDotxmlRoute,
   TrainerRoute: TrainerRoute,
