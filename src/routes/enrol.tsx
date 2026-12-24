@@ -8,7 +8,7 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Checkbox } from "@/components/ui/checkbox";
-import { LOCATIONS, PLANS, START_DATE, inr, totalFor, normalizePromoCode, PROMO_CODE, checkoutReadyFor } from "@/lib/plans";
+import { LOCATIONS, PLANS, START_DATE, WORKSHOP_NAME, inr, totalFor, normalizePromoCode, PROMO_CODE, checkoutReadyFor } from "@/lib/plans";
 import { createRegistration } from "@/lib/registration.functions";
 import { registrationSchema } from "@/lib/registration";
 import { useMutation } from "@tanstack/react-query";
@@ -16,7 +16,7 @@ import { meta } from "@/lib/site";
 
 export const Route = createFileRoute("/enrol")({
   staticData: { sitemap: true },
-  head: () => meta("Enrol — Embeddly Hardware Training", "Enrol in Embeddly’s one-week Basic Plan in Salem for ₹4,000. Apply a valid promo code, enter your details and review your fee."),
+  head: () => meta("Enrol — Embeddly 2.0 Workshop", "Review Embeddly 2.0’s one-week Basic Plan in Salem for ₹4,000, planned for February 2027. Apply CHRISTMAS10 for ₹3,600 and enter your details."),
   component: Enrol,
 });
 
@@ -61,7 +61,7 @@ function Enrol() {
 
   return (
     <>
-      <PageHero eyebrow={`Enrolment · ${START_DATE}`} title="Your one-week workshop.">Review your Basic Plan and Salem venue, enter your details and check the total before you pay.</PageHero>
+      <PageHero eyebrow={`Enrolment · ${START_DATE}`} title={`${WORKSHOP_NAME} — your one-week workshop.`}>Review your Basic Plan and Salem venue, enter your details and check the total before you pay.</PageHero>
       <Section className="pt-10">
         <ol className="mb-10 flex flex-wrap gap-2 text-xs font-semibold">
           {STEPS.map((s, i) => (

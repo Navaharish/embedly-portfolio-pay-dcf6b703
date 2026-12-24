@@ -4,7 +4,7 @@ import { CountUp } from "@/components/count-up";
 import hero from "@/assets/hero-pcb.jpg";
 import { RegisterButton, Section, CTA } from "@/components/site";
 import { PlanCard } from "@/components/plan-cards";
-import { LOCATIONS } from "@/lib/plans";
+import { LOCATIONS, START_DATE, WORKSHOP_NAME } from "@/lib/plans";
 import { TrainerProfile } from "@/components/trainer-profile";
 import { Collaborators } from "@/components/collaborators";
 import { Button } from "@/components/ui/button";
@@ -12,7 +12,7 @@ import { meta } from "@/lib/site";
 
 export const Route = createFileRoute("/")({
   staticData: { sitemap: true },
-  head: () => meta("Embeddly — Learn Hardware by Building It", "Hands-on electronics, embedded systems and PCB design internship training by Embeddly, an initiative of Squaroots Technology LLP."),
+  head: () => meta("Embeddly 2.0 — Hands-on Hardware Workshop", "Embeddly 2.0: a one-week electronics, embedded systems and PCB design workshop in Salem, planned for the first week of February 2027."),
   component: Index,
 });
 
@@ -30,7 +30,7 @@ function Index() {
         <img src={hero} alt="Soldering a circuit board" width={1600} height={1104} className="absolute inset-0 h-full w-full object-cover" />
         <div className="absolute inset-0 bg-hero-overlay" />
         <div className="relative mx-auto max-w-6xl px-5 py-12 md:py-24 text-hero-foreground">
-          <p className="text-sm font-semibold text-hero-muted">Learn by Building. Build by Doing.</p>
+          <p className="text-sm font-semibold text-hero-muted">{WORKSHOP_NAME} · Learn by Building. Build by Doing.</p>
           <h1 className="mt-5 max-w-3xl text-4xl font-bold leading-[1.05] md:text-7xl">Don't Just Learn Electronics. <span>Build It.</span></h1>
           <p className="mt-6 max-w-xl text-lg text-hero-muted">Get hands-on experience in electronics, embedded systems, PCB design, and hardware prototyping through Embeddly's practical internship training program.</p>
           <div className="mt-10 flex flex-wrap gap-4">
@@ -39,7 +39,7 @@ function Index() {
           </div>
           <div className="mt-8 flex flex-wrap gap-x-6 gap-y-2 text-sm text-hero-muted">
             <span className="inline-flex items-center gap-2"><MapPin className="h-4 w-4 text-secondary" />Salem, Tamil Nadu</span>
-            <span className="inline-flex items-center gap-2"><CalendarDays className="h-4 w-4 text-secondary" />From 7 December 2026</span>
+            <span className="inline-flex items-center gap-2"><CalendarDays className="h-4 w-4 text-secondary" />{START_DATE}</span>
           </div>
           <p className="mt-4 text-sm text-hero-muted">An initiative by Squaroots Technology LLP.</p>
         </div>

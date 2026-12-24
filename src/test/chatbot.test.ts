@@ -12,7 +12,7 @@ describe("website chatbot answers", () => {
   });
 
   it("gives the confirmed course start date", () => {
-    expect(answerFor("When does the course start?").text).toContain("7 December 2026");
+    expect(answerFor("When does the course start?").text).toContain("First week of February 2027");
   });
 
   it("hands unknown questions to the team", () => {

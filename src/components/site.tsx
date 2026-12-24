@@ -1,6 +1,7 @@
 import { Link } from "@tanstack/react-router";
 import { useState, type ReactNode } from "react";
 import { Menu, X, ArrowUpRight } from "lucide-react";
+import { START_DATE, WORKSHOP_NAME } from "@/lib/plans";
 import { NAV, LINKEDIN_URL, CONTACT_EMAIL, CONTACT_PHONES } from "@/lib/site";
 import embeddlyLogo from "@/assets/embeddly-logo.png.asset.json";
 import squarootsLogo from "@/assets/squaroots-logo.png.asset.json";
@@ -103,7 +104,7 @@ export function CTA() {
     <section className="border-t border-border bg-accent">
       <div className="mx-auto max-w-6xl px-5 py-14 text-center md:py-20">
         <h2 className="text-3xl font-bold text-primary md:text-4xl">Ready to build real hardware?</h2>
-        <p className="mx-auto mt-3 max-w-xl text-muted-foreground">Only 24 seats. Training starts from 7 December 2026 in Salem.</p>
+        <p className="mx-auto mt-3 max-w-xl text-muted-foreground">Only 24 seats. {WORKSHOP_NAME} in Salem · {START_DATE}.</p>
         <div className="mt-8 flex justify-center"><RegisterButton /></div>
       </div>
     </section>

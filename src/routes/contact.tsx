@@ -1,11 +1,12 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { MapPin, Linkedin, CreditCard, Mail, Phone } from "lucide-react";
 import { PageHero, Section, RegisterButton } from "@/components/site";
+import { START_DATE, WORKSHOP_NAME } from "@/lib/plans";
 import { meta, LINKEDIN_URL, CONTACT_EMAIL, CONTACT_PHONES, CONTACT_TEL } from "@/lib/site";
 
 export const Route = createFileRoute("/contact")({
   staticData: { sitemap: true },
-  head: () => meta("Contact & Register — Embeddly", "Register your interest in the Embeddly Hardware Internship Training Program through our registration form."),
+  head: () => meta("Contact & Register — Embeddly", "Contact the Embeddly 2.0 team about the one-week Salem workshop planned for February 2027, enrolment and fees."),
   component: Contact,
 });
 
@@ -13,7 +14,7 @@ function Contact() {
   return (
     <>
       <PageHero eyebrow="Contact & register" title="Secure your seat.">
-        Review your one-week Basic Plan in Salem, enter your details, then review your fee. Only 24 seats; starts from 7 December 2026.
+        Review your one-week {WORKSHOP_NAME} Basic Plan in Salem, enter your details, then review your fee. Only 24 seats; {START_DATE}.
       </PageHero>
       <Section>
         <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">

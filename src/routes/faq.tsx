@@ -2,7 +2,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 import { PageHero, Section, CTA } from "@/components/site";
 import { meta } from "@/lib/site";
-import { PLANS, LOCATIONS, inr } from "@/lib/plans";
+import { PLANS, LOCATIONS, START_DATE, inr } from "@/lib/plans";
 
 export const Route = createFileRoute("/faq")({
   staticData: { sitemap: true },
@@ -12,7 +12,7 @@ export const Route = createFileRoute("/faq")({
 
 const faqs = [
   ["How long is the program?", `The ${PLANS.basic.name} is a one-week workshop. The standard fee is ${inr(PLANS.basic.price)}. A valid 10% promo code reduces it to ₹3,600.`],
-  ["When does it start?", "Training starts from 7 December 2026."],
+  ["When does it start?", `Embeddly 2.0 is planned for the ${START_DATE.replace(" (planned)", "").replace(/^First/, "first")}. The exact start day will be confirmed.`],
   ["Where is it held?", `The workshop is held in Salem at ${LOCATIONS.salem.address}.`],
   ["How many seats are there?", "The batch is limited to 24 students."],
   ["Do I get a certificate?", "Yes. The Basic Plan includes an internship and training certificate."],

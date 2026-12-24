@@ -1,5 +1,6 @@
 # Roadmap
 
+- [x] Rename standard workshop to Embeddly 2.0 and replace December dates with planned first week of February 2027 across pages, chatbot and confirmation email; preserve payment pause and separate KKR date.
 - [x] Remove cancelled January PCB workshop content and its email preview; redirect old /pcbworkshop links home, exclude from sitemap.
 - [x] Standard enrolment: one-week Basic Plan ₹4,000, fixed Salem address, no kit purchase, existing details and review/pay below.
 - [x] Add CHRISTMAS10 with a 10% discount to ₹3,600 and enforce valid fixed selections server-side.

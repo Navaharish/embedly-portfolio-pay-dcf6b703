@@ -2,17 +2,18 @@ import { createFileRoute } from "@tanstack/react-router";
 import { Clock, CalendarDays, Hand, MapPin, Users, Package, GraduationCap, Award } from "lucide-react";
 import { PageHero, Section, CTA, RegisterButton } from "@/components/site";
 import { TrainerProfile } from "@/components/trainer-profile";
+import { START_DATE, WORKSHOP_NAME } from "@/lib/plans";
 import { meta } from "@/lib/site";
 
 export const Route = createFileRoute("/program")({
   staticData: { sitemap: true },
-  head: () => meta("Hardware Internship Training Program — Embeddly", "One-week offline Basic Plan workshop in Salem for ₹4,000: electronics, PCB design, fabrication and hands-on prototyping."),
+  head: () => meta("Embeddly 2.0 Workshop — Training Program", "Embeddly 2.0 is a one-week offline workshop in Salem for ₹4,000, planned for the first week of February 2027: electronics, PCB design and hands-on prototyping."),
   component: Program,
 });
 
 const details = [
   [Clock, "Duration", "1 week (Basic Plan)"],
-  [CalendarDays, "Start date", "From 7 December 2026"],
+  [CalendarDays, "Start date", START_DATE],
   [Hand, "Mode", "Offline, hands-on learning"],
   [MapPin, "Venue", "Sai Foundation, Sona College of Technology, Salem"],
   [Users, "Batch capacity", "24 students only"],
@@ -28,7 +29,7 @@ const learn = [
 function Program() {
   return (
     <>
-      <PageHero eyebrow="Featured program" title="Hardware Internship Training Program">
+      <PageHero eyebrow="Featured program" title={`${WORKSHOP_NAME} Workshop`}>
         A practical, mentor-guided learning experience for students interested in electronics and hardware development.
       </PageHero>
       <Section>

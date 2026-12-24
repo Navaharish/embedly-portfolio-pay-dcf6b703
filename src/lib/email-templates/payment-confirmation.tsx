@@ -12,6 +12,8 @@ import {
   Section,
   Text,
 } from "@react-email/components";
+import { START_DATE, WORKSHOP_NAME } from "@/lib/plans";
+import { KKR_START } from "@/lib/kkr";
 import type { TemplateEntry } from "./registry";
 
 interface PaymentConfirmationProps {
@@ -32,6 +34,7 @@ const PaymentConfirmation = ({
   paymentId,
 }: PaymentConfirmationProps) => {
   const amount = typeof amountInr === "number" ? `₹${amountInr.toLocaleString("en-IN")}` : "Confirmed";
+  const legacyClassic = plan === "Classic Plan";
 
   return (
     <Html lang="en" dir="ltr">
@@ -45,7 +48,7 @@ const PaymentConfirmation = ({
           <Heading style={heading}>Thank you for registering!</Heading>
           <Text style={paragraph}>Hi {fullName || "there"},</Text>
           <Text style={paragraph}>
-            Thank you for registering for the Embeddly Hardware Internship Training Program. Your payment is confirmed, and your registration is now marked as paid.
+            Thank you for registering for the {legacyClassic ? "Embeddly Hardware Internship Training Program" : `${WORKSHOP_NAME} Workshop`}. Your payment is confirmed, and your registration is now marked as paid.
           </Text>
 
           <Section style={details}>
@@ -58,7 +61,7 @@ const PaymentConfirmation = ({
             {paymentId ? <Text style={detailLine}><strong>Payment reference:</strong> {paymentId}</Text> : null}
           </Section>
 
-          <Text style={paragraph}><strong>Your course starts from 7 December 2026.</strong> We look forward to building practical hardware skills with you. Keep this email as your payment receipt.</Text>
+          <Text style={paragraph}><strong>{legacyClassic ? `Your course starts ${KKR_START.toLowerCase()}.` : `Your ${WORKSHOP_NAME} workshop is planned for the ${START_DATE.replace(" (planned)", "").replace(/^First/, "first")}. The exact start day will be confirmed.`}</strong> We look forward to building practical hardware skills with you. Keep this email as your payment receipt.</Text>
           <Button style={button} href="https://embeddly.in/payment-complete">Back to Embeddly</Button>
           <Hr style={rule} />
           <Text style={footer}><strong>Need help?</strong></Text>
@@ -78,10 +81,10 @@ export const template = {
   displayName: "Payment confirmation",
   previewData: {
     fullName: "Aarav",
-    plan: "Classic Plan",
+    plan: "Basic Plan",
     location: "Salem",
-    withKit: true,
-    amountInr: 8500,
+    withKit: false,
+    amountInr: 4000,
     paymentId: "pay_example123",
   },
 } satisfies TemplateEntry;
