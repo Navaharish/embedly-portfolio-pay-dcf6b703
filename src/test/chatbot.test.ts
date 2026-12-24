@@ -2,12 +2,13 @@ import { describe, expect, it } from "vitest";
 import { answerFor } from "@/lib/chatbot";
 
 describe("website chatbot answers", () => {
-  it("quotes Classic with the optional kit as ₹8,500", () => {
-    expect(answerFor("How much is Classic with kit?").text).toContain("₹8,500");
+  it("quotes the single Basic Plan and promotional total", () => {
+    expect(answerFor("What is the price?").text).toContain("₹4,000");
+    expect(answerFor("What is the discount?").text).toContain("₹3,600");
   });
 
-  it("keeps the kit optional in both cities", () => {
-    expect(answerFor("Is the kit compulsory in Chennai?").text).toContain("optional in both Salem and Chennai");
+  it("does not offer kit purchases", () => {
+    expect(answerFor("Is the kit compulsory?").text).toContain("no longer offers a personal-kit purchase");
   });
 
   it("gives the confirmed course start date", () => {

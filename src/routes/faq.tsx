@@ -2,6 +2,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 import { PageHero, Section, CTA } from "@/components/site";
 import { meta } from "@/lib/site";
+import { PLANS, LOCATIONS, inr } from "@/lib/plans";
 
 export const Route = createFileRoute("/faq")({
   staticData: { sitemap: true },
@@ -10,14 +11,13 @@ export const Route = createFileRoute("/faq")({
 });
 
 const faqs = [
-  ["How long is the program?", "The Basic Plan is 1 week (₹2,900). The Classic Plan is 2 weeks (₹5,500)."],
+  ["How long is the program?", `The ${PLANS.basic.name} is a one-week workshop. The standard fee is ${inr(PLANS.basic.price)}. A valid 10% promo code reduces it to ₹3,600.`],
   ["When does it start?", "Training starts from 7 December 2026."],
-  ["Where is it held?", "Choose Salem (Sai Foundation, Sona College of Technology) or Chennai (No. 19, 2nd Floor, Thiruneermalai Road, Pammal, Chennai – 600075). The fee is the same at both locations."],
+  ["Where is it held?", `The workshop is held in Salem at ${LOCATIONS.salem.address}.`],
   ["How many seats are there?", "The batch is limited to 24 students."],
-  ["Do I get a certificate?", "Yes. Both plans include an internship and training certificate."],
-  ["Do I have to buy the electronics kit?", "No. You can use the 30+ components and tools at the training office. The personal kit (+₹3,000) is optional, for owning it and practising at home. It includes Arduino UNO SMD, ESP32, breadboard and copper-clad board, soldering iron with stand and lead, digital multimeter, jumper wires, SG90 servo, DHT/LM35, DHT11, MQ-2, ultrasonic, LDR and PIR sensors, 5V relay, buzzer, LEDs, general-purpose PCB, resistors and resistor box, 10K potentiometer, female pin headers, and safety gloves, mask and protective glasses (2 sets)."],
-  ["What is the KarthiKesh Robotics visit?", "The Classic Plan includes a two-day visit to KarthiKesh Robotics, Chennai, for drone technology exposure — including for students training in Salem. Travel, food and accommodation are not included unless confirmed separately."],
-  ["How do I enrol?", "Use any \"Enrol Now\" button, choose your plan, location and kit, fill in your details and continue to the secure Razorpay payment page."],
+  ["Do I get a certificate?", "Yes. The Basic Plan includes an internship and training certificate."],
+  ["Do I have to buy the electronics kit?", "There is no personal-kit purchase option in standard enrolment. Components and tools are available at the training office."],
+  ["How do I enrol?", 'Use any "Enrol Now" button, review your Basic Plan and Salem venue, fill in your details, apply your promo code if you have one, and review your total. Payment will reopen once the Razorpay fee is updated.'],
 ] as const;
 
 function Faq() {

@@ -17,9 +17,9 @@ export const Route = createFileRoute("/")({
 });
 
 const facts: { n?: number; suffix?: string; text?: string; label: string }[] = [
-  { text: "1–2 wks", label: "Basic or Classic" },
+  { text: "1 week", label: "Basic Plan" },
   { n: 24, label: "Seats only" },
-  { n: 2, label: "Cities" },
+  { text: "Salem", label: "Training venue" },
   { text: "Offline", label: "Hands-on mode" },
 ];
 
@@ -38,7 +38,7 @@ function Index() {
             <Button asChild variant="outline" size="lg" className="h-auto min-h-12 whitespace-normal"><Link to="/program">Explore the Program</Link></Button>
           </div>
           <div className="mt-8 flex flex-wrap gap-x-6 gap-y-2 text-sm text-hero-muted">
-            <span className="inline-flex items-center gap-2"><MapPin className="h-4 w-4 text-secondary" />Salem &amp; Chennai, Tamil Nadu</span>
+            <span className="inline-flex items-center gap-2"><MapPin className="h-4 w-4 text-secondary" />Salem, Tamil Nadu</span>
             <span className="inline-flex items-center gap-2"><CalendarDays className="h-4 w-4 text-secondary" />From 7 December 2026</span>
           </div>
           <p className="mt-4 text-sm text-hero-muted">An initiative by Squaroots Technology LLP.</p>
@@ -93,15 +93,14 @@ function Index() {
       </Section>
       <Collaborators className="pt-0" />
       <Section className="pt-0">
-        <h2 className="text-3xl font-bold md:text-4xl">Course plans</h2>
+        <h2 className="text-3xl font-bold md:text-4xl">Your plan</h2>
         <div className="mt-8 grid gap-6 md:grid-cols-2">
           <PlanCard id="basic" />
-          <PlanCard id="classic" />
         </div>
       </Section>
       <Section className="pt-0">
         <div className="grid gap-6 md:grid-cols-2">
-          {(["salem", "chennai"] as const).map((id) => (
+          {(["salem"] as const).map((id) => (
             <div key={id} className="rounded-lg border border-border bg-card p-6">
               <MapPin className="h-5 w-5 text-primary" />
               <h3 className="mt-3 text-lg font-semibold">{LOCATIONS[id].name}</h3>

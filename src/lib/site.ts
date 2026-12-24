@@ -1,4 +1,4 @@
-export const COURSE_NAME = "Hardware Internship (2 weeks)";
+export const COURSE_NAME = "Basic Plan — One-week Workshop";
 export const LINKEDIN_URL = "https://www.linkedin.com/in/akshay-venkatesan-3b589b28a/";
 export const CONTACT_EMAIL = "admin@squaroots.com";
 export const CONTACT_PHONES = ["+91 82480 74812", "+91 91502 55738"];

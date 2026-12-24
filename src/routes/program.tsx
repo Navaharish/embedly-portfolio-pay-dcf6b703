@@ -6,15 +6,15 @@ import { meta } from "@/lib/site";
 
 export const Route = createFileRoute("/program")({
   staticData: { sitemap: true },
-  head: () => meta("Hardware Internship Training Program — Embeddly", "Two-week offline, mentor-guided hardware internship in Salem: electronics, PCB design and fabrication, prototyping."),
+  head: () => meta("Hardware Internship Training Program — Embeddly", "One-week offline Basic Plan workshop in Salem for ₹4,000: electronics, PCB design, fabrication and hands-on prototyping."),
   component: Program,
 });
 
 const details = [
-  [Clock, "Duration", "1 week (Basic) or 2 weeks (Classic)"],
+  [Clock, "Duration", "1 week (Basic Plan)"],
   [CalendarDays, "Start date", "From 7 December 2026"],
   [Hand, "Mode", "Offline, hands-on learning"],
-  [MapPin, "Venue", "Salem (Sona College of Technology) or Chennai (Pammal)"],
+  [MapPin, "Venue", "Sai Foundation, Sona College of Technology, Salem"],
   [Users, "Batch capacity", "24 students only"],
 ] as const;
 
@@ -58,7 +58,7 @@ function Program() {
         </div>
         <h3 className="mt-16 text-2xl font-bold">What you get</h3>
         <div className="mt-6 grid gap-4 md:grid-cols-3">
-          {[[Package, "30+ electronics component kit"], [GraduationCap, "Mentor guidance"], [Award, "Internship certificate"]].map(([I, t]) => {
+          {[[Package, "Access to electronics components and tools"], [GraduationCap, "Mentor guidance"], [Award, "Internship certificate"]].map(([I, t]) => {
             const Icon = I as typeof Package;
             return (
               <div key={t as string} className="flex items-center gap-3 rounded-lg border border-border bg-card p-5">

@@ -1,4 +1,4 @@
-export type PlanId = "basic" | "classic";
+export type PlanId = "basic";
 export type LocationId = "salem" | "chennai";
 
 export const KIT_FEE = 3000;
@@ -6,7 +6,7 @@ export const KIT_FEE = 3000;
 export const PLANS = {
   basic: {
     name: "Basic Plan",
-    price: 2900,
+    price: 4000,
     duration: "1 Week",
     includes: [
       "One-week practical electronics and embedded systems training",
@@ -15,19 +15,6 @@ export const PLANS = {
       "PCB design",
       "PCB printing",
       "Practical hardware learning and project activities",
-    ],
-    excludes: ["Two-day KarthiKesh Robotics Chennai visit"],
-  },
-  classic: {
-    name: "Classic Plan",
-    price: 5500,
-    duration: "2 Weeks",
-    includes: [
-      "Two-week practical electronics and embedded systems training",
-      "Internship and training certificate",
-      "Access to 30+ electronic components and tools at the training office",
-      "PCB design and PCB printing",
-      "Two-day visit to KarthiKesh Robotics, Chennai, for drone technology exposure",
     ],
     excludes: [] as string[],
   },
@@ -53,12 +40,31 @@ export const PAYMENT_LINKS = {
   classic_with_kit: "https://rzp.io/rzp/2DlV17E",
 } as const;
 
-export function totalFor(plan: PlanId, withKit: boolean) {
-  return PLANS[plan].price + (withKit ? KIT_FEE : 0);
+export const PROMO_CODE = "CHRISTMAS10";
+export const PROMO_DISCOUNT_PERCENT = 10;
+// Last verified hosted price. Re-verify the unchanged URL before updating this value.
+export const CHECKOUT_VERIFIED_AMOUNT_INR = 2900;
+
+export function normalizePromoCode(code: string) {
+  return code.trim().toUpperCase();
 }
 
-export function paymentLinkFor(plan: PlanId, withKit: boolean) {
-  return PAYMENT_LINKS[`${plan}_${withKit ? "with" : "without"}_kit` as keyof typeof PAYMENT_LINKS];
+export function totalFor(_plan: PlanId = "basic", promoCode = "") {
+  return PLANS.basic.price * (normalizePromoCode(promoCode) === PROMO_CODE ? (100 - PROMO_DISCOUNT_PERCENT) / 100 : 1);
+}
+
+export function paymentLinkFor() {
+  return PAYMENT_LINKS.basic_without_kit;
+}
+
+export function checkoutReadyFor(amount: number) {
+  return amount === CHECKOUT_VERIFIED_AMOUNT_INR;
+}
+
+export function requireMatchingCheckout(amount: number) {
+  if (!checkoutReadyFor(amount)) {
+    throw new Error("Payment is temporarily unavailable while the Razorpay fee is updated.");
+  }
 }
 
 export const START_DATE = "From 7 December 2026";

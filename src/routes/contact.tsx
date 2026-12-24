@@ -13,19 +13,19 @@ function Contact() {
   return (
     <>
       <PageHero eyebrow="Contact & register" title="Secure your seat.">
-        Pick your plan, location and kit, then pay securely. Only 24 seats; starts from 7 December 2026.
+        Review your one-week Basic Plan in Salem, enter your details, then review your fee. Only 24 seats; starts from 7 December 2026.
       </PageHero>
       <Section>
         <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
           <Link to="/enrol" className="rounded-lg border border-primary/40 bg-card p-6">
             <CreditCard className="h-6 w-6 text-primary" />
             <h3 className="mt-4 text-lg font-semibold">Enrol Now</h3>
-            <p className="mt-1 text-sm text-muted-foreground">Choose a plan and pay securely</p>
+            <p className="mt-1 text-sm text-muted-foreground">Review your Basic Plan and enrol</p>
           </Link>
           <div className="rounded-lg border border-border bg-card p-6">
             <MapPin className="h-6 w-6 text-primary" />
             <h3 className="mt-4 text-lg font-semibold">Venue</h3>
-            <p className="mt-1 text-sm text-muted-foreground">Salem: Sai Foundation, Sona College of Technology. Chennai: No. 19, 2nd Floor, Thiruneermalai Road, Pammal – 600075.</p>
+            <p className="mt-1 text-sm text-muted-foreground">Sai Foundation, Sona College of Technology, Salem, Tamil Nadu.</p>
           </div>
           <a href={LINKEDIN_URL} target="_blank" rel="noopener noreferrer" className="rounded-lg border border-border bg-card p-6">
             <Linkedin className="h-6 w-6 text-primary" />

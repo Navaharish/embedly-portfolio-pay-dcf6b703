@@ -19,14 +19,7 @@ describe("student kit contents", () => {
 });
 
 describe("chatbot kit answers", () => {
-  it("lists what the kit contains when asked", () => {
-    const answer = answerFor("What's in the kit?");
-    expect(answer.text).toContain("Arduino UNO SMD");
-    expect(answer.text).toContain("₹3,000");
-    expect(answer.text).toContain("PCB Drilling Machines");
-  });
-
-  it("keeps the kit optional in both cities", () => {
-    expect(answerFor("Is the kit compulsory in Chennai?").text).toContain("optional in both Salem and Chennai");
+  it("does not advertise kit purchases in standard enrolment", () => {
+    expect(answerFor("What's in the kit?").text).toContain("no longer offers a personal-kit purchase");
   });
 });

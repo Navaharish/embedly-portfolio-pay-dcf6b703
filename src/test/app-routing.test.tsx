@@ -14,4 +14,10 @@ describe("App routing", () => {
 
     expect(matches.at(-1)?.routeId).not.toBe(rootRouteId);
   });
+  it("does not expose cancelled workshop content", () => {
+    const router = createRouter({ routeTree, context: { queryClient: new QueryClient() } });
+    const route = router.routesById["/pcbworkshop"];
+    expect(route.options.staticData?.sitemap).toBe(false);
+    expect(() => route.options.beforeLoad?.({} as never)).toThrow();
+  });
 });

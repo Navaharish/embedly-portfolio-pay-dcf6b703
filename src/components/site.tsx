@@ -103,7 +103,7 @@ export function CTA() {
     <section className="border-t border-border bg-accent">
       <div className="mx-auto max-w-6xl px-5 py-14 text-center md:py-20">
         <h2 className="text-3xl font-bold text-primary md:text-4xl">Ready to build real hardware?</h2>
-        <p className="mx-auto mt-3 max-w-xl text-muted-foreground">Only 24 seats. Training starts from 7 December 2026 in Salem and Chennai.</p>
+        <p className="mx-auto mt-3 max-w-xl text-muted-foreground">Only 24 seats. Training starts from 7 December 2026 in Salem.</p>
         <div className="mt-8 flex justify-center"><RegisterButton /></div>
       </div>
     </section>
