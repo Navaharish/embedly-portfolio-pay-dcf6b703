@@ -8,7 +8,7 @@ The latest inspection confirms all five tables have row-level security and `regi
 
 ## Implementation order
 
-Work one stage at a time. Ask one clear question and wait when information or approval is required, while continuing independent safe tasks. Request credentials only through secure configuration, never ordinary chat.
+Work one stage at a time. Ask and wait when approval or information is needed; continue independent safe tasks. Request credentials only through secure configuration, never ordinary chat.
 
 ### 1. Safety tracking and dependency remediation
 
