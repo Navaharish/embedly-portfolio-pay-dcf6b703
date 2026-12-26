@@ -1,4 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
+import { parsePaymentNotification } from "@/lib/razorpay-webhook";
 
 
 export const Route = createFileRoute("/api/public/razorpay-webhook")({
@@ -31,17 +32,10 @@ async function handleWebhook(request: Request) {
     return json({ received: false, reason: "unparseable_body" }, 400);
   }
 
-  const eventType = text(event, "event") ?? "";
-  const payment = path(event, "payload", "payment", "entity");
-  if (eventType !== "payment.captured" && eventType !== "payment_link.paid" && eventType !== "payment_page.paid") {
-    return json({ received: true, ignored: eventType });
-  }
-  const paymentId = text(payment, "id");
-  const email = normalizeEmail(text(payment, "email") ?? text(payment, "notes", "email"));
-  const amountPaise = number(payment, "amount");
-  if (!paymentId || !email || !amountPaise || text(payment, "status") !== "captured") {
-    return json({ received: true, ignored: "missing_or_uncaptured" });
-  }
+  const parsed = parsePaymentNotification(event);
+  if (parsed.kind === "ignored") return json({ received: true, ignored: parsed.event });
+  if (parsed.kind === "invalid") return json({ received: false, reason: "invalid_payload" }, 400);
+  const { paymentId, email, amountInr } = parsed;
 
   const registrationFields = "id, full_name, email, plan, location, with_kit, amount_inr";
   const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
@@ -57,19 +51,24 @@ async function handleWebhook(request: Request) {
     .from("registrations")
     .select(registrationFields)
     .eq("email", email)
-    .eq("amount_inr", Math.round(amountPaise / 100))
+    .eq("amount_inr", amountInr)
     .eq("payment_status", "pending")
     .order("created_at", { ascending: false })
     .limit(1)
     .maybeSingle();
   if (!reg) return json({ received: true, matched: false });
 
-  const { error } = await supabaseAdmin
+  const { data: paid, error } = await supabaseAdmin
     .from("registrations")
     .update({ payment_status: "paid", razorpay_payment_id: paymentId, paid_at: new Date().toISOString() })
-    .eq("id", reg.id);
+    .eq("id", reg.id)
+    .eq("payment_status", "pending")
+    .is("razorpay_payment_id", null)
+    .select(registrationFields)
+    .maybeSingle();
   if (error) return json({ received: false }, 500);
-  return paymentResponse(reg, paymentId, { received: true, matched: true });
+  if (!paid) return json({ received: true, matched: false, reason: "registration_changed" });
+  return paymentResponse(paid, paymentId, { received: true, matched: true });
 }
 
 type EmailRegistration = {
@@ -164,31 +163,6 @@ async function signatureMatches(rawBody: string, secret: string, signature: stri
     difference |= expected.charCodeAt(index) ^ signature.charCodeAt(index);
   }
   return difference === 0;
-}
-
-function path(source: unknown, ...keys: string[]): unknown {
-  let current = source;
-  for (const key of keys) current = field(current, key);
-  return current;
-}
-
-function field(source: unknown, key: string): unknown {
-  if (typeof source !== "object" || source === null) return undefined;
-  return (source as Record<string, unknown>)[key];
-}
-
-function text(source: unknown, ...keys: string[]): string | null {
-  const value = path(source, ...keys);
-  return typeof value === "string" && value.trim() ? value.trim() : null;
-}
-
-function number(source: unknown, ...keys: string[]): number | null {
-  const value = path(source, ...keys);
-  return typeof value === "number" && Number.isFinite(value) ? Math.round(value) : null;
-}
-
-function normalizeEmail(value: string | null) {
-  return value ? value.trim().toLowerCase() : null;
 }
 
 function json(body: unknown, status = 200) {

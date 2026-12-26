@@ -24,6 +24,7 @@ const STEPS = ["Plan", "Venue", "Details", "Review and pay"];
 
 function Enrol() {
   const [form, setForm] = useState({ fullName: "", phone: "", email: "", college: "", department: "", year: "" });
+  const [ageConfirmed, setAgeConfirmed] = useState(false);
   const [confirmed, setConfirmed] = useState(false);
   const [promoInput, setPromoInput] = useState("");
   const [promoCode, setPromoCode] = useState("");
@@ -33,7 +34,7 @@ function Enrol() {
     mutationFn: submit,
     onSuccess: (res) => { window.location.href = res.paymentUrl; },
   });
-  const payload = { ...form, plan: "basic" as const, location: "salem" as const, withKit: false as const, promoCode, confirmed };
+  const payload = { ...form, plan: "basic" as const, location: "salem" as const, withKit: false as const, promoCode, ageConfirmed, confirmed };
   const valid = registrationSchema.safeParse(payload).success;
   const amount = totalFor("basic", promoCode);
   const checkoutReady = checkoutReadyFor(amount);
@@ -115,15 +116,21 @@ function Enrol() {
               {promoError && <p role="alert" className="text-sm text-destructive">{promoError}</p>}
               {promoCode && <p role="status" className="text-sm text-primary">{promoCode} applied — 10% off.</p>}
             </div>
-            <label className="mt-6 flex gap-3 text-sm">
-              <Checkbox checked={confirmed} onCheckedChange={(c) => setConfirmed(c === true)} className="mt-0.5" />
-              I have reviewed my plan, Salem training venue, and total fee.
-            </label>
+            <div className="mt-6 space-y-3">
+              <label className="flex gap-3 text-sm">
+                <Checkbox checked={ageConfirmed} onCheckedChange={(c) => setAgeConfirmed(c === true)} className="mt-0.5" />
+                I confirm that I am 18 years of age or older.
+              </label>
+              <label className="flex gap-3 text-sm">
+                <Checkbox checked={confirmed} onCheckedChange={(c) => setConfirmed(c === true)} className="mt-0.5" />
+                I have reviewed my plan, Salem training venue, and total fee.
+              </label>
+            </div>
             <div className="mt-6 flex flex-col items-stretch gap-3 sm:items-end">
               <Button className="w-full sm:w-auto" size="lg" disabled={!valid || payment.isPending || !checkoutReady} onClick={() => payment.mutate({ data: payload })}>{payment.isPending ? "Saving…" : "Continue to Payment"}</Button>
               {payment.isError && <p className="text-sm text-destructive sm:text-right" role="alert">We couldn’t save your registration. Please try again.</p>}
               {!checkoutReady && <p role="status" className="text-sm text-muted-foreground sm:text-right">Payment is temporarily unavailable while the Razorpay fee is updated to match your total.</p>}
-              {!valid && <p className="text-xs text-muted-foreground sm:text-right">Complete every step, enter a valid phone and email, and tick the box to continue.</p>}
+              {!valid && <p className="text-xs text-muted-foreground sm:text-right">Complete every step, enter a valid phone and email, and tick both boxes to continue.</p>}
             </div>
           </aside>
         </div>

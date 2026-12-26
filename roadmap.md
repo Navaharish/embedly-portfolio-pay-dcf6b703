@@ -1,12 +1,47 @@
-# Roadmap
+# Security remediation tracker
 
-- [x] Rename standard workshop to Embeddly 2.0 and replace December dates with planned first week of February 2027 across pages, chatbot and confirmation email; preserve payment pause and separate KKR date.
-- [x] Remove cancelled January PCB workshop content and its email preview; redirect old /pcbworkshop links home, exclude from sitemap.
-- [x] Standard enrolment: one-week Basic Plan ₹4,000, fixed Salem address, no kit purchase, existing details and review/pay below.
-- [x] Add CHRISTMAS10 with a 10% discount to ₹3,600 and enforce valid fixed selections server-side.
-- [x] Align standard Home, Program, Contact, FAQ and chatbot with new plan; preserve standalone /KKR and existing registration records.
-- [ ] Update and verify existing Razorpay hosted page at ₹4,000 and CHRISTMAS10 at ₹3,600; payments remain paused. Existing key requested, but no Razorpay secret or accessible connection is configured; awaiting owner Dashboard changes or access using their existing key.
-- [ ] Verify signed Razorpay payment confirmations — awaiting webhook secret.
-- [ ] Live receipt delivery — awaiting email sender verification.
+## Phase 1 — dependency safety (complete; residual email-parser advisories documented)
+
+- [x] Record the approved architecture safeguards: preserve all tables, records, RLS, hosted Razorpay pages, anonymous registration, and KKR pricing/kit/locations.
+- [x] Inspect production advisories and installed lockfile versions.
+- [x] Check Zod 3 compatibility: no patched Zod 3 exists for GHSA-mrhx-c7xc-m3w5; the owner approved direct Zod 4.6.6.
+- [x] Apply compatible transitive updates and install the owner-approved direct Zod 4.6.6 release. No compatible parent release currently admits patched domutils >4.0.2.
+- [x] Re-run dependency scan, typecheck, build, and application/registration/payment/email tests: 49 tests pass and build is clean; only domutils advisories remain through @react-email/render and @react-email/components.
+
+## Phase 2 — account and database hardening (live settings inspected; changes waiting at approval gate)
+
+- [x] Verify live authentication and admin dependencies: public sign-up is enabled, anonymous accounts are off, and no app/admin code creates accounts. The owner approved disablement; live settings now confirm public sign-up is off, anonymous accounts remain off, and both registration pages return 200.
+- [ ] Obtain usable backup/restoration evidence.
+- [ ] Present exact SQL, impact and rollback for approval: restrict handle_new_user execution, add nullable consent evidence, add server-only payment review records, and index payments.user_id.
+- [ ] Apply only the approved non-destructive migration; modify no historical student or payment rows.
+
+## Phase 3 — forms, privacy and HTTP protections (in progress)
+
+- [ ] Add accessible Turnstile to standard and KKR forms with server verification; wait for secure Cloudflare keys and pass positive/negative tests before deployment.
+- [x] Require an affirmative 18+ self-declaration on both forms without identity documents, IPs or device fingerprints; schema and browser checks pass.
+- [ ] Display privacy notice before data collection and separate registration, course-communication and optional marketing choices; evidence storage awaits migration approval.
+- [ ] Obtain owner/legal content one question at a time for Privacy, Terms, Refund and Grievance pages; legal review required before publication.
+- [x] Add nosniff, referrer, permissions, production HSTS and anti-framing headers; preview framing remains available and real local responses return 200.
+- [ ] Add and verify a report-only CSP with Turnstile before considering enforcement.
+- [ ] Compare rate-limiting options, verified costs and limitations; Turnstile alone is not rate limiting and no new service/limiter is approved yet.
+
+## Phase 4 — Razorpay and receipts (pending external confirmation)
+
+- [ ] Reconfirm current course prices and promotions immediately before any payment configuration or activation; do not assume earlier ₹4,000/₹3,600 facts remain valid.
+- [x] Verify current official Razorpay events, payloads, signatures, retries and ordering before webhook changes.
+- [x] Add strict payload validation, exact-paise matching and conditional Pending → Paid updates; nine webhook tests pass and existing receipt idempotency is preserved.
+- [ ] Add manual-review persistence for ambiguous/unmatched payments and refund handling; no Paid status or receipt for ambiguous payments. Await migration approval.
+- [ ] Request RAZORPAY_WEBHOOK_SECRET securely and guide Dashboard setup; no credentials in chat or browser code.
+- [ ] Standard payments stay paused until the reconfirmed amounts are verified on Razorpay; no dynamic orders or production workflow switch without separate approval.
+- [ ] Verify notify.embeddly.in before claiming live receipt delivery.
+
+## Phase 5 — evidence and production release gate (pending)
+
+- [ ] Run focused security regressions, full tests, typecheck, build, dependency/database/security scans, browser checks and production-header checks.
+- [ ] Produce the evidence report: fixes, files, migrations, configuration, actual results, remaining vulnerabilities and external actions.
+- [ ] Obtain explicit owner approval before production deployment or live payment changes.
+
+## Previously identified external work still open
+
 - [ ] Vercel deployment — awaiting owner's Vercel project and final address.
 - [ ] WhatsApp assistant paused — awaiting business connection and booking details.

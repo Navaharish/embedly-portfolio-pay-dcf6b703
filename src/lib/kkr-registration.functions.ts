@@ -19,6 +19,7 @@ export const kkrSchema = z.object({
   c2: z.literal(true),
   c3: z.literal(true),
   c4: z.literal(true),
+  ageConfirmed: z.literal(true),
 });
 
 export const createKkrRegistration = createServerFn({ method: "POST" })

@@ -16,3 +16,4 @@
 - Use Vercel's Nitro preset only in Vercel builds and retain Lovable Cloud for authentication and profile storage; this supports the user's hosting-only move without duplicating accounts or breaking the preview.
 - Use Lovable-managed app email with React Email templates in `src/lib/email-templates` and fixed server-side triggers; this keeps delivery, retries, suppression, and unsubscribe handling managed without queues or email tables.
 - Bind database role checks to the authenticated caller and deny anonymous execution; this preserves self/admin policies without exposing other accounts' roles. Keep database regression fixtures transactional so security checks leave no account changes.
+- Apply security headers through the shared server response path and keep recognised preview hosts frameable; this protects public pages without breaking the editor or duplicating response logic.

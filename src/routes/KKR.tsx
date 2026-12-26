@@ -69,7 +69,7 @@ const EMPTY = { fullName: "", whatsapp: "", email: "", college: "", department: 
 
 function KkrPage() {
   const [form, setForm] = useState(EMPTY);
-  const [checks, setChecks] = useState({ c1: false, c2: false, c3: false, c4: false });
+  const [checks, setChecks] = useState({ c1: false, c2: false, c3: false, c4: false, ageConfirmed: false });
   const [showKit, setShowKit] = useState(false);
   const [busy, setBusy] = useState(false);
   const [status, setStatus] = useState<"" | "saved" | "error">("");
@@ -210,12 +210,13 @@ function KkrPage() {
               {box("c2", `I understand that the personal electronics kit is mandatory and included in the ${inr(KKR_FEE)} fee.`)}
               {box("c3", "I have reviewed the program details and applicable terms and conditions.")}
               {box("c4", "I consent to the use of my information for registration and program communication.")}
+              {box("ageConfirmed", "I confirm that I am 18 years of age or older.")}
             </div>
             <div className="mt-8 flex flex-col items-stretch gap-2 sm:items-end">
               <Button size="lg" disabled={!valid || busy} onClick={pay}>{busy ? "Saving…" : `Continue to Payment · ${inr(KKR_FEE)}`}</Button>
               {status === "saved" && <p className="text-sm text-primary" role="status">Registration submitted. Taking you to Razorpay…</p>}
               {status === "error" && <p className="text-sm text-destructive" role="alert">We couldn't save your registration. Please check your details and try again.</p>}
-              {!valid && <p className="text-xs text-muted-foreground">Fill every required field with a valid phone and email, and tick all four boxes.</p>}
+              {!valid && <p className="text-xs text-muted-foreground">Fill every required field with a valid phone and email, and tick all five boxes.</p>}
             </div>
           </div>
         </div>

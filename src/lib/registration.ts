@@ -13,5 +13,6 @@ export const registrationSchema = z.object({
   withKit: z.literal(false),
   promoCode: z.string().max(50).transform(normalizePromoCode)
     .refine((code) => code === "" || code === PROMO_CODE, "Invalid promo code"),
+  ageConfirmed: z.literal(true),
   confirmed: z.literal(true),
 });
