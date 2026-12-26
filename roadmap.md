@@ -6,7 +6,7 @@
 - [x] Inspect production advisories and installed lockfile versions.
 - [x] Check Zod 3 compatibility: no patched Zod 3 exists for GHSA-mrhx-c7xc-m3w5; the owner approved direct Zod 4.6.6.
 - [x] Apply compatible transitive updates and install the owner-approved direct Zod 4.6.6 release. No compatible parent release currently admits patched domutils >4.0.2.
-- [x] Re-run dependency scan, typecheck, build, and application/registration/payment/email tests: 50 tests pass and build is clean; only domutils advisories remain through @react-email/render and @react-email/components.
+- [x] Re-run dependency scan, typecheck, build, and application/registration/payment/email tests: 55 tests pass and build is clean; only domutils advisories remain through @react-email/render and @react-email/components.
 
 ## Phase 2 — account and database hardening (live settings inspected; changes waiting at approval gate)
 
@@ -17,7 +17,8 @@
 
 ## Phase 3 — forms, privacy and HTTP protections (in progress)
 
-- [ ] Add accessible Turnstile to standard and KKR forms with server verification; wait for secure Cloudflare keys and pass positive/negative tests before deployment.
+- [ ] Add accessible Turnstile to standard and KKR forms; wait for secure Cloudflare keys and pass browser positive/negative tests before deployment.
+- [x] Add fail-closed server verification with no IP/device fingerprints; five mocked tests cover success, rejection, outage, malformed responses and token limits.
 - [x] Require an affirmative 18+ self-declaration on both forms without identity documents, IPs or device fingerprints; schema and browser checks pass.
 - [ ] Display privacy notice before data collection and separate registration, course-communication and optional marketing choices; evidence storage awaits migration approval.
 - [ ] Obtain owner/legal content one question at a time for Privacy, Terms, Refund and Grievance pages; legal review required before publication.
