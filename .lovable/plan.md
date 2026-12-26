@@ -2,7 +2,7 @@
 
 ## Approved scope and current evidence
 
-Preserve all tables, records, row-level security, anonymous registration, hosted Razorpay pages, and KKR’s price, kit, and locations. Do not restore student sign-in or enable standard payments automatically.
+Preserve all tables, records, RLS, anonymous registration, hosted Razorpay pages, and KKR’s price, kit, and locations. Do not restore student sign-in or enable standard payments automatically.
 
 The latest inspection confirms all five tables have row-level security and `registrations` is server-only. `handle_new_user()` remains publicly executable; no code creates accounts, but live authentication settings need checking. No Razorpay webhook secret or Turnstile credential is configured. The webhook verifies raw-body signatures but matches by email and amount. Requested headers/legal pages are absent and dependency advisories remain.
 
