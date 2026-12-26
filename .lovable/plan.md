@@ -66,15 +66,11 @@ Work one stage at a time. Ask one clear question and wait when information or ap
 
 | Item | Category | Required action / blocker |
 |---|---|---|
-| Code, dependency, header, consent, and test fixes | A — Lovable can fix | Implement in preview; database/config portions wait for the stated approval. |
-| Disable public sign-up | B — approved, verification required | Check live authentication dependencies first; preserve existing accounts. |
-| Database migration | B — backup/approval required | Confirm restoration path and approve the non-destructive SQL before execution. |
-| Turnstile | B/C — Cloudflare setup | Owner creates and securely supplies site/secret keys; protection stays pending until tested. |
-| Razorpay webhook | C — Razorpay Dashboard | Owner enters the generated secret and events in Dashboard; no activation claim before evidence. |
-| ₹4,000 and CHRISTMAS10 ₹3,600 | C — Razorpay Dashboard | Owner configures/verifies both charges; standard payments remain paused. |
-| Receipt sender | C — email domain settings | Verify `notify.embeddly.in` before live receipt claims. |
-| Legal/refund/grievance content | B/D — owner and lawyer | Owner supplies real terms; qualified lawyer reviews before publication. |
-| Static-link payment ambiguity | Residual design limit | Manual reconciliation remains necessary for ambiguous payments. |
-| DNSSEC, WAF, backups, 180-day logs | C/E — provider evidence | External configuration/evidence is required; not independently verifiable here. |
-| Penetration test and compliance sign-off | D — external professionals | Independent specialists must perform and certify their own work. |
-
+| Code, dependencies, headers, consent, tests | A — Lovable | Preview evidence; no automatic production release. |
+| Sign-up setting and database migration | B — owner approval | Verify dependencies, backup, exact SQL, impact, and rollback first. |
+| Turnstile and rate limiting | B/C — owner/provider | Secure Turnstile keys; separate rate-limit proposal, costs, and approval. |
+| Razorpay and receipts | C — dashboards | Reconfirm prices; configure verified webhook/events and sender domain. Payments stay paused. |
+| Legal/refund/grievance content | B/D — owner/lawyer | Real owner terms plus legal review before publication. |
+| Static-link ambiguity | Residual limit | Ambiguous payments require manual reconciliation. |
+| DNSSEC, WAF, backups, log retention | C/E — provider evidence | External settings/evidence; currently unverified. |
+| Penetration test/compliance sign-off | D — professionals | Independent work; Lovable cannot certify it. |
