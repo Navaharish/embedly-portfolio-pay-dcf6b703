@@ -2,15 +2,14 @@
 
 ## Approved scope and current evidence
 
-Proceed with the five approved workstreams while preserving all tables, records, secure row-level security, anonymous course registration, the current Razorpay hosted-page workflow, and KKR’s existing price, kit, and locations. Do not restore student sign-in or enable standard payments automatically.
+Preserve all tables, records, row-level security, anonymous registration, hosted Razorpay pages, and KKR’s price, kit, and locations. Do not restore student sign-in or enable standard payments automatically.
 
 The latest inspection confirms:
 
 - All five public tables have row-level security. `registrations` has no browser-readable policies; server-only code inserts registrations and updates payments.
 - `handle_new_user()` remains executable by anonymous and authenticated callers. `has_role` is already caller-bound.
-- No current application route or server function calls account creation. Existing role policies read existing accounts; there is no public account page. Live authentication settings still need checking before disabling new sign-ups.
+- No code creates accounts and no public account page exists. Check live authentication settings before disabling new sign-ups.
 - No Razorpay webhook secret or Turnstile credential is configured. The webhook already verifies Razorpay’s signature over the raw body, but matches registrations by email and amount.
-- Both forms have server-side validation but lack Turnstile, adult confirmation, and stored consent evidence.
 - No application middleware sets the requested security headers; Privacy, Terms, Refund, and Grievance pages are absent.
 - The dependency scan reports high- and moderate-severity advisories in Zod and transitive packages.
 
@@ -21,13 +20,13 @@ The latest inspection confirms:
 - Convert `roadmap.md` into a phase tracker containing implementation evidence, owner actions, tests, and residual risks.
 - Before any migration, confirm a current backup/restoration path. Without evidence, defer the migration and continue independent code fixes; never reset or delete data.
 - Update each vulnerable dependency to its lowest compatible patched version, update `bun.lock`, and avoid unused packages or range-bypassing overrides. Where a declaring range excludes a fix, update the parent package compatibly.
-- Direct Zod: 3.25.76 → 4.6.6; adjust schemas for compatibility without weakening validation.
-- Transitive fixes: `domutils` >4.0.2 (excessive CPU, quadratic work, stack exhaustion in email rendering); `source-map-js` 1.2.2 (event-loop denial of service); `js-yaml` 4.3.1/4.3.2 (quadratic parsing and merge-key CPU exhaustion); `seroval` 1.6.10/1.6.11 (RegExp script injection and typed-array code injection); `semver` 6.3.2 (range-parsing ReDoS).
+- Zod: 3.25.76 → 4.6.6; preserve validation through any schema migration.
+- Transitive fixes: `domutils` >4.0.2 (CPU/stack exhaustion); `source-map-js` 1.2.2 (event-loop denial of service); `js-yaml` 4.3.1/4.3.2 (CPU exhaustion); `seroval` 1.6.10/1.6.11 (script/code injection); `semver` 6.3.2 (ReDoS).
 - Re-run the dependency scan, typecheck, production build, and all application, registration, payment, and email tests. Record installed and patched versions plus every remaining advisory; do not claim a clean scan without evidence.
 
 ### 2. Public sign-up and database hardening
 
-- Inspect live authentication settings and admin/account dependencies. Since no current code creates accounts, disable new public email/password account creation if the live configuration confirms it is unused. Preserve existing users, admin roles, and the ability of existing authorised accounts to authenticate; do not delete profiles or roles.
+- Inspect live authentication settings and admin dependencies. Disable new public email/password account creation only if confirmed unused. Preserve existing users, admin roles, and existing authorised sign-in; delete no profiles or roles.
 - After backup confirmation and migration approval, revoke unnecessary `PUBLIC`, anonymous, and authenticated execution on `handle_new_user()`, retaining the server privilege required by its existing trigger. Use transactional privilege checks; never create or edit an account for testing.
 - Preserve every existing table and policy. Keep `registrations` default-deny for browsers and add no public admin endpoint or unrestricted policy.
 - Add nullable consent fields to `registrations`: notice version, server-recorded consent time, and adult-confirmation time. Existing rows remain unchanged and are not misrepresented as consented.
@@ -80,4 +79,3 @@ The latest inspection confirms:
 | DNSSEC, WAF, backups, 180-day logs | C/E — provider evidence | External configuration/evidence is required; not independently verifiable here. |
 | Penetration test and compliance sign-off | D — external professionals | Independent specialists must perform and certify their own work. |
 
-Completion requires passing evidence for every Lovable-controlled fix and an explicit owner, action, blocker, and proof requirement for every unresolved item.
