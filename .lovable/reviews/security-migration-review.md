@@ -1,6 +1,6 @@
 # Proposed security migration — review only
 
-**Status:** not applied. Apply only after the owner supplies the newest backup timestamp and explicitly approves this SQL.
+**Status:** not applied. The owner reports the newest daily backup as **25 December 2026 at 16:47:23 UTC**; recovery has not been test-restored. Apply only after explicit approval of this SQL.
 
 ## Impact
 

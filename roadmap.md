@@ -6,12 +6,12 @@
 - [x] Inspect production advisories and installed lockfile versions.
 - [x] Check Zod 3 compatibility: no patched Zod 3 exists for GHSA-mrhx-c7xc-m3w5; the owner approved direct Zod 4.6.6.
 - [x] Apply compatible transitive updates and install the owner-approved direct Zod 4.6.6 release. No compatible parent release currently admits patched domutils >4.0.2.
-- [x] Re-run dependency scan, typecheck, build, and application/registration/payment/email tests: 49 tests pass and build is clean; only domutils advisories remain through @react-email/render and @react-email/components.
+- [x] Re-run dependency scan, typecheck, build, and application/registration/payment/email tests: 50 tests pass and build is clean; only domutils advisories remain through @react-email/render and @react-email/components.
 
 ## Phase 2 — account and database hardening (live settings inspected; changes waiting at approval gate)
 
 - [x] Verify live authentication and admin dependencies: public sign-up is enabled, anonymous accounts are off, and no app/admin code creates accounts. The owner approved disablement; live settings now confirm public sign-up is off, anonymous accounts remain off, and both registration pages return 200.
-- [ ] Obtain usable backup/restoration evidence.
+- [x] Obtain backup evidence: the owner reports the newest daily snapshot as 25 December 2026 at 16:47:23 UTC. Recovery has not been test-restored.
 - [ ] Present exact SQL, impact and rollback for approval: restrict handle_new_user execution, add nullable consent evidence, add server-only payment review records, and index payments.user_id.
 - [ ] Apply only the approved non-destructive migration; modify no historical student or payment rows.
 
@@ -22,7 +22,7 @@
 - [ ] Display privacy notice before data collection and separate registration, course-communication and optional marketing choices; evidence storage awaits migration approval.
 - [ ] Obtain owner/legal content one question at a time for Privacy, Terms, Refund and Grievance pages; legal review required before publication.
 - [x] Add nosniff, referrer, permissions, production HSTS and anti-framing headers; preview framing remains available and real local responses return 200.
-- [ ] Add and verify a report-only CSP with Turnstile before considering enforcement.
+- [x] Add and verify a report-only CSP allowing fonts, Cloudflare Turnstile and hosted payments; real responses and both browser forms pass without console errors. Enforcement remains untested and off.
 - [ ] Compare rate-limiting options, verified costs and limitations; Turnstile alone is not rate limiting and no new service/limiter is approved yet.
 
 ## Phase 4 — Razorpay and receipts (pending external confirmation)

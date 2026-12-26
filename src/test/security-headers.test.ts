@@ -33,6 +33,15 @@ describe("security response headers", () => {
     expect(secured("https://embedly-portfolio-pay.lovable.app").headers.get("X-Frame-Options")).toBe("DENY");
   });
 
+  it("reports a resource policy without enforcing it", () => {
+    const response = secured("http://localhost:8080/enrol");
+    const policy = response.headers.get("Content-Security-Policy-Report-Only") ?? "";
+    expect(policy).toContain("object-src 'none'");
+    expect(policy).toContain("https://challenges.cloudflare.com");
+    expect(policy).toContain("https://fonts.googleapis.com");
+    expect(response.headers.get("Content-Security-Policy")).toBeNull();
+  });
+
   it("does not set production transport or framing headers on localhost", () => {
     const response = secured("http://localhost:8080");
     expect(response.headers.get("X-Frame-Options")).toBeNull();
