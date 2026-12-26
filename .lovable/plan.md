@@ -1,115 +1,83 @@
-# Embeddly security remediation and compliance-readiness plan
+# Embeddly security remediation plan
 
-## Goal and confirmed baseline
+## Approved scope and current evidence
 
-Harden the existing TanStack Start website and Lovable Cloud data flow without deleting records, restoring sign-in, changing the selected Razorpay hosted-page workflow, or altering KKR’s price, kit, or locations.
+Proceed with the five approved workstreams while preserving all tables, records, secure row-level security, anonymous course registration, the current Razorpay hosted-page workflow, and KKR’s existing price, kit, and locations. Do not restore student sign-in or enable standard payments automatically.
 
-Today’s inspection confirms:
+The latest inspection confirms:
 
-- All five public tables have row-level security enabled. `registrations` has no browser-readable policies; registration writes and payment updates use server-only access.
-- `public.handle_new_user()` is still executable by anonymous and authenticated callers. `has_role` is already restricted to the authenticated caller.
-- Both forms have server-side Zod validation, but neither has Cloudflare Turnstile, age confirmation, or stored consent evidence. Standard checkout remains paused because the hosted Razorpay amount does not match the current prices.
-- The webhook verifies Razorpay’s signature over the raw request body and checks captured status, but no Razorpay webhook secret is configured. Matching still uses email plus amount.
-- No application middleware currently sets the requested security headers. No Privacy, Terms, Refund, or Grievance page exists.
-- The production dependency scan reports high- and moderate-severity advisories affecting Zod and transitive packages. No Razorpay or Turnstile credentials are stored in the project secret store.
-
-## Decisions already made
-
-- Keep the current Razorpay payment pages; do not introduce per-student Razorpay orders.
-- Add Cloudflare Turnstile to both standard and KKR registration forms.
-- Permit enrolment only for students aged 18 or above; do not add a parental-consent flow.
-- Keep standard enrolment payments paused until Razorpay visibly charges ₹4,000 and ₹3,600 after CHRISTMAS10.
-- Preserve anonymous registration and server-only access to student records.
+- All five public tables have row-level security. `registrations` has no browser-readable policies; server-only code inserts registrations and updates payments.
+- `handle_new_user()` remains executable by anonymous and authenticated callers. `has_role` is already caller-bound.
+- No current application route or server function calls account creation. Existing role policies read existing accounts; there is no public account page. Live authentication settings still need checking before disabling new sign-ups.
+- No Razorpay webhook secret or Turnstile credential is configured. The webhook already verifies Razorpay’s signature over the raw body, but matches registrations by email and amount.
+- Both forms have server-side validation but lack Turnstile, adult confirmation, and stored consent evidence.
+- No application middleware sets the requested security headers; Privacy, Terms, Refund, and Grievance pages are absent.
+- The dependency scan reports high- and moderate-severity advisories in Zod and transitive packages.
 
 ## Implementation order
 
-### 1. Establish the safety tracker and rollback points
+### 1. Safety tracking and dependency remediation
 
-- Turn `roadmap.md` into a phase-by-phase remediation tracker with implementation, owner action, test evidence, and remaining risk.
-- Record affected files and configuration before each phase. Make no destructive data change and do not reset the database.
-- Before the first database migration, confirm that the owner has a current backup/restoration path. If that cannot be evidenced, leave the migration unapplied and continue independent code fixes.
-- Keep all work in preview until its checks pass; do not publish legal wording or enable payments automatically.
+- Convert `roadmap.md` into a phase tracker containing implementation evidence, owner actions, tests, and residual risks.
+- Before any migration, confirm a current backup/restoration path. Without evidence, defer the migration and continue independent code fixes; never reset or delete data.
+- Update each vulnerable dependency to its lowest compatible patched version, update `bun.lock`, and avoid unused packages or range-bypassing overrides. Where a declaring range excludes a fix, update the parent package compatibly.
+- Direct Zod: 3.25.76 → 4.6.6; adjust schemas for compatibility without weakening validation.
+- Transitive fixes: `domutils` >4.0.2 (excessive CPU, quadratic work, stack exhaustion in email rendering); `source-map-js` 1.2.2 (event-loop denial of service); `js-yaml` 4.3.1/4.3.2 (quadratic parsing and merge-key CPU exhaustion); `seroval` 1.6.10/1.6.11 (RegExp script injection and typed-array code injection); `semver` 6.3.2 (range-parsing ReDoS).
+- Re-run the dependency scan, typecheck, production build, and all application, registration, payment, and email tests. Record installed and patched versions plus every remaining advisory; do not claim a clean scan without evidence.
 
-### 2. Update vulnerable dependencies safely
+### 2. Public sign-up and database hardening
 
-- Apply the lowest compatible fixes reported by the lockfile scan, including Zod 4.6.6, and update vulnerable transitive copies only within the ranges that declare them.
-- Do not add unused packages or bypass dependency ranges with overrides. Where a parent package excludes a fixed version, move that parent to the lowest compatible release.
-- Adjust schemas for any Zod 4 compatibility differences without weakening validation.
-- Re-run the dependency scan, typecheck, production build, and all tests. Leave any unfixable advisory explicitly open rather than claiming a clean result.
+- Inspect live authentication settings and admin/account dependencies. Since no current code creates accounts, disable new public email/password account creation if the live configuration confirms it is unused. Preserve existing users, admin roles, and the ability of existing authorised accounts to authenticate; do not delete profiles or roles.
+- After backup confirmation and migration approval, revoke unnecessary `PUBLIC`, anonymous, and authenticated execution on `handle_new_user()`, retaining the server privilege required by its existing trigger. Use transactional privilege checks; never create or edit an account for testing.
+- Preserve every existing table and policy. Keep `registrations` default-deny for browsers and add no public admin endpoint or unrestricted policy.
+- Add nullable consent fields to `registrations`: notice version, server-recorded consent time, and adult-confirmation time. Existing rows remain unchanged and are not misrepresented as consented.
+- Add the confirmed missing `payments.user_id` index without modifying payment rows.
+- Rollback: restore the previous function grant, re-enable public sign-up only if a verified dependency breaks, and remove the new index. Roll back application code before considering consent-column removal; never discard new consent evidence.
 
-### 3. Apply the non-destructive database hardening migration
+### 3. Registration, consent, and HTTP protections
 
-After backup confirmation and migration approval:
+- Add Cloudflare Turnstile to standard and KKR forms with accessible rendering, reset, and error states. Verify each token server-side before insertion; validate success, hostname/action, and expiry, and reject missing, reused, malformed, or failed tokens. Never store tokens or expose the private key.
+- Request Turnstile’s public site key and private secret through secure configuration only when this stage begins. Until configured and tested, mark bot protection pending and do not release a half-configured form that breaks KKR.
+- Add separate unchecked “I am 18 or older” and registration-communication consent confirmations to both forms. Validate them server-side and save server-generated evidence; collect no birth date or identity document. Keep plan review and marketing consent separate.
+- Add `/privacy`, `/terms`, `/refund`, and visible Grievance Officer details, linked from the footer and forms. Ask one question at a time for the officer’s details, business address, retention periods, cancellation/refund rules, deductions, duplicate/failed-payment handling, and timelines. Do not invent terms; owner approval and Indian legal review remain required.
+- Append security-header middleware without removing CSRF or error middleware: `nosniff`, strict referrer policy, production HSTS, and framing protection. Preserve editor previews with explicit preview-host handling.
+- Introduce Content Security Policy in report-only mode, then enforce after verifying server rendering, fonts, Lovable Cloud, Turnstile, forms, and errors. Add no permissive CORS rule.
+- Lovable has no standard backend rate limiter. Turnstile addresses bots, not all request throttling; add no ad-hoc limiter without separate approval.
 
-- Revoke unnecessary `PUBLIC`, anonymous, and authenticated execution on `handle_new_user()`, while retaining the server-side privilege required by the existing account trigger. Use transactional privilege checks; do not create, edit, or delete an account to test it.
-- Add nullable consent evidence to `registrations`: consent notice version, server-recorded consent time, and adult-confirmation time. Existing rows remain unchanged and historical rows are not misrepresented as consented.
-- Add the missing `payments.user_id` lookup index confirmed by the live index inspection; do not change or delete payment rows.
-- Keep `registrations` default-deny for browsers. Do not add a public admin endpoint, unrestricted policy, or replacement sign-in system.
-- Rollback: restore the previous function grant and remove the new index. Roll back the application before removing consent columns; never drop evidence after new submissions have used it.
+### 4. Razorpay webhook preparation and payment hardening
 
-### 4. Add application-wide HTTP protections
+- Keep the current hosted payment pages and do not introduce per-student orders or switch production processing.
+- Preserve raw-body HMAC verification and add strict payload validation after verification. Compare integer paise exactly with the stored total rather than rounding to rupees.
+- Make Pending → Paid a conditional atomic update and confirm a row changed. Retain payment-ID deduplication and payment-based email idempotency so replays cannot duplicate fulfilment or receipts.
+- Failed or uncaptured events never mark a registration Paid. Verified refunds must reference an existing payment; ambiguous/unmatched events remain manually reviewable without exposing student data.
+- Prepare the existing endpoint `https://embeddly.in/api/public/razorpay-webhook`. At the credential stage, use the secure secret form for `RAZORPAY_WEBHOOK_SECRET`; its Generate option will let the owner copy the same value into Razorpay Dashboard → Webhooks. Never request it in chat or place it in browser code.
+- Guide the owner to configure the webhook URL and the payment captured, payment-page/link paid, and relevant refund events. Test invalid signatures before valid test events; no live payment test without approval.
+- Standard payments remain paused until Razorpay visibly charges ₹4,000 and ₹3,600 after CHRISTMAS10. Website calculations cannot change a hosted-page charge.
+- Keep email-plus-amount matching as chosen. Record the residual risk: different payer emails or repeated same-email/same-amount registrations may require manual reconciliation, so the original unique-order finding is not fully eliminated.
+- Activate receipt delivery only after webhook verification and `notify.embeddly.in` sender verification.
 
-- Append security-header middleware without removing the existing CSRF or error middleware.
-- Add `X-Content-Type-Options: nosniff`, a strict referrer policy, production HSTS, and frame restrictions.
-- Preserve the Lovable editor preview: apply deny-framing rules to public production hosts, while using an explicit preview-host allow rule rather than disabling protection globally.
-- Introduce Content Security Policy in report-only mode first, allowing only required application, font, Lovable Cloud, and Cloudflare resources. Verify server-rendered pages, registration, chatbot, email preview restrictions, and error responses before enforcing it; avoid `unsafe-eval`.
-- Retain existing output escaping, CSRF protection, server validation, generic user-facing errors, and secret-free logs. Add no permissive CORS rule.
+### 5. Verification and acceptance report
 
-### 5. Protect both registrations with Cloudflare Turnstile
+- Add focused tests for sign-up/function privileges, RLS preservation, adult/consent enforcement, Turnstile failure, exact paise matching, invalid signatures, duplicate/replayed events, concurrent status updates, failed payments, mismatches, and receipt idempotency.
+- Browser-test both forms on desktop/mobile, keyboard access, legal links, preview framing, and response headers. Use only identifiable test rows; never modify historical students.
+- Run all tests, typecheck, build, dependency scan, database linter, and security scan. Verify HTTPS and headers on the published domain and any Vercel production deployment.
+- Report original/final status, files, migrations, configuration, actual results, remaining vulnerabilities, owner/provider actions, and production recommendation using the audit’s evidence statuses.
+- Do not claim penetration testing, legal certification, 100% security, DNSSEC, WAF, backups, or CERT-In 180-day retention without independent/provider evidence.
 
-- Add an accessible, explicitly rendered Turnstile control to standard and KKR forms, with reset/error handling and no duplicate rendering.
-- Verify each single-use token on the server with Cloudflare before any database insert. Validate the response, expected hostname/action, and expiry; reject missing, reused, malformed, or failed tokens. Never trust browser-only validation or store the token.
-- Request the public site key and private secret through the appropriate secure configuration flow only at this stage. Do not place the secret in browser code or chat.
-- Until keys are supplied, keep this item open and do not claim bot protection is active. Existing KKR behaviour must not be silently broken by a half-configured release.
-- Lovable has no standard backend rate-limiting primitive. Turnstile addresses automated abuse but is not a complete request-rate limiter; do not add an ad-hoc limiter unless separately approved.
+## External dependency register
 
-### 6. Add consent, age gates, and legal-page structure
-
-- Add separate, unchecked confirmations to both forms: “I am 18 or older” and consent to use submitted information for registration and programme communication. Keep plan review separate and do not bundle marketing consent.
-- Validate both confirmations again on the server and save server-generated consent evidence. Do not collect date of birth or identity documents merely to enforce this rule; self-attestation is not independent age verification.
-- Create `/privacy`, `/terms`, and `/refund`, plus a visible Grievance Officer section/page. Link them in the footer and beside the relevant form consent.
-- Privacy content will cover collected fields, purposes, Lovable Cloud, Razorpay, Cloudflare, email delivery, retention, security, correction/deletion/withdrawal requests, and grievance contact. Rights requests will use the verified business contact and offline identity checks; no anonymous request may directly reveal or delete a student record.
-- Ask one stage-specific question at a time for the Grievance Officer’s name/designation/contact, business address, retention periods, refund eligibility, cancellation windows, deductions, duplicate/failed payments, and refund timelines. Never invent these terms.
-- Treat the generated pages as drafts requiring owner approval and qualified Indian legal review. Technical publication is not legal certification.
-
-### 7. Harden payment confirmation without changing the chosen payment page
-
-- Preserve raw-body HMAC verification and server-only status changes; add strict payload validation after signature verification.
-- Compare Razorpay’s integer paise amount exactly with the stored registration total, rather than rounding to rupees.
-- Make Pending → Paid a conditional atomic update and verify that it changed a row. Keep payment-ID deduplication and payment-based email idempotency so replays cannot create duplicate fulfilment or receipts.
-- Failed or uncaptured events never mark a registration Paid. Refund handling must require a verified event tied to an existing payment; ambiguous or unmatched events remain manually reviewable without exposing student data.
-- Retain email-plus-amount matching because the owner selected hosted pages. Clearly record the residual risk: a different payer email or two same-email/same-amount registrations can require manual reconciliation. SEC-02 therefore cannot be marked fully eliminated without a registration reference returned by Razorpay.
-- Keep standard payment disabled until the owner verifies the hosted page at ₹4,000 and the CHRISTMAS10 flow at ₹3,600. Website calculations alone cannot change a hosted Razorpay charge.
-- At the external-action stage, request the webhook secret securely and give the Razorpay Dashboard webhook URL and required events. Activate confirmation email only after the sender domain and webhook are verified. No live payment test without owner approval.
-
-### 8. Verify infrastructure and document external limits
-
-- Verify HTTPS redirection, certificate presentation, headers, and behaviour on both the published domain and any Vercel production deployment.
-- Inspect available monitoring and error logs without logging student details, payment secrets, or tokens.
-- Do not claim DNSSEC, Cloudflare WAF, database backup/restore, or CERT-In 180-day log retention without provider evidence. Prepare an incident-contact and evidence checklist, but leave provider-controlled retention and time-synchronisation assurance open where unavailable.
-- An independent penetration test, legal opinion, and any CA/tax advice remain external professional work.
-
-### 9. Test and issue the final acceptance report
-
-- Add focused regression tests for adult/consent enforcement, Turnstile fail-closed behaviour, exact paise matching, invalid signatures, duplicate/replayed events, concurrent Pending → Paid updates, failed payments, amount/email mismatches, and receipt idempotency.
-- Browser-test both forms on desktop and mobile, keyboard access, legal links, preview framing, and enforced headers. Use safe test data and remove only test rows created for that check; never alter historical students.
-- Re-run all existing tests, typecheck, build, dependency scan, database linter, and security scan. Do not call the result a penetration test or compliance certification.
-- Deliver the requested report with original/final finding status, modified files, migrations, configuration, actual test results, remaining risks, owner/provider actions, legal-review items, and a production recommendation. Use the report’s prescribed evidence statuses and no fabricated security score.
-
-## External dependency and limitation register
-
-| Item | Category | Required action and production effect |
+| Item | Category | Required action / blocker |
 |---|---|---|
-| Code hardening, consent fields, headers, tests | A — Lovable can fix | Implement and verify in preview; database portion waits for backup/approval. |
-| Turnstile activation | B/C — implementation plus provider setup | Owner creates Cloudflare Turnstile keys and supplies them securely; bot protection stays unverified until then. |
-| Database migration | B — approval required | Confirm backup and approve the non-destructive migration before it runs. |
-| Legal and refund wording | B/D — owner facts and lawyer review | Owner supplies real terms and grievance details; lawyer reviews before publication. |
-| Razorpay ₹4,000/₹3,600 setup | C — Razorpay Dashboard | Owner verifies both charges. Standard payments remain paused until then. |
-| Webhook and receipt delivery | C — Razorpay/email provider settings | Configure webhook secret/events and verify `notify.embeddly.in`; no automatic Paid/email claim before evidence. |
-| Hosted-page payment matching | C/residual design limit | Manual reconciliation remains necessary for ambiguous payments under static links. |
-| DNSSEC, WAF, backups, 180-day logs | C/E — provider evidence or settings | Owner/provider must supply configuration or evidence; not independently verifiable here. |
-| Penetration test and legal compliance sign-off | D — external professionals | Independent specialists must perform these; Lovable cannot certify them. |
+| Code, dependency, header, consent, and test fixes | A — Lovable can fix | Implement in preview; database/config portions wait for the stated approval. |
+| Disable public sign-up | B — approved, verification required | Check live authentication dependencies first; preserve existing accounts. |
+| Database migration | B — backup/approval required | Confirm restoration path and approve the non-destructive SQL before execution. |
+| Turnstile | B/C — Cloudflare setup | Owner creates and securely supplies site/secret keys; protection stays pending until tested. |
+| Razorpay webhook | C — Razorpay Dashboard | Owner enters the generated secret and events in Dashboard; no activation claim before evidence. |
+| ₹4,000 and CHRISTMAS10 ₹3,600 | C — Razorpay Dashboard | Owner configures/verifies both charges; standard payments remain paused. |
+| Receipt sender | C — email domain settings | Verify `notify.embeddly.in` before live receipt claims. |
+| Legal/refund/grievance content | B/D — owner and lawyer | Owner supplies real terms; qualified lawyer reviews before publication. |
+| Static-link payment ambiguity | Residual design limit | Manual reconciliation remains necessary for ambiguous payments. |
+| DNSSEC, WAF, backups, 180-day logs | C/E — provider evidence | External configuration/evidence is required; not independently verifiable here. |
+| Penetration test and compliance sign-off | D — external professionals | Independent specialists must perform and certify their own work. |
 
-## Acceptance boundary
-
-The work is complete only when every Lovable-controlled fix has passing evidence and every unresolved item appears in the register with an owner, exact action, blocker status, and proof required. Standard payments stay paused, and no “100% secure” or legal-compliance claim will be made.
+Completion requires passing evidence for every Lovable-controlled fix and an explicit owner, action, blocker, and proof requirement for every unresolved item.
