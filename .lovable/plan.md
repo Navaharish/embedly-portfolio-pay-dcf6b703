@@ -1,6 +1,6 @@
 # Embeddly security remediation plan
 
-## Approved scope and current evidence
+## Approved scope and evidence
 
 Preserve all tables, records, RLS, anonymous registration, hosted Razorpay pages, and KKR’s price, kit, and locations. Do not restore student sign-in or enable standard payments automatically.
 
