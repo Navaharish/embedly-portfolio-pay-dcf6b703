@@ -45,7 +45,8 @@
 ## Phase 5 — evidence and production release gate (pending)
 
 - [x] Run focused payment/refund/receipt regressions, full suite (84 passing), latest build checks, live read-only access checks, and browser checks. Independent review clean.
-- [ ] Fresh full dependency/security scans and production verification remain for the separately approved release gate; current stored broad scans are stale.
+- [x] Fresh basic/deep security and dependency scans completed 27 December 2026; eight unique dependency advisories remain and are documented.
+- [ ] Production-host verification remains blocked: read-only requests return 403 from this environment; no deployment authorised.
 - [x] Produce current payment/email evidence report with exact scope, actual results, limits and external actions.
 - [ ] Obtain explicit owner approval before production deployment or live payment changes.
 
@@ -63,3 +64,13 @@
 - [x] Exercise isolated simulated payment, refund, signature and receipt regressions; 84 tests pass. No Razorpay Test Mode webhook or real transactions.
 - [ ] Verify email DNS: owner needs Hostinger guidance; notify.embeddly.in currently needs attention.
 - [x] Provide evidence and remaining external actions; nothing published and payments still paused.
+
+## Final security verification — 27 December 2026
+
+- [x] Read the final audit requirements and start fresh basic, deep and dependency scans.
+- [x] Owner confirmed audit-only rate-limiting gap documentation; no custom limiter or new service.
+- [x] Verify compatible dependency fixes: 93 tests/13 files pass, platform typecheck build OK, production build exit 0, browser checks pass with simulated-token limits.
+- [x] Verify live permissions: all nine tables RLS on, nine policies preserved; 16 server-only permission checks, anonymous count-only probes and role RPC denial pass; no student data read/written.
+- [x] Deliver final-security-readiness report: eight unresolved dependency advisories, no rate limiter, report-only CSP, DNS/Turnstile/legal/payment release gates documented.
+- [x] Deep security scan complete at 08:50:36 UTC, zero findings; independent review of updates clean, zero findings.
+- [ ] External/legal release gates and explicit production approval — owner actions only.
