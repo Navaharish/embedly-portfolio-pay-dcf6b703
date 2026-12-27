@@ -84,7 +84,7 @@ export const template = {
     plan: "Basic Plan",
     location: "Salem",
     withKit: false,
-    amountInr: 4000,
+    amountInr: 3800,
     paymentId: "pay_example123",
   },
 } satisfies TemplateEntry;

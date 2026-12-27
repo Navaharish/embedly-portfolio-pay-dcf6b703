@@ -50,6 +50,13 @@
       "when": 1798356973931,
       "tag": "0006_create_complaint_refund_storage",
       "breakpoints": true
+    },
+    {
+      "idx": 7,
+      "version": "7",
+      "when": 1798357867555,
+      "tag": "0007_approved_payment_review_consent_security",
+      "breakpoints": true
     }
   ]
 }

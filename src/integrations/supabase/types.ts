@@ -96,6 +96,60 @@ export type Database = {
         }
         Relationships: []
       }
+      payment_reviews: {
+        Row: {
+          amount_paise: number
+          created_at: string
+          currency: string
+          event_type: string
+          id: string
+          payer_email: string | null
+          razorpay_payment_id: string
+          reason: string
+          registration_id: string | null
+          resolution_note: string | null
+          review_status: string
+          reviewed_at: string | null
+        }
+        ComputedFields: never
+        Insert: {
+          amount_paise: number
+          created_at?: string
+          currency: string
+          event_type: string
+          id?: string
+          payer_email?: string | null
+          razorpay_payment_id: string
+          reason: string
+          registration_id?: string | null
+          resolution_note?: string | null
+          review_status?: string
+          reviewed_at?: string | null
+        }
+        Update: {
+          amount_paise?: number
+          created_at?: string
+          currency?: string
+          event_type?: string
+          id?: string
+          payer_email?: string | null
+          razorpay_payment_id?: string
+          reason?: string
+          registration_id?: string | null
+          resolution_note?: string | null
+          review_status?: string
+          reviewed_at?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "payment_reviews_registration_id_fkey"
+            columns: ["registration_id"]
+            isOneToOne: false
+            referencedRelation: "registrations"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       payments: {
         Row: {
           amount_paise: number | null
@@ -226,9 +280,11 @@ export type Database = {
       }
       registrations: {
         Row: {
+          age_confirmed_at: string | null
           amount_inr: number
           city: string | null
           college: string
+          course_communications_consent_at: string | null
           created_at: string
           department: string
           email: string
@@ -238,13 +294,17 @@ export type Database = {
           interest: string | null
           kit_status: string | null
           location: string
+          marketing_consent: boolean | null
+          marketing_consent_at: string | null
           paid_at: string | null
           payment_status: string
           phone: string
           plan: string
           preferred_location: string | null
+          privacy_notice_version: string | null
           program: string
           razorpay_payment_id: string | null
+          registration_consent_at: string | null
           state: string | null
           whatsapp: string | null
           with_kit: boolean
@@ -252,9 +312,11 @@ export type Database = {
         }
         ComputedFields: never
         Insert: {
+          age_confirmed_at?: string | null
           amount_inr: number
           city?: string | null
           college: string
+          course_communications_consent_at?: string | null
           created_at?: string
           department: string
           email: string
@@ -264,22 +326,28 @@ export type Database = {
           interest?: string | null
           kit_status?: string | null
           location: string
+          marketing_consent?: boolean | null
+          marketing_consent_at?: string | null
           paid_at?: string | null
           payment_status?: string
           phone: string
           plan: string
           preferred_location?: string | null
+          privacy_notice_version?: string | null
           program?: string
           razorpay_payment_id?: string | null
+          registration_consent_at?: string | null
           state?: string | null
           whatsapp?: string | null
           with_kit?: boolean
           year_of_study: string
         }
         Update: {
+          age_confirmed_at?: string | null
           amount_inr?: number
           city?: string | null
           college?: string
+          course_communications_consent_at?: string | null
           created_at?: string
           department?: string
           email?: string
@@ -289,13 +357,17 @@ export type Database = {
           interest?: string | null
           kit_status?: string | null
           location?: string
+          marketing_consent?: boolean | null
+          marketing_consent_at?: string | null
           paid_at?: string | null
           payment_status?: string
           phone?: string
           plan?: string
           preferred_location?: string | null
+          privacy_notice_version?: string | null
           program?: string
           razorpay_payment_id?: string | null
+          registration_consent_at?: string | null
           state?: string | null
           whatsapp?: string | null
           with_kit?: boolean

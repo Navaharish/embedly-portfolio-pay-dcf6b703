@@ -1,5 +1,4 @@
 import { z } from "zod";
-import { normalizePromoCode, PROMO_CODE } from "./plans";
 
 export const registrationSchema = z.object({
   fullName: z.string().trim().min(2).max(100),
@@ -11,8 +10,6 @@ export const registrationSchema = z.object({
   plan: z.literal("basic"),
   location: z.literal("salem"),
   withKit: z.literal(false),
-  promoCode: z.string().max(50).transform(normalizePromoCode)
-    .refine((code) => code === "" || code === PROMO_CODE, "Invalid promo code"),
   ageConfirmed: z.literal(true),
   confirmed: z.literal(true),
-});
+}).strict();

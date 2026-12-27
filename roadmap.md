@@ -12,8 +12,8 @@
 
 - [x] Verify live authentication and admin dependencies: public sign-up is enabled, anonymous accounts are off, and no app/admin code creates accounts. The owner approved disablement; live settings now confirm public sign-up is off, anonymous accounts remain off, and both registration pages return 200.
 - [x] Obtain backup evidence: the owner reports the newest daily snapshot as 25 December 2026 at 16:47:23 UTC. Recovery has not been test-restored.
-- [ ] Present exact SQL, impact and rollback for approval: restrict handle_new_user execution, add nullable consent evidence, add server-only payment review records, and index payments.user_id.
-- [ ] Apply only the approved non-destructive migration; modify no historical student or payment rows.
+- [x] Present exact SQL, impact and rollback for approval: restrict handle_new_user execution, add nullable consent evidence, add server-only payment review records, and index payments.user_id.
+- [x] Apply only the approved non-destructive migration; no historical student or payment rows modified.
 
 ## Phase 3 — forms, privacy and HTTP protections (in progress)
 
@@ -52,3 +52,13 @@
 
 - [ ] Vercel deployment — awaiting owner's Vercel project and final address.
 - [ ] WhatsApp assistant paused — awaiting business connection and booking details.
+
+## Current approved payment and email work
+
+- [x] Set the new Basic fee to ₹3,800 and remove promo codes across enrolment, FAQ, chatbot, terms and receipt preview; old unpaid registrations remain unchanged.
+- [x] Owner reconfirmed backup as 26 December 2026, 16:47:19 UTC. Applied exactly the approved SQL as 0007; original registration fingerprint and all nine policies match; historical consent fields stay NULL.
+- [ ] Save ambiguous/unmatched payments for manual review with safe retries; keep historical totals unchanged.
+- [ ] Record refund events for review only with deduplication; do not change registration status or send refunds.
+- [ ] Exercise isolated simulated payment, refund, signature and receipt regressions; no Razorpay Test Mode webhook or real transactions.
+- [ ] Verify email DNS: owner needs Hostinger guidance; notify.embeddly.in currently needs attention.
+- [ ] Provide evidence and remaining external actions; do not publish or unpause payments.

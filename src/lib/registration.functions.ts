@@ -10,7 +10,7 @@ export const createRegistration = createServerFn({ method: "POST" })
   .inputValidator((input: unknown) => submissionSchema.parse(input))
   .handler(async ({ data }) => {
     await requireHumanVerification(data.turnstileToken, process.env["TURNSTILE_SECRET_KEY"]);
-    const amount = totalFor(data.plan, data.promoCode);
+    const amount = totalFor(data.plan);
     requireMatchingCheckout(amount);
     const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
     const { data: row, error } = await supabaseAdmin

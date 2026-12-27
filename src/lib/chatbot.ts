@@ -12,7 +12,7 @@ export function answerFor(question: string): ChatAnswer {
 
   if (mentions("price", "prices", "cost", "fee", "fees", "plan", "promo", "discount", "classic")) {
     return {
-      text: `We offer one ${PLANS.basic.name}: a one-week workshop for ${inr(PLANS.basic.price)}. A valid 10% promo code reduces the fee to ₹3,600. Classic is no longer offered in standard enrolment.`,
+      text: `We offer one ${PLANS.basic.name}: a one-week workshop for ${inr(PLANS.basic.price)}. No promotional discounts are available. Classic is no longer offered in standard enrolment.`,
       action: { label: "View your plan", to: "/enrol" },
     };
   }
@@ -41,7 +41,7 @@ export function answerFor(question: string): ChatAnswer {
 
   if (mentions("enrol", "enroll", "register", "registration", "payment", "pay", "razorpay")) {
     return {
-      text: "Review your Basic Plan and Salem venue, enter your details, apply your promo code if you have one, and review your total. Payment is temporarily on hold while the Razorpay fee is updated. Your registration is marked Paid only after Razorpay confirms the payment.",
+      text: "Review your Basic Plan and Salem venue, enter your details and review your total. Payment is temporarily on hold while the Razorpay fee is updated. Your registration is marked Paid only after Razorpay confirms the payment.",
       action: { label: "Start enrolment", to: "/enrol" },
     };
   }
@@ -58,7 +58,7 @@ export function answerFor(question: string): ChatAnswer {
   }
 
   return {
-    text: "I can answer basic questions about plans, prices, dates, locations, enrolment and promo discounts. For anything else, our team will be happy to help.",
+    text: "I can answer basic questions about plans, prices, dates, locations, enrolment. For anything else, our team will be happy to help.",
     action: { label: "Talk to the team", to: "/contact" },
   };
 }

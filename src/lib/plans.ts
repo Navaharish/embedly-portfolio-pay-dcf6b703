@@ -6,7 +6,7 @@ export const KIT_FEE = 3000;
 export const PLANS = {
   basic: {
     name: "Basic Plan",
-    price: 4000,
+    price: 3800,
     duration: "1 Week",
     includes: [
       "One-week practical electronics and embedded systems training",
@@ -40,17 +40,12 @@ export const PAYMENT_LINKS = {
   classic_with_kit: "https://rzp.io/rzp/2DlV17E",
 } as const;
 
-export const PROMO_CODE = "CHRISTMAS10";
-export const PROMO_DISCOUNT_PERCENT = 10;
-// Last verified hosted price. Re-verify the unchanged URL before updating this value.
+// Historical verified amount only; do not enable checkout without separate approval.
 export const CHECKOUT_VERIFIED_AMOUNT_INR = 2900;
+export const PAYMENTS_ENABLED = false;
 
-export function normalizePromoCode(code: string) {
-  return code.trim().toUpperCase();
-}
-
-export function totalFor(_plan: PlanId = "basic", promoCode = "") {
-  return PLANS.basic.price * (normalizePromoCode(promoCode) === PROMO_CODE ? (100 - PROMO_DISCOUNT_PERCENT) / 100 : 1);
+export function totalFor(_plan: PlanId = "basic") {
+  return PLANS.basic.price;
 }
 
 export function paymentLinkFor() {
@@ -58,7 +53,7 @@ export function paymentLinkFor() {
 }
 
 export function checkoutReadyFor(amount: number) {
-  return amount === CHECKOUT_VERIFIED_AMOUNT_INR;
+  return PAYMENTS_ENABLED && amount === CHECKOUT_VERIFIED_AMOUNT_INR;
 }
 
 export function requireMatchingCheckout(amount: number) {

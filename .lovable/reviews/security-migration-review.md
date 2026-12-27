@@ -1,6 +1,6 @@
 # Proposed security migration — review only
 
-**Status:** not applied. The owner reports the newest daily backup as **25 December 2026 at 16:47:23 UTC**; recovery has not been test-restored. Apply only after explicit approval of this SQL.
+**Status:** applied with the owner's approval on 27 December 2026 as `0007_approved_payment_review_consent_security.sql`. The owner reports the newest daily backup as **26 December 2026 at 16:47:19 UTC**; recovery has not been test-restored. The exact proposed SQL below was used unchanged.
 
 ## Impact
 
@@ -72,3 +72,17 @@ GRANT EXECUTE ON FUNCTION public.handle_new_user() TO PUBLIC, anon, authenticate
 ```
 
 Rollback removes the new review records and consent evidence, so it is not part of automatic deployment and would require explicit destructive-change approval.
+
+## Live verification
+
+- Counts before/after: 9 registrations, 0 payments, 2 profiles.
+- Fingerprint of all original registration columns before/after: `0d4e1b7ecb92d6c88e9ccf9caa0b1eb7` (identical).
+- All six new fields remain NULL for historical rows.
+- All nine original RLS policy definitions match.
+- payment_reviews exists with RLS, zero client policies, no anon/authenticated privileges and server-role access.
+- Neither anon nor authenticated can execute handle_new_user directly.
+- No restore was performed. A full restore would lose changes since the selected backup; rollback SQL is destructive and remains subject to separate approval.
+
+## Refund storage decision
+
+No expanded SQL was required. The existing server-only `refund_requests.reference` unique key can hold one immutable note per `RZP:<refund-id>:<event-kind>`. Created and processed events have separate review notes, so out-of-order delivery does not reverse status or overwrite team notes. No student registration status is changed, no refund API is called, and no financial commitment is added. Webhook notes are not a replacement for the still-pending public refund request form or automatic audit history for manual table-editor changes.

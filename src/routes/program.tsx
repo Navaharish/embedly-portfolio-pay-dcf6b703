@@ -7,7 +7,7 @@ import { meta } from "@/lib/site";
 
 export const Route = createFileRoute("/program")({
   staticData: { sitemap: true },
-  head: () => meta("Embeddly 2.0 Workshop — Training Program", "Embeddly 2.0 is a one-week offline workshop in Salem for ₹4,000, planned for the first week of February 2027: electronics, PCB design and hands-on prototyping."),
+  head: () => meta("Embeddly 2.0 Workshop — Training Program", "Embeddly 2.0 is a one-week offline workshop in Salem for ₹3,800, planned for the first week of February 2027: electronics, PCB design and hands-on prototyping."),
   component: Program,
 });
 

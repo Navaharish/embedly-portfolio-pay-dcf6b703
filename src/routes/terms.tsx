@@ -35,7 +35,7 @@ function Terms() {
       </LegalSection>
 
       <LegalSection title="4. Fees and payment">
-        <p>The standard fee for the {PLANS.basic.name} is {inr(PLANS.basic.price)}. Any valid promo code is applied before payment and the final amount is shown for your review.</p>
+        <p>The standard fee for the {PLANS.basic.name} is {inr(PLANS.basic.price)}. The final amount is shown for your review. No promotional discounts are available.</p>
         <p>Payment is made on a page hosted by Razorpay. Your registration is confirmed once your payment is verified, and a confirmation is sent to your registered email address.</p>
       </LegalSection>
 

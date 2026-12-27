@@ -10,7 +10,7 @@ async function emailText() {
       plan: "Basic Plan",
       location: "Salem",
       withKit: false,
-      amountInr: 4000,
+      amountInr: 3800,
       paymentId: "pay_test123",
     }),
     { plainText: true },
@@ -21,7 +21,7 @@ describe("payment confirmation email", () => {
   it("includes the paid billing receipt", async () => {
     const text = await emailText();
     expect(text).toContain("Payment status: Paid");
-    expect(text).toContain("Amount paid: ₹4,000");
+    expect(text).toContain("Amount paid: ₹3,800");
     expect(text).toContain("Payment reference: pay_test123");
   });
 

@@ -2,9 +2,9 @@ import { describe, expect, it } from "vitest";
 import { answerFor } from "@/lib/chatbot";
 
 describe("website chatbot answers", () => {
-  it("quotes the single Basic Plan and promotional total", () => {
-    expect(answerFor("What is the price?").text).toContain("₹4,000");
-    expect(answerFor("What is the discount?").text).toContain("₹3,600");
+  it("quotes the single Basic Plan with no promotional discounts", () => {
+    expect(answerFor("What is the price?").text).toContain("₹3,800");
+    expect(answerFor("What is the discount?").text).toContain("No promotional discounts are available");
   });
 
   it("does not offer kit purchases", () => {

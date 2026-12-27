@@ -8,7 +8,7 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Checkbox } from "@/components/ui/checkbox";
-import { LOCATIONS, PLANS, START_DATE, WORKSHOP_NAME, inr, totalFor, normalizePromoCode, PROMO_CODE, checkoutReadyFor } from "@/lib/plans";
+import { LOCATIONS, PLANS, START_DATE, WORKSHOP_NAME, inr, totalFor, checkoutReadyFor } from "@/lib/plans";
 import { createRegistration } from "@/lib/registration.functions";
 import { registrationSchema } from "@/lib/registration";
 import { useMutation } from "@tanstack/react-query";
@@ -17,7 +17,7 @@ import { TurnstileWidget } from "@/components/turnstile-widget";
 
 export const Route = createFileRoute("/enrol")({
   staticData: { sitemap: true },
-  head: () => meta("Enrol — Embeddly 2.0 Workshop", "Review Embeddly 2.0’s one-week Basic Plan in Salem for ₹4,000, planned for February 2027. Apply CHRISTMAS10 for ₹3,600 and enter your details."),
+  head: () => meta("Enrol — Embeddly 2.0 Workshop", "Review Embeddly 2.0’s one-week Basic Plan in Salem for ₹3,800, planned for February 2027, and enter your details."),
   component: Enrol,
 });
 
@@ -27,9 +27,6 @@ function Enrol() {
   const [form, setForm] = useState({ fullName: "", phone: "", email: "", college: "", department: "", year: "" });
   const [ageConfirmed, setAgeConfirmed] = useState(false);
   const [confirmed, setConfirmed] = useState(false);
-  const [promoInput, setPromoInput] = useState("");
-  const [promoCode, setPromoCode] = useState("");
-  const [promoError, setPromoError] = useState("");
   const [turnstileToken, setTurnstileToken] = useState<string | null>(null);
   const [turnstileRound, setTurnstileRound] = useState(0);
   const submit = useServerFn(createRegistration);
@@ -39,24 +36,13 @@ function Enrol() {
     // Tokens are single-use, so a failed attempt needs a fresh check.
     onError: () => { setTurnstileToken(null); setTurnstileRound((n) => n + 1); },
   });
-  const payload = { ...form, plan: "basic" as const, location: "salem" as const, withKit: false as const, promoCode, ageConfirmed, confirmed };
+  const payload = { ...form, plan: "basic" as const, location: "salem" as const, withKit: false as const, ageConfirmed, confirmed };
   const valid = registrationSchema.safeParse(payload).success;
-  const amount = totalFor("basic", promoCode);
+  const amount = totalFor("basic");
   const checkoutReady = checkoutReadyFor(amount);
   const detailsDone = Object.values(form).every((v) => v.trim());
   const stepDone = [true, true, detailsDone, valid];
   const current = stepDone.findIndex((d) => !d);
-
-  function applyPromo() {
-    const code = normalizePromoCode(promoInput);
-    if (code !== PROMO_CODE) {
-      setPromoCode("");
-      setPromoError("Enter a valid promo code.");
-      return;
-    }
-    setPromoCode(code);
-    setPromoError("");
-  }
 
   const field = (key: keyof typeof form, label: string, type = "text", placeholder = "") => (
     <div className="space-y-1.5">
@@ -109,18 +95,8 @@ function Enrol() {
               <Row k="Location" v={LOCATIONS.salem.name} />
               <hr className="border-border" />
               <Row k="Training fee" v={inr(PLANS.basic.price)} />
-              {promoCode && <Row k="Promo discount (10%)" v={`−${inr(PLANS.basic.price - amount)}`} />}
               <div className="flex justify-between pt-2 text-base font-bold"><dt>Total payable</dt><dd className="text-primary">{inr(amount)}</dd></div>
             </dl>
-            <div className="mt-6 max-w-md space-y-2">
-              <Label htmlFor="promo-code">Promo code</Label>
-              <div className="flex gap-2">
-                <Input id="promo-code" value={promoInput} onChange={(e) => { setPromoInput(e.target.value); setPromoCode(""); setPromoError(""); }} />
-                <Button type="button" variant="outline" onClick={applyPromo}>Apply</Button>
-              </div>
-              {promoError && <p role="alert" className="text-sm text-destructive">{promoError}</p>}
-              {promoCode && <p role="status" className="text-sm text-primary">{promoCode} applied — 10% off.</p>}
-            </div>
             <div className="mt-6 space-y-3">
               <label className="flex gap-3 text-sm">
                 <Checkbox checked={ageConfirmed} onCheckedChange={(c) => setAgeConfirmed(c === true)} className="mt-0.5" />
