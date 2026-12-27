@@ -1,4 +1,5 @@
 import { z } from "zod";
+import { isPreviewHostname } from "./security-headers";
 
 const siteverifyResult = z.object({
   success: z.boolean(),
@@ -30,4 +31,26 @@ export async function verifyTurnstileToken(
   if (!result.success) throw new Error("Turnstile returned an invalid verification response");
   if (result.data.success) return { success: true, hostname: result.data.hostname ?? null };
   return { success: false, errors: result.data["error-codes"] ?? [] };
+}
+
+const PRODUCTION_HOSTNAMES = ["embeddly.in", "www.embeddly.in", "embedly-portfolio-pay.lovable.app"];
+
+/** Only the site's own addresses may mint tokens; a token solved elsewhere is refused. */
+export function isAllowedTurnstileHostname(hostname: string) {
+  const host = hostname.toLowerCase();
+  return PRODUCTION_HOSTNAMES.includes(host) || isPreviewHostname(host);
+}
+
+export const HUMAN_VERIFICATION_FAILED = "Human verification failed. Please complete the check again.";
+
+/** Fail closed: no secret, a rejected or expired token, or a foreign hostname all block the caller. */
+export async function requireHumanVerification(
+  token: string,
+  secret: string | undefined,
+  fetchImpl: typeof fetch = fetch,
+): Promise<void> {
+  if (!secret) throw new Error("Human verification is not configured.");
+  const result = await verifyTurnstileToken(token, secret, fetchImpl);
+  if (!result.success) throw new Error(HUMAN_VERIFICATION_FAILED);
+  if (!result.hostname || !isAllowedTurnstileHostname(result.hostname)) throw new Error(HUMAN_VERIFICATION_FAILED);
 }

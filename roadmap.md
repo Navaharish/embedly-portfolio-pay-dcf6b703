@@ -17,7 +17,8 @@
 
 ## Phase 3 — forms, privacy and HTTP protections (in progress)
 
-- [ ] Add accessible Turnstile to standard and KKR forms; wait for secure Cloudflare keys and pass browser positive/negative tests before deployment.
+- [x] Add Turnstile to /enrol with the owner's site key and backend-only TURNSTILE_SECRET_KEY; the server refuses missing, invalid, expired or foreign-hostname tokens. A real solved-token submission can only be checked on embeddly.in after publishing.
+- [x] Remove the standalone /KKR page and form at the owner's request (27 December 2026); /KKR redirects home and existing records are kept.
 - [x] Add fail-closed server verification with no IP/device fingerprints; five mocked tests cover success, rejection, outage, malformed responses and token limits.
 - [x] Require an affirmative 18+ self-declaration on both forms without identity documents, IPs or device fingerprints; schema and browser checks pass.
 - [ ] Display privacy notice before data collection and separate registration, course-communication and optional marketing choices; evidence storage awaits migration approval.

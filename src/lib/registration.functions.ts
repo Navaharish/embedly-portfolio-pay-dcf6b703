@@ -1,10 +1,15 @@
 import { createServerFn } from "@tanstack/react-start";
 import { paymentLinkFor, totalFor, requireMatchingCheckout } from "./plans";
+import { z } from "zod";
 import { registrationSchema } from "./registration";
+import { requireHumanVerification } from "./turnstile.server";
+
+const submissionSchema = registrationSchema.extend({ turnstileToken: z.string().trim().min(1).max(2048) });
 
 export const createRegistration = createServerFn({ method: "POST" })
-  .inputValidator((input: unknown) => registrationSchema.parse(input))
+  .inputValidator((input: unknown) => submissionSchema.parse(input))
   .handler(async ({ data }) => {
+    await requireHumanVerification(data.turnstileToken, process.env["TURNSTILE_SECRET_KEY"]);
     const amount = totalFor(data.plan, data.promoCode);
     requireMatchingCheckout(amount);
     const { supabaseAdmin } = await import("@/integrations/supabase/client.server");

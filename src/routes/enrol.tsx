@@ -13,6 +13,7 @@ import { createRegistration } from "@/lib/registration.functions";
 import { registrationSchema } from "@/lib/registration";
 import { useMutation } from "@tanstack/react-query";
 import { meta } from "@/lib/site";
+import { TurnstileWidget } from "@/components/turnstile-widget";
 
 export const Route = createFileRoute("/enrol")({
   staticData: { sitemap: true },
@@ -29,10 +30,14 @@ function Enrol() {
   const [promoInput, setPromoInput] = useState("");
   const [promoCode, setPromoCode] = useState("");
   const [promoError, setPromoError] = useState("");
+  const [turnstileToken, setTurnstileToken] = useState<string | null>(null);
+  const [turnstileRound, setTurnstileRound] = useState(0);
   const submit = useServerFn(createRegistration);
   const payment = useMutation({
     mutationFn: submit,
     onSuccess: (res) => { window.location.href = res.paymentUrl; },
+    // Tokens are single-use, so a failed attempt needs a fresh check.
+    onError: () => { setTurnstileToken(null); setTurnstileRound((n) => n + 1); },
   });
   const payload = { ...form, plan: "basic" as const, location: "salem" as const, withKit: false as const, promoCode, ageConfirmed, confirmed };
   const valid = registrationSchema.safeParse(payload).success;
@@ -127,10 +132,12 @@ function Enrol() {
               </label>
             </div>
             <div className="mt-6 flex flex-col items-stretch gap-3 sm:items-end">
-              <Button className="w-full sm:w-auto" size="lg" disabled={!valid || payment.isPending || !checkoutReady} onClick={() => payment.mutate({ data: payload })}>{payment.isPending ? "Saving…" : "Continue to Payment"}</Button>
-              {payment.isError && <p className="text-sm text-destructive sm:text-right" role="alert">We couldn’t save your registration. Please try again.</p>}
+              <TurnstileWidget key={turnstileRound} onToken={setTurnstileToken} />
+              <Button className="w-full sm:w-auto" size="lg" disabled={!valid || payment.isPending || !checkoutReady || !turnstileToken} onClick={() => { if (turnstileToken) payment.mutate({ data: { ...payload, turnstileToken } }); }}>{payment.isPending ? "Saving…" : "Continue to Payment"}</Button>
+              {payment.isError && <p className="text-sm text-destructive sm:text-right" role="alert">{payment.error.message.startsWith("Human verification") ? "We couldn’t confirm the security check. Please complete it again." : "We couldn’t save your registration. Please try again."}</p>}
               {!checkoutReady && <p role="status" className="text-sm text-muted-foreground sm:text-right">Payment is temporarily unavailable while the Razorpay fee is updated to match your total.</p>}
               {!valid && <p className="text-xs text-muted-foreground sm:text-right">Complete every step, enter a valid phone and email, and tick both boxes to continue.</p>}
+              {valid && !turnstileToken && <p className="text-xs text-muted-foreground sm:text-right">Complete the security check to continue.</p>}
             </div>
           </aside>
         </div>
