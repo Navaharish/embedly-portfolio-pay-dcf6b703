@@ -34,18 +34,19 @@
 
 ## Phase 4 — Razorpay and receipts (pending external confirmation)
 
-- [ ] Reconfirm current course prices and promotions immediately before any payment configuration or activation; do not assume earlier ₹4,000/₹3,600 facts remain valid.
+- [x] Owner reconfirmed ₹3,800 with no promotion; site updated. Hosted-page price verification still awaits the owner's change and confirmation.
 - [x] Verify current official Razorpay events, payloads, signatures, retries and ordering before webhook changes.
 - [x] Add strict payload validation, exact-paise matching and conditional Pending → Paid updates; nine webhook tests pass and existing receipt idempotency is preserved.
-- [ ] Add manual-review persistence for ambiguous/unmatched payments and refund handling; no Paid status or receipt for ambiguous payments. Await migration approval.
-- [ ] Request RAZORPAY_WEBHOOK_SECRET securely and guide Dashboard setup; no credentials in chat or browser code.
-- [ ] Standard payments stay paused until the reconfirmed amounts are verified on Razorpay; no dynamic orders or production workflow switch without separate approval.
+- [x] Add server-only manual-review persistence for ambiguous/unmatched payments and immutable refund-event notes. No Paid update or receipt for ambiguous payments; no registration-status change for refunds.
+- [x] Save RAZORPAY_WEBHOOK_SECRET through secure input; no value exposed. Dashboard URL/events supplied in the evidence report; configuration remains an owner action after release approval.
+- [x] Standard payments stay explicitly paused; hosted ₹3,800 verification and separate production approval are still required. No dynamic orders or production workflow switch.
 - [ ] Verify notify.embeddly.in before claiming live receipt delivery.
 
 ## Phase 5 — evidence and production release gate (pending)
 
-- [ ] Run focused security regressions, full tests, typecheck, build, dependency/database/security scans, browser checks and production-header checks.
-- [ ] Produce the evidence report: fixes, files, migrations, configuration, actual results, remaining vulnerabilities and external actions.
+- [x] Run focused payment/refund/receipt regressions, full suite (84 passing), latest build checks, live read-only access checks, and browser checks. Independent review clean.
+- [ ] Fresh full dependency/security scans and production verification remain for the separately approved release gate; current stored broad scans are stale.
+- [x] Produce current payment/email evidence report with exact scope, actual results, limits and external actions.
 - [ ] Obtain explicit owner approval before production deployment or live payment changes.
 
 ## Previously identified external work still open
@@ -57,8 +58,8 @@
 
 - [x] Set the new Basic fee to ₹3,800 and remove promo codes across enrolment, FAQ, chatbot, terms and receipt preview; old unpaid registrations remain unchanged.
 - [x] Owner reconfirmed backup as 26 December 2026, 16:47:19 UTC. Applied exactly the approved SQL as 0007; original registration fingerprint and all nine policies match; historical consent fields stay NULL.
-- [ ] Save ambiguous/unmatched payments for manual review with safe retries; keep historical totals unchanged.
-- [ ] Record refund events for review only with deduplication; do not change registration status or send refunds.
-- [ ] Exercise isolated simulated payment, refund, signature and receipt regressions; no Razorpay Test Mode webhook or real transactions.
+- [x] Save ambiguous/unmatched payments for manual review with safe retries; historical totals unchanged.
+- [x] Record refund events in existing refund_requests for review only with unique event references; no registration-status changes or refund API calls.
+- [x] Exercise isolated simulated payment, refund, signature and receipt regressions; 84 tests pass. No Razorpay Test Mode webhook or real transactions.
 - [ ] Verify email DNS: owner needs Hostinger guidance; notify.embeddly.in currently needs attention.
-- [ ] Provide evidence and remaining external actions; do not publish or unpause payments.
+- [x] Provide evidence and remaining external actions; nothing published and payments still paused.
