@@ -26,6 +26,8 @@
 - [ ] Owner/legal confirmations before any legal page is approved: registered-office wording, complaint timelines, refund amounts/deductions/processing days, commencement date, retention and deletion wording, liability and jurisdiction.
 - [x] Add nosniff, referrer, permissions, production HSTS and anti-framing headers; preview framing remains available and real local responses return 200.
 - [x] Add and verify a report-only CSP allowing fonts, Cloudflare Turnstile and hosted payments; real responses and both browser forms pass without console errors. Enforcement remains untested and off.
+- [ ] Owner checklist of 27 December 2026 — still to build: privacy complaint form and refund request form (reference number, acknowledgement, Turnstile, server validation), their server-only storage with an audit log, and an administrator view (status, internal notes, resolution date). SQL is in .lovable/reviews/requests-migration-review.md; awaits owner approval of the migration and a decision on how administrators sign in (sign-in was removed from the site).
+- [ ] Footer links to /privacy, /terms and /refund appear automatically once each page is marked approved.
 - [ ] Compare rate-limiting options, verified costs and limitations; Turnstile alone is not rate limiting and no new service/limiter is approved yet.
 
 ## Phase 4 — Razorpay and receipts (pending external confirmation)
