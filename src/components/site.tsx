@@ -2,7 +2,9 @@ import { Link } from "@tanstack/react-router";
 import { useState, type ReactNode } from "react";
 import { Menu, X, ArrowUpRight } from "lucide-react";
 import { START_DATE, WORKSHOP_NAME } from "@/lib/plans";
-import { NAV, LINKEDIN_URL, CONTACT_EMAIL, CONTACT_PHONES } from "@/lib/site";
+import { NAV, LINKEDIN_URL } from "@/lib/site";
+import { approvedLegalPages } from "@/lib/legal";
+import { CompanyDetails } from "@/components/company-details";
 import embeddlyLogo from "@/assets/embeddly-logo.png.asset.json";
 import squarootsLogo from "@/assets/squaroots-logo.png.asset.json";
 import { Button } from "@/components/ui/button";
@@ -66,17 +68,17 @@ export function Footer() {
           <p className="mt-3 text-sm text-muted-foreground">Learn by Building. Build by Doing.</p>
           <div className="mt-3 flex items-center gap-3">
             <img src={squarootsLogo.url} alt="Squaroots" className="h-8 w-auto rounded-md" />
-            <span className="text-sm text-muted-foreground">An initiative by Squaroots Technology LLP.</span>
+            <span className="text-sm text-muted-foreground">An initiative by Squaroots LLP.</span>
           </div>
-          <div className="mt-3 space-y-1 text-sm text-muted-foreground">
-            <p><a href={`mailto:${CONTACT_EMAIL}`} className="hover:text-foreground">{CONTACT_EMAIL}</a></p>
-            <p>{CONTACT_PHONES.join(" / ")}</p>
-          </div>
+          <CompanyDetails className="mt-4 max-w-xl" />
         </div>
         <div className="flex flex-wrap gap-x-6 gap-y-3 text-sm text-muted-foreground">
           <a href={LINKEDIN_URL} target="_blank" rel="noopener noreferrer" className="hover:text-foreground">LinkedIn</a>
           <Link to="/enrol" className="hover:text-foreground">Enrol</Link>
-          <span>© 2026 Squaroots Technology LLP</span>
+          {approvedLegalPages().map((page) => (
+            <Link key={page.path} to={page.path} className="hover:text-foreground">{page.title}</Link>
+          ))}
+          <span>© 2026 Squaroots LLP</span>
         </div>
       </div>
     </footer>

@@ -86,7 +86,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { title: "Embeddly — Hands-on Hardware Learning" },
       {
         name: "description",
-        content: "Embeddly by Squaroots Technology LLP offers practical training in electronics, embedded systems and PCB design through hands-on hardware projects.",
+        content: "Embeddly by Squaroots LLP offers practical training in electronics, embedded systems and PCB design through hands-on hardware projects.",
       },
     ],
     links: [

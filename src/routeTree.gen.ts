@@ -18,8 +18,11 @@ import { Route as ExperienceRouteImport } from './routes/experience'
 import { Route as FaqRouteImport } from './routes/faq'
 import { Route as PaymentCompleteRouteImport } from './routes/payment-complete'
 import { Route as PcbworkshopRouteImport } from './routes/pcbworkshop'
+import { Route as PrivacyRouteImport } from './routes/privacy'
 import { Route as ProgramRouteImport } from './routes/program'
+import { Route as RefundRouteImport } from './routes/refund'
 import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
+import { Route as TermsRouteImport } from './routes/terms'
 import { Route as TrainerRouteImport } from './routes/trainer'
 import { Route as ApiPublicRazorpayWebhookRouteImport } from './routes/api/public/razorpay-webhook'
 import { Route as LovableEmailTransactionalPreviewRouteImport } from './routes/lovable/email/transactional/preview'
@@ -69,14 +72,29 @@ const PcbworkshopRoute = PcbworkshopRouteImport.update({
   path: '/pcbworkshop',
   getParentRoute: () => rootRouteImport,
 } as any)
+const PrivacyRoute = PrivacyRouteImport.update({
+  id: '/privacy',
+  path: '/privacy',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ProgramRoute = ProgramRouteImport.update({
   id: '/program',
   path: '/program',
   getParentRoute: () => rootRouteImport,
 } as any)
+const RefundRoute = RefundRouteImport.update({
+  id: '/refund',
+  path: '/refund',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const SitemapDotxmlRoute = SitemapDotxmlRouteImport.update({
   id: '/sitemap.xml',
   path: '/sitemap.xml',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const TermsRoute = TermsRouteImport.update({
+  id: '/terms',
+  path: '/terms',
   getParentRoute: () => rootRouteImport,
 } as any)
 const TrainerRoute = TrainerRouteImport.update({
@@ -107,8 +125,11 @@ export interface FileRoutesByFullPath {
   '/faq': typeof FaqRoute
   '/payment-complete': typeof PaymentCompleteRoute
   '/pcbworkshop': typeof PcbworkshopRoute
+  '/privacy': typeof PrivacyRoute
   '/program': typeof ProgramRoute
+  '/refund': typeof RefundRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
+  '/terms': typeof TermsRoute
   '/trainer': typeof TrainerRoute
   '/api/public/razorpay-webhook': typeof ApiPublicRazorpayWebhookRoute
   '/lovable/email/transactional/preview': typeof LovableEmailTransactionalPreviewRoute
@@ -123,8 +144,11 @@ export interface FileRoutesByTo {
   '/faq': typeof FaqRoute
   '/payment-complete': typeof PaymentCompleteRoute
   '/pcbworkshop': typeof PcbworkshopRoute
+  '/privacy': typeof PrivacyRoute
   '/program': typeof ProgramRoute
+  '/refund': typeof RefundRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
+  '/terms': typeof TermsRoute
   '/trainer': typeof TrainerRoute
   '/api/public/razorpay-webhook': typeof ApiPublicRazorpayWebhookRoute
   '/lovable/email/transactional/preview': typeof LovableEmailTransactionalPreviewRoute
@@ -140,8 +164,11 @@ export interface FileRoutesById {
   '/faq': typeof FaqRoute
   '/payment-complete': typeof PaymentCompleteRoute
   '/pcbworkshop': typeof PcbworkshopRoute
+  '/privacy': typeof PrivacyRoute
   '/program': typeof ProgramRoute
+  '/refund': typeof RefundRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
+  '/terms': typeof TermsRoute
   '/trainer': typeof TrainerRoute
   '/api/public/razorpay-webhook': typeof ApiPublicRazorpayWebhookRoute
   '/lovable/email/transactional/preview': typeof LovableEmailTransactionalPreviewRoute
@@ -158,8 +185,11 @@ export interface FileRouteTypes {
     | '/faq'
     | '/payment-complete'
     | '/pcbworkshop'
+    | '/privacy'
     | '/program'
+    | '/refund'
     | '/sitemap.xml'
+    | '/terms'
     | '/trainer'
     | '/api/public/razorpay-webhook'
     | '/lovable/email/transactional/preview'
@@ -174,8 +204,11 @@ export interface FileRouteTypes {
     | '/faq'
     | '/payment-complete'
     | '/pcbworkshop'
+    | '/privacy'
     | '/program'
+    | '/refund'
     | '/sitemap.xml'
+    | '/terms'
     | '/trainer'
     | '/api/public/razorpay-webhook'
     | '/lovable/email/transactional/preview'
@@ -190,8 +223,11 @@ export interface FileRouteTypes {
     | '/faq'
     | '/payment-complete'
     | '/pcbworkshop'
+    | '/privacy'
     | '/program'
+    | '/refund'
     | '/sitemap.xml'
+    | '/terms'
     | '/trainer'
     | '/api/public/razorpay-webhook'
     | '/lovable/email/transactional/preview'
@@ -207,8 +243,11 @@ export interface RootRouteChildren {
   FaqRoute: typeof FaqRoute
   PaymentCompleteRoute: typeof PaymentCompleteRoute
   PcbworkshopRoute: typeof PcbworkshopRoute
+  PrivacyRoute: typeof PrivacyRoute
   ProgramRoute: typeof ProgramRoute
+  RefundRoute: typeof RefundRoute
   SitemapDotxmlRoute: typeof SitemapDotxmlRoute
+  TermsRoute: typeof TermsRoute
   TrainerRoute: typeof TrainerRoute
   ApiPublicRazorpayWebhookRoute: typeof ApiPublicRazorpayWebhookRoute
   LovableEmailTransactionalPreviewRoute: typeof LovableEmailTransactionalPreviewRoute
@@ -279,6 +318,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof PcbworkshopRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/privacy': {
+      id: '/privacy'
+      path: '/privacy'
+      fullPath: '/privacy'
+      preLoaderRoute: typeof PrivacyRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/program': {
       id: '/program'
       path: '/program'
@@ -286,11 +332,25 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ProgramRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/refund': {
+      id: '/refund'
+      path: '/refund'
+      fullPath: '/refund'
+      preLoaderRoute: typeof RefundRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/sitemap.xml': {
       id: '/sitemap.xml'
       path: '/sitemap.xml'
       fullPath: '/sitemap.xml'
       preLoaderRoute: typeof SitemapDotxmlRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/terms': {
+      id: '/terms'
+      path: '/terms'
+      fullPath: '/terms'
+      preLoaderRoute: typeof TermsRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/trainer': {
@@ -327,8 +387,11 @@ const rootRouteChildren: RootRouteChildren = {
   FaqRoute: FaqRoute,
   PaymentCompleteRoute: PaymentCompleteRoute,
   PcbworkshopRoute: PcbworkshopRoute,
+  PrivacyRoute: PrivacyRoute,
   ProgramRoute: ProgramRoute,
+  RefundRoute: RefundRoute,
   SitemapDotxmlRoute: SitemapDotxmlRoute,
+  TermsRoute: TermsRoute,
   TrainerRoute: TrainerRoute,
   ApiPublicRazorpayWebhookRoute: ApiPublicRazorpayWebhookRoute,
   LovableEmailTransactionalPreviewRoute: LovableEmailTransactionalPreviewRoute,

@@ -68,7 +68,7 @@ const PaymentConfirmation = ({
           <Text style={footer}>Akshay V: <Link style={link} href="tel:+918248074812">+91 82480 74812</Link></Text>
           <Text style={footer}>Navaharish: <Link style={link} href="tel:+919150255738">+91 91502 55738</Link></Text>
           <Text style={footer}>Email: <Link style={link} href="mailto:admin@squaroots.com">admin@squaroots.com</Link></Text>
-          <Text style={signoff}>Embeddly Team · Squaroots Technology LLP</Text>
+          <Text style={signoff}>Embeddly Team · Squaroots LLP</Text>
         </Container>
       </Body>
     </Html>

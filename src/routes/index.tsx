@@ -41,7 +41,7 @@ function Index() {
             <span className="inline-flex items-center gap-2"><MapPin className="h-4 w-4 text-secondary" />Salem, Tamil Nadu</span>
             <span className="inline-flex items-center gap-2"><CalendarDays className="h-4 w-4 text-secondary" />{START_DATE}</span>
           </div>
-          <p className="mt-4 text-sm text-hero-muted">An initiative by Squaroots Technology LLP.</p>
+          <p className="mt-4 text-sm text-hero-muted">An initiative by Squaroots LLP.</p>
         </div>
       </section>
 

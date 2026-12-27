@@ -1,0 +1,114 @@
+import { createFileRoute, Link } from "@tanstack/react-router";
+import { LegalError, LegalNotFound, LegalPage, LegalSection, Pending, legalHead, loadLegalPage } from "@/components/legal";
+import { COMPANY, GRIEVANCE_OFFICER, LEGAL_PAGES } from "@/lib/legal";
+
+export const Route = createFileRoute("/privacy")({
+  staticData: { sitemap: LEGAL_PAGES.privacy.status === "approved" },
+  head: () => legalHead("privacy", "How Embeddly collects, uses and protects student information, and how to contact the Grievance Officer."),
+  loader: () => loadLegalPage("privacy"),
+  component: Privacy,
+  notFoundComponent: LegalNotFound,
+  errorComponent: LegalError,
+});
+
+function Privacy() {
+  const { internal } = Route.useLoaderData();
+  const tel = `tel:${GRIEVANCE_OFFICER.phone.replace(/\s/g, "")}`;
+  return (
+    <LegalPage page="privacy" internal={internal} intro={<>How {COMPANY.brand}, operated by {COMPANY.legalEntity}, handles the information you give us.</>}>
+      <LegalSection title="1. Who we are">
+        <p>{COMPANY.brand} is a training brand operated by {COMPANY.legalEntity}. This notice applies to this website and to enrolment in {COMPANY.brand} programs.</p>
+      </LegalSection>
+
+      <LegalSection title="2. Information we collect">
+        <p>When you enrol, we ask for:</p>
+        <ul>
+          <li>Full name, phone number and email address.</li>
+          <li>College, department and year of study.</li>
+          <li>The plan and training venue you chose, and the fee shown to you.</li>
+          <li>Your confirmation that you are 18 years of age or older. We do not ask for identity documents.</li>
+        </ul>
+        <p>Payment is made on a page hosted by Razorpay. We do not receive or store your card, UPI or bank details. Razorpay tells us the payment reference, amount, status and the email address used to pay.</p>
+      </LegalSection>
+
+      <LegalSection title="3. Why we use it">
+        <ul>
+          <li>To record your registration and confirm your seat.</li>
+          <li>To match your payment to your registration and send your payment confirmation.</li>
+          <li>To contact you about the program you enrolled in.</li>
+          <li>To respond to your questions, complaints and refund requests.</li>
+        </ul>
+      </LegalSection>
+
+      <LegalSection title="4. Who receives your information">
+        <ul>
+          <li><strong>Razorpay</strong> — payment processing. Your name, email address and phone number are passed to the payment page so you do not have to type them again.</li>
+          <li><strong>Cloudflare Turnstile</strong> — a check on the enrolment form that confirms a person, not an automated program, is submitting it. Cloudflare's own privacy policy explains how it handles the data it processes for this check.</li>
+          <li><strong>Lovable</strong> — hosts this website, stores registration records and sends our payment confirmation emails.</li>
+          <li><strong>Google Fonts</strong> — the website's typeface is loaded from Google's servers, so your browser contacts Google when a page loads.</li>
+        </ul>
+        <p>We do not sell your information.</p>
+      </LegalSection>
+
+      <LegalSection title="5. Cookies and visit statistics">
+        <p>Our hosting provider sets one strictly necessary cookie. It makes sure every page you load comes from the same version of the site. It holds no information about you and expires within 7 days.</p>
+        <p>We use Lovable's visitor analytics. It uses no cookies, stores nothing on your device, doesn't keep IP addresses and doesn't identify visitors. Lovable collects this data for us. <a href="https://lovable.dev/privacy" target="_blank" rel="noopener noreferrer">Lovable's privacy policy</a> explains how it handles it.</p>
+        <p>It records the pages visited, where visitors came from, their country, browser, operating system and device type, how long they stay, how fast pages load, errors, and which buttons and links are clicked. Detailed data is kept for 90 days and daily summaries for a year.</p>
+        <p>We record clicks and other actions for every visitor, unless your browser sends a Global Privacy Control signal. We count basic visit statistics for every visitor: pages visited, time on page, page speed and errors. This uses no cookies and doesn't identify you.</p>
+      </LegalSection>
+
+      <LegalSection title="6. Age">
+        <p>Enrolment is open only to people aged 18 or older. You confirm this yourself on the enrolment form.</p>
+      </LegalSection>
+
+      <LegalSection title="7. How long we keep it, and your choices">
+        <p><Pending by="legal review">how long registration and payment records are kept</Pending></p>
+        <p><Pending by="legal review">how to ask for your information to be corrected or deleted, and how to withdraw consent</Pending></p>
+        <p>Until this is finalised, send any such request to the Grievance Officer below.</p>
+      </LegalSection>
+
+      <LegalSection title="8. Grievance Officer and privacy contact">
+        <ul>
+          <li><strong>Name:</strong> {GRIEVANCE_OFFICER.name}</li>
+          <li><strong>Designation:</strong> {GRIEVANCE_OFFICER.designation}, {COMPANY.legalEntity}</li>
+          <li><strong>Email:</strong> <a href={`mailto:${GRIEVANCE_OFFICER.email}`}>{GRIEVANCE_OFFICER.email}</a></li>
+          <li><strong>Phone:</strong> <a href={tel}>{GRIEVANCE_OFFICER.phone}</a></li>
+        </ul>
+      </LegalSection>
+
+      <LegalSection title="9. How to submit a complaint">
+        <p>You may raise a complaint about how your information is handled, or about training quality or delivery, trainer or staff conduct, schedules and attendance, learning materials or equipment, registration and payment, internship or certificate matters, training facilities, or any other issue related to the {COMPANY.brand} program.</p>
+        <p>Email or call the Grievance Officer and include:</p>
+        <ul>
+          <li>Full name.</li>
+          <li>Registered mobile number.</li>
+          <li>Registered email address.</li>
+          <li>Selected course plan (Basic Plan).</li>
+          <li>Training location (Salem).</li>
+          <li>Description of the complaint.</li>
+          <li>Supporting documents or screenshots, if applicable.</li>
+        </ul>
+      </LegalSection>
+
+      <LegalSection title="10. Acknowledgement and resolution">
+        <p>After receiving a complaint:</p>
+        <ul>
+          <li>We acknowledge receipt through your registered email address or contact number.</li>
+          <li>We review the information submitted and may ask for additional details.</li>
+          <li>The complaint is forwarded to the relevant team for investigation.</li>
+        </ul>
+        <p>Complaints are reviewed fairly and handled according to their nature. Resolution may involve:</p>
+        <ol>
+          <li>Reviewing the complaint and supporting documents.</li>
+          <li>Discussing the issue with the relevant trainer or team.</li>
+          <li>Identifying the cause of the concern.</li>
+          <li>Determining an appropriate solution or corrective action.</li>
+          <li>Communicating the outcome to you.</li>
+        </ol>
+        <p>You will be informed of the outcome through your registered contact details. If additional time is required, we will communicate relevant updates. The resolution timeline may vary depending on the complexity of the complaint.</p>
+        <p><Pending>acknowledgement and resolution timelines</Pending></p>
+        <p>Please report concerns as early as possible, preferably during the training period. All complaints are treated respectfully and reviewed case by case. Refund requests follow the <Link to="/refund">Refund and Cancellation Policy</Link>.</p>
+      </LegalSection>
+    </LegalPage>
+  );
+}

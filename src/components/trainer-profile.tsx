@@ -21,7 +21,7 @@ export function TrainerProfile({ eyebrow = "Meet your trainer" }: { eyebrow?: st
         <div>
           <p className="text-sm font-semibold text-primary">{eyebrow}</p>
           <h3 className="mt-3 text-4xl font-bold">Akshay V</h3>
-          <p className="mt-2 text-muted-foreground">Co-founder, Squaroots Technology LLP · Kalam's World Record holder for the world's smallest & lightest wooden femto-category satellite.</p>
+          <p className="mt-2 text-muted-foreground">Co-founder, Squaroots LLP · Kalam's World Record holder for the world's smallest & lightest wooden femto-category satellite.</p>
           <div className="mt-8 grid gap-4 sm:grid-cols-3">
             {trainerStats.map(({ icon: I, n, suffix, text, label }) => (
               <div key={label} className="border-l border-border pl-4 py-2">

@@ -47,7 +47,7 @@ export function answerFor(question: string): ChatAnswer {
   }
 
   if (mentions("trainer", "akshay", "mentor")) {
-    return { text: "Akshay V, co-founder of Squaroots Technology LLP, leads the practical hardware training. You can view his achievements and full trainer profile.", action: { label: "Meet the trainer", to: "/trainer" } };
+    return { text: "Akshay V, co-founder of Squaroots LLP, leads the practical hardware training. You can view his achievements and full trainer profile.", action: { label: "Meet the trainer", to: "/trainer" } };
   }
 
   if (mentions("contact", "phone", "call", "email", "human", "person")) {

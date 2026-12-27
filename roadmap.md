@@ -22,7 +22,8 @@
 - [x] Add fail-closed server verification with no IP/device fingerprints; five mocked tests cover success, rejection, outage, malformed responses and token limits.
 - [x] Require an affirmative 18+ self-declaration on both forms without identity documents, IPs or device fingerprints; schema and browser checks pass.
 - [ ] Display privacy notice before data collection and separate registration, course-communication and optional marketing choices; evidence storage awaits migration approval.
-- [ ] Obtain owner/legal content one question at a time for Privacy, Terms, Refund and Grievance pages; legal review required before publication.
+- [x] Draft /privacy (with Grievance Officer and complaint process), /terms and /refund from owner-supplied facts; each has an internal review status and is served only on preview hosts until marked approved. Legal entity confirmed as Squaroots LLP; footer shows the company block.
+- [ ] Owner/legal confirmations before any legal page is approved: registered-office wording, complaint timelines, refund amounts/deductions/processing days, commencement date, retention and deletion wording, liability and jurisdiction.
 - [x] Add nosniff, referrer, permissions, production HSTS and anti-framing headers; preview framing remains available and real local responses return 200.
 - [x] Add and verify a report-only CSP allowing fonts, Cloudflare Turnstile and hosted payments; real responses and both browser forms pass without console errors. Enforcement remains untested and off.
 - [ ] Compare rate-limiting options, verified costs and limitations; Turnstile alone is not rate limiting and no new service/limiter is approved yet.
