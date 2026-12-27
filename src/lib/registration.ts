@@ -11,5 +11,9 @@ export const registrationSchema = z.object({
   location: z.literal("salem"),
   withKit: z.literal(false),
   ageConfirmed: z.literal(true),
+  // Two separate mandatory consents; marketing is optional and never bundled with enrolment.
+  registrationConsent: z.literal(true),
+  courseCommunicationsConsent: z.literal(true),
+  marketingConsent: z.boolean(),
   confirmed: z.literal(true),
 }).strict();

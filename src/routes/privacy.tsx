@@ -1,6 +1,7 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { LegalError, LegalNotFound, LegalPage, LegalSection, Pending, legalHead, loadLegalPage } from "@/components/legal";
-import { COMPANY, GRIEVANCE_OFFICER, LEGAL_PAGES } from "@/lib/legal";
+import { COMPANY, COMPLAINT_ACKNOWLEDGEMENT, COMPLAINT_RESOLUTION, GRIEVANCE_OFFICER, LEGAL_PAGES } from "@/lib/legal";
+import { ComplaintForm } from "@/components/request-forms";
 
 export const Route = createFileRoute("/privacy")({
   staticData: { sitemap: LEGAL_PAGES.privacy.status === "approved" },
@@ -37,6 +38,7 @@ function Privacy() {
           <li>To match your payment to your registration and send your payment confirmation.</li>
           <li>To contact you about the program you enrolled in.</li>
           <li>To respond to your questions, complaints and refund requests.</li>
+          <li>Only if you separately choose it on the enrolment form, to tell you about future {COMPANY.brand} programs and offers. Enrolment does not depend on this choice.</li>
         </ul>
       </LegalSection>
 
@@ -78,7 +80,7 @@ function Privacy() {
 
       <LegalSection title="9. How to submit a complaint">
         <p>You may raise a complaint about how your information is handled, or about training quality or delivery, trainer or staff conduct, schedules and attendance, learning materials or equipment, registration and payment, internship or certificate matters, training facilities, or any other issue related to the {COMPANY.brand} program.</p>
-        <p>Email or call the Grievance Officer and include:</p>
+        <p>Use the form below, or email or call the Grievance Officer, and include:</p>
         <ul>
           <li>Full name.</li>
           <li>Registered mobile number.</li>
@@ -86,14 +88,16 @@ function Privacy() {
           <li>Selected course plan (Basic Plan).</li>
           <li>Training location (Salem).</li>
           <li>Description of the complaint.</li>
-          <li>Supporting documents or screenshots, if applicable.</li>
+          <li>Supporting documents or screenshots, if applicable. The form does not accept attachments; email them to the Grievance Officer with your reference number.</li>
         </ul>
+        <ComplaintForm />
+        <p>When you submit the form we store your name, email address and complaint, and give you a reference number.</p>
       </LegalSection>
 
       <LegalSection title="10. Acknowledgement and resolution">
         <p>After receiving a complaint:</p>
         <ul>
-          <li>We acknowledge receipt through your registered email address or contact number.</li>
+          <li>We acknowledge receipt through your registered email address or contact number within {COMPLAINT_ACKNOWLEDGEMENT}.</li>
           <li>We review the information submitted and may ask for additional details.</li>
           <li>The complaint is forwarded to the relevant team for investigation.</li>
         </ul>
@@ -105,8 +109,7 @@ function Privacy() {
           <li>Determining an appropriate solution or corrective action.</li>
           <li>Communicating the outcome to you.</li>
         </ol>
-        <p>You will be informed of the outcome through your registered contact details. If additional time is required, we will communicate relevant updates. The resolution timeline may vary depending on the complexity of the complaint.</p>
-        <p><Pending>acknowledgement and resolution timelines</Pending></p>
+        <p>You will be informed of the outcome through your registered contact details. If additional time is required, we will communicate relevant updates. Complaints are normally resolved within {COMPLAINT_RESOLUTION}; a complex complaint may take longer, and we will tell you if it does.</p>
         <p>Please report concerns as early as possible, preferably during the training period. All complaints are treated respectfully and reviewed case by case. Refund requests follow the <Link to="/refund">Refund and Cancellation Policy</Link>.</p>
       </LegalSection>
     </LegalPage>

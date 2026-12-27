@@ -1,4 +1,4 @@
-import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute, Link } from "@tanstack/react-router";
 import { useServerFn } from "@tanstack/react-start";
 import { useState } from "react";
 import { MapPin } from "lucide-react";
@@ -27,6 +27,9 @@ function Enrol() {
   const [form, setForm] = useState({ fullName: "", phone: "", email: "", college: "", department: "", year: "" });
   const [ageConfirmed, setAgeConfirmed] = useState(false);
   const [confirmed, setConfirmed] = useState(false);
+  const [registrationConsent, setRegistrationConsent] = useState(false);
+  const [courseCommunicationsConsent, setCourseCommunicationsConsent] = useState(false);
+  const [marketingConsent, setMarketingConsent] = useState(false);
   const [turnstileToken, setTurnstileToken] = useState<string | null>(null);
   const [turnstileRound, setTurnstileRound] = useState(0);
   const submit = useServerFn(createRegistration);
@@ -36,7 +39,7 @@ function Enrol() {
     // Tokens are single-use, so a failed attempt needs a fresh check.
     onError: () => { setTurnstileToken(null); setTurnstileRound((n) => n + 1); },
   });
-  const payload = { ...form, plan: "basic" as const, location: "salem" as const, withKit: false as const, ageConfirmed, confirmed };
+  const payload = { ...form, plan: "basic" as const, location: "salem" as const, withKit: false as const, ageConfirmed, confirmed, registrationConsent, courseCommunicationsConsent, marketingConsent };
   const valid = registrationSchema.safeParse(payload).success;
   const amount = totalFor("basic");
   const checkoutReady = checkoutReadyFor(amount);
@@ -55,6 +58,7 @@ function Enrol() {
     <>
       <PageHero eyebrow={`Enrolment · ${START_DATE}`} title={`${WORKSHOP_NAME} — your one-week workshop.`}>Review your Basic Plan and Salem venue, enter your details and check the total before you pay.</PageHero>
       <Section className="pt-10">
+        <p className="mb-8 rounded-lg border border-border bg-card p-4 text-sm text-muted-foreground">Before you enter your details, please read our <Link to="/privacy" target="_blank" className="font-medium text-primary underline">Privacy Policy</Link>. It explains what we collect, why, and who receives it.</p>
         <ol className="mb-10 flex flex-wrap gap-2 text-xs font-semibold">
           {STEPS.map((s, i) => (
             <li key={s} className={`rounded-full border px-3 py-1 ${stepDone[i] ? "border-primary bg-primary text-primary-foreground" : i === current ? "border-primary text-primary" : "border-border text-muted-foreground"}`}>{i + 1}. {s}</li>
@@ -106,13 +110,25 @@ function Enrol() {
                 <Checkbox checked={confirmed} onCheckedChange={(c) => setConfirmed(c === true)} className="mt-0.5" />
                 I have reviewed my plan, Salem training venue, and total fee.
               </label>
+              <label className="flex gap-3 text-sm">
+                <Checkbox checked={registrationConsent} onCheckedChange={(c) => setRegistrationConsent(c === true)} className="mt-0.5" />
+                <span>I have read the <Link to="/privacy" target="_blank" className="font-medium text-primary underline">Privacy Policy</Link> and agree to my details being used to process my registration and payment.</span>
+              </label>
+              <label className="flex gap-3 text-sm">
+                <Checkbox checked={courseCommunicationsConsent} onCheckedChange={(c) => setCourseCommunicationsConsent(c === true)} className="mt-0.5" />
+                I agree to be contacted by email, phone or WhatsApp about this workshop, such as its schedule, venue and my payment.
+              </label>
+              <label className="flex gap-3 text-sm">
+                <Checkbox checked={marketingConsent} onCheckedChange={(c) => setMarketingConsent(c === true)} className="mt-0.5" />
+                Optional: I would like to hear about future Embeddly programs and offers.
+              </label>
             </div>
             <div className="mt-6 flex flex-col items-stretch gap-3 sm:items-end">
               <TurnstileWidget key={turnstileRound} onToken={setTurnstileToken} />
               <Button className="w-full sm:w-auto" size="lg" disabled={!valid || payment.isPending || !checkoutReady || !turnstileToken} onClick={() => { if (turnstileToken) payment.mutate({ data: { ...payload, turnstileToken } }); }}>{payment.isPending ? "Saving…" : "Continue to Payment"}</Button>
               {payment.isError && <p className="text-sm text-destructive sm:text-right" role="alert">{payment.error.message.startsWith("Human verification") ? "We couldn’t confirm the security check. Please complete it again." : "We couldn’t save your registration. Please try again."}</p>}
               {!checkoutReady && <p role="status" className="text-sm text-muted-foreground sm:text-right">Payment is temporarily unavailable while the Razorpay fee is updated to match your total.</p>}
-              {!valid && <p className="text-xs text-muted-foreground sm:text-right">Complete every step, enter a valid phone and email, and tick both boxes to continue.</p>}
+              {!valid && <p className="text-xs text-muted-foreground sm:text-right">Complete every step, enter a valid phone and email, and tick every box except the optional one to continue.</p>}
               {valid && !turnstileToken && <p className="text-xs text-muted-foreground sm:text-right">Complete the security check to continue.</p>}
             </div>
           </aside>

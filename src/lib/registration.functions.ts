@@ -3,6 +3,7 @@ import { paymentLinkFor, totalFor, requireMatchingCheckout } from "./plans";
 import { z } from "zod";
 import { registrationSchema } from "./registration";
 import { requireHumanVerification } from "./turnstile.server";
+import { PRIVACY_NOTICE_VERSION } from "./legal";
 
 const submissionSchema = registrationSchema.extend({ turnstileToken: z.string().trim().min(1).max(2048) });
 
@@ -12,6 +13,8 @@ export const createRegistration = createServerFn({ method: "POST" })
     await requireHumanVerification(data.turnstileToken, process.env["TURNSTILE_SECRET_KEY"]);
     const amount = totalFor(data.plan);
     requireMatchingCheckout(amount);
+    // Server clock only: consent evidence carries no IP address or device details.
+    const consentedAt = new Date().toISOString();
     const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
     const { data: row, error } = await supabaseAdmin
       .from("registrations")
@@ -26,6 +29,12 @@ export const createRegistration = createServerFn({ method: "POST" })
         location: data.location,
         with_kit: data.withKit,
         amount_inr: amount,
+        privacy_notice_version: PRIVACY_NOTICE_VERSION,
+        registration_consent_at: consentedAt,
+        course_communications_consent_at: consentedAt,
+        marketing_consent: data.marketingConsent,
+        marketing_consent_at: data.marketingConsent ? consentedAt : null,
+        age_confirmed_at: consentedAt,
       })
       .select("id")
       .single();

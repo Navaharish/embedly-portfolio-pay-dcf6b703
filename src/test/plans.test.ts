@@ -2,7 +2,7 @@ import { describe, it, expect } from "vitest";
 import { PLANS, totalFor, paymentLinkFor, checkoutReadyFor, requireMatchingCheckout } from "@/lib/plans";
 import { registrationSchema } from "@/lib/registration";
 
-const valid = { fullName: "Test Student", phone: "9876543210", email: "test@example.com", college: "Test College", department: "ECE", year: "2nd", plan: "basic", location: "salem", withKit: false, ageConfirmed: true, confirmed: true };
+const valid = { fullName: "Test Student", phone: "9876543210", email: "test@example.com", college: "Test College", department: "ECE", year: "2nd", plan: "basic", location: "salem", withKit: false, ageConfirmed: true, confirmed: true, registrationConsent: true, courseCommunicationsConsent: true, marketingConsent: false };
 
 describe("single workshop plan", () => {
   it("offers only Basic for one week", () => {

@@ -21,16 +21,16 @@
 - [x] Remove the standalone /KKR page and form at the owner's request (27 December 2026); /KKR redirects home and existing records are kept.
 - [x] Add fail-closed server verification with no IP/device fingerprints; five mocked tests cover success, rejection, outage, malformed responses and token limits.
 - [x] Require an affirmative 18+ self-declaration on both forms without identity documents, IPs or device fingerprints; schema and browser checks pass.
-- [ ] Display privacy notice before data collection and separate registration, course-communication and optional marketing choices; evidence storage awaits migration approval.
+- [x] Privacy notice shown before the enrolment fields; separate mandatory registration and course-communication consents plus optional marketing (unchecked by default); notice version and server timestamps saved, no IP/device data. Release gate: the /privacy link is a 404 on the live site until the Privacy page is approved.
 - [x] Draft /privacy (with Grievance Officer and complaint process), /terms and /refund from owner-supplied facts; each has an internal review status and is served only on preview hosts until marked approved. Legal entity confirmed as Squaroots LLP; footer shows the company block.
-- [ ] Owner/legal confirmations before any legal page is approved: registered-office wording, complaint timelines, refund amounts/deductions/processing days, commencement date, retention and deletion wording, liability and jurisdiction.
+- [ ] Owner/legal confirmations before any legal page is approved. Confirmed 27 December 2026: complaint acknowledgement 3 working days, resolution 30 days, full refund before start (deduction nil), after start case by case, refunds initiated in 7–10 business days. Still open: registered-office wording (owner answered with the training venue instead), commencement date, refund on postponement, retention and deletion wording, liability and jurisdiction.
 - [x] Add nosniff, referrer, permissions, production HSTS and anti-framing headers; preview framing remains available and real local responses return 200.
 - [x] Add and verify a report-only CSP allowing fonts, Cloudflare Turnstile and hosted payments; real responses and both browser forms pass without console errors. Enforcement remains untested and off.
 - [x] Owner approved the three empty complaint/refund storage tables on 27 December 2026. Applied the exact SQL from .lovable/reviews/requests-migration-review.md as 0006_create_complaint_refund_storage; existing tables and policies are untouched.
 - [x] Request management choice: Lovable Cloud backend only, no administrator page or new sign-in flow. Manage status, internal notes and resolution dates in the Cloud table editor; audit-log writes must be implemented explicitly (the storage migration contains no audit trigger).
-- [ ] Build the privacy complaint and refund request forms with reference numbers, acknowledgement, Turnstile and server validation; connect server-only writes and audit records. Legal pages remain preview-only until approval.
+- [x] Complaint form on /privacy and refund request form on /refund: Turnstile verified on the server, CMP-/REF- references, server-only writes, a 'submitted' history record and an owner notification without student details. One test complaint and refund were stored, confirmed and deleted by id; notification reported sent. A real solved security check is still untested (needs the preview address authorised in Cloudflare or the live site).
 - [ ] Footer links to /privacy, /terms and /refund appear automatically once each page is marked approved.
-- [ ] Compare rate-limiting options, verified costs and limitations; Turnstile alone is not rate limiting and no new service/limiter is approved yet.
+- [x] Rate limiting: owner chose the security check only for the forms (27 December 2026); no extra limiter.
 
 ## Phase 4 — Razorpay and receipts (pending external confirmation)
 

@@ -18,6 +18,13 @@ export const GRIEVANCE_OFFICER = {
   phone: "+91 82480 74812",
 } as const;
 
+/** Stored with every registration so we know which wording the student agreed to. Change it whenever the Privacy Policy text changes. */
+export const PRIVACY_NOTICE_VERSION = "draft-2026-12-27";
+
+export const COMPLAINT_ACKNOWLEDGEMENT = "3 working days";
+export const COMPLAINT_RESOLUTION = "30 days";
+export const REFUND_PROCESSING = "7–10 business days";
+
 export type ReviewStatus = "draft" | "awaiting_company_information" | "awaiting_legal_review" | "approved";
 
 export const REVIEW_STATUS_LABELS: Record<ReviewStatus, string> = {
@@ -46,7 +53,6 @@ export const LEGAL_PAGES: Record<LegalPageId, LegalPage> = {
     status: "awaiting_company_information",
     pending: [
       "Registered office address: confirm the wording as typed (\"SEENI PRESS Ist, STREET\", repeated \"Kitchipalayam\" and \"Salem\").",
-      "Complaint acknowledgement and resolution timelines: none supplied.",
       "Which email is for what: admin@squaroots.com is used for complaints; lead@embeddly.in as a general contact.",
       "How long registration and payment records are kept.",
       "How a student asks for correction or deletion, and how consent is withdrawn.",
@@ -70,10 +76,6 @@ export const LEGAL_PAGES: Record<LegalPageId, LegalPage> = {
     title: "Refund and Cancellation Policy",
     status: "awaiting_company_information",
     pending: [
-      "Refund processing time (your document says 5–7 business days; shown as a placeholder).",
-      "Administrative cancellation deduction: amount or percentage.",
-      "Refund amount or percentage for cancellation before commencement.",
-      "Refund eligibility rules after commencement.",
       "The official course commencement date (February 2027 day not fixed).",
       "Whether a refund applies when Embeddly postpones or reschedules.",
       "Statements kept from your document that still commit the company (for example refunding eligible fees if Embeddly cancels, and refunding confirmed duplicate payments) need management approval.",

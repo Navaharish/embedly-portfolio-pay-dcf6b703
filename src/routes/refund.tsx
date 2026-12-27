@@ -1,6 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { LegalError, LegalNotFound, LegalPage, LegalSection, Pending, legalHead, loadLegalPage } from "@/components/legal";
-import { COMPANY, GRIEVANCE_OFFICER, LEGAL_PAGES } from "@/lib/legal";
+import { COMPANY, GRIEVANCE_OFFICER, LEGAL_PAGES, REFUND_PROCESSING } from "@/lib/legal";
+import { RefundRequestForm } from "@/components/request-forms";
 
 export const Route = createFileRoute("/refund")({
   staticData: { sitemap: LEGAL_PAGES.refund.status === "approved" },
@@ -38,15 +39,14 @@ function Refund() {
         <p>Students who request cancellation before the training program begins may be eligible for a refund. The request must be submitted before the official course commencement date.</p>
         <ul>
           <li><Pending>official course commencement date</Pending></li>
-          <li><Pending>whether an administrative cancellation deduction applies, and its amount</Pending></li>
-          <li><Pending>refund amount or percentage for cancellation before commencement</Pending></li>
+          <li>The fee paid is refunded in full. No cancellation deduction applies.</li>
         </ul>
         <p>Any eligible amount is refunded after verification.</p>
       </LegalSection>
 
       <LegalSection title="3. Cancellation after course commencement">
         <p>If a student requests cancellation after the training program has started, the request is reviewed individually. Submitting a cancellation request after commencement does not guarantee a refund.</p>
-        <p><Pending>refund eligibility rules after commencement</Pending></p>
+        <p>No fixed refund amount applies after commencement; each request is decided case by case.</p>
       </LegalSection>
 
       <LegalSection title="4. Course cancellation by Embeddly">
@@ -93,7 +93,7 @@ function Refund() {
       </LegalSection>
 
       <LegalSection title="8. How to submit a refund request">
-        <p>Refund requests must be submitted through {COMPANY.brand}'s official communication channels and should include:</p>
+        <p>Refund requests must be submitted through the form below or {COMPANY.brand}'s official communication channels, and should include:</p>
         <ul>
           <li>Full name.</li>
           <li>Registered mobile number.</li>
@@ -104,6 +104,8 @@ function Refund() {
           <li>Reason for requesting a refund.</li>
           <li>Relevant supporting documents, if applicable.</li>
         </ul>
+        <RefundRequestForm />
+        <p>The form does not accept attachments; email supporting documents with your reference number.</p>
         <p><strong>Refund request email:</strong> <a href={`mailto:${GRIEVANCE_OFFICER.email}`}>{GRIEVANCE_OFFICER.email}</a></p>
         <p><strong>Contact / WhatsApp:</strong> <a href={tel}>{GRIEVANCE_OFFICER.phone}</a></p>
         <p>Please use the same contact details you provided during registration wherever possible.</p>
@@ -118,7 +120,7 @@ function Refund() {
           <li>The student is informed about the refund decision.</li>
           <li>Approved refunds are initiated through the original payment method wherever possible.</li>
         </ol>
-        <p><strong>Refund processing timeline:</strong> <Pending>number of business days within which an approved refund is initiated</Pending></p>
+        <p><strong>Refund processing timeline:</strong> approved refunds are initiated within {REFUND_PROCESSING}.</p>
         <p>The time taken for the amount to appear in your bank account may additionally depend on the bank or payment service provider.</p>
       </LegalSection>
 
