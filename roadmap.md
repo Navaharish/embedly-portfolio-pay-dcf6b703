@@ -26,7 +26,9 @@
 - [ ] Owner/legal confirmations before any legal page is approved: registered-office wording, complaint timelines, refund amounts/deductions/processing days, commencement date, retention and deletion wording, liability and jurisdiction.
 - [x] Add nosniff, referrer, permissions, production HSTS and anti-framing headers; preview framing remains available and real local responses return 200.
 - [x] Add and verify a report-only CSP allowing fonts, Cloudflare Turnstile and hosted payments; real responses and both browser forms pass without console errors. Enforcement remains untested and off.
-- [ ] Owner checklist of 27 December 2026 — still to build: privacy complaint form and refund request form (reference number, acknowledgement, Turnstile, server validation), their server-only storage with an audit log, and an administrator view (status, internal notes, resolution date). SQL is in .lovable/reviews/requests-migration-review.md; awaits owner approval of the migration and a decision on how administrators sign in (sign-in was removed from the site).
+- [x] Owner approved the three empty complaint/refund storage tables on 27 December 2026. Applied the exact SQL from .lovable/reviews/requests-migration-review.md as 0006_create_complaint_refund_storage; existing tables and policies are untouched.
+- [x] Request management choice: Lovable Cloud backend only, no administrator page or new sign-in flow. Manage status, internal notes and resolution dates in the Cloud table editor; audit-log writes must be implemented explicitly (the storage migration contains no audit trigger).
+- [ ] Build the privacy complaint and refund request forms with reference numbers, acknowledgement, Turnstile and server validation; connect server-only writes and audit records. Legal pages remain preview-only until approval.
 - [ ] Footer links to /privacy, /terms and /refund appear automatically once each page is marked approved.
 - [ ] Compare rate-limiting options, verified costs and limitations; Turnstile alone is not rate limiting and no new service/limiter is approved yet.
 

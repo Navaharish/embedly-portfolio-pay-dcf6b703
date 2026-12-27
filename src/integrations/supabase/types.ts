@@ -53,6 +53,49 @@ export type Database = {
           },
         ]
       }
+      grievances: {
+        Row: {
+          category: string
+          created_at: string
+          description: string
+          email: string
+          full_name: string
+          id: string
+          internal_notes: string | null
+          reference: string
+          resolved_at: string | null
+          status: string
+          updated_at: string
+        }
+        ComputedFields: never
+        Insert: {
+          category: string
+          created_at?: string
+          description: string
+          email: string
+          full_name: string
+          id?: string
+          internal_notes?: string | null
+          reference: string
+          resolved_at?: string | null
+          status?: string
+          updated_at?: string
+        }
+        Update: {
+          category?: string
+          created_at?: string
+          description?: string
+          email?: string
+          full_name?: string
+          id?: string
+          internal_notes?: string | null
+          reference?: string
+          resolved_at?: string | null
+          status?: string
+          updated_at?: string
+        }
+        Relationships: []
+      }
       payments: {
         Row: {
           amount_paise: number | null
@@ -128,6 +171,55 @@ export type Database = {
           full_name?: string | null
           id?: string
           phone?: string | null
+          updated_at?: string
+        }
+        Relationships: []
+      }
+      refund_requests: {
+        Row: {
+          course_name: string
+          created_at: string
+          email: string
+          explanation: string | null
+          full_name: string
+          id: string
+          internal_notes: string | null
+          payment_reference: string
+          reason: string
+          reference: string
+          resolved_at: string | null
+          status: string
+          updated_at: string
+        }
+        ComputedFields: never
+        Insert: {
+          course_name: string
+          created_at?: string
+          email: string
+          explanation?: string | null
+          full_name: string
+          id?: string
+          internal_notes?: string | null
+          payment_reference: string
+          reason: string
+          reference: string
+          resolved_at?: string | null
+          status?: string
+          updated_at?: string
+        }
+        Update: {
+          course_name?: string
+          created_at?: string
+          email?: string
+          explanation?: string | null
+          full_name?: string
+          id?: string
+          internal_notes?: string | null
+          payment_reference?: string
+          reason?: string
+          reference?: string
+          resolved_at?: string | null
+          status?: string
           updated_at?: string
         }
         Relationships: []
@@ -208,6 +300,40 @@ export type Database = {
           whatsapp?: string | null
           with_kit?: boolean
           year_of_study?: string
+        }
+        Relationships: []
+      }
+      request_audit_log: {
+        Row: {
+          action: string
+          actor_id: string | null
+          created_at: string
+          id: string
+          new_status: string | null
+          old_status: string | null
+          request_id: string
+          request_type: string
+        }
+        ComputedFields: never
+        Insert: {
+          action: string
+          actor_id?: string | null
+          created_at?: string
+          id?: string
+          new_status?: string | null
+          old_status?: string | null
+          request_id: string
+          request_type: string
+        }
+        Update: {
+          action?: string
+          actor_id?: string | null
+          created_at?: string
+          id?: string
+          new_status?: string | null
+          old_status?: string | null
+          request_id?: string
+          request_type?: string
         }
         Relationships: []
       }

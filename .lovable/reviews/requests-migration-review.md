@@ -1,6 +1,6 @@
 # Complaint and refund request storage — for your approval
 
-Nothing below has been applied. It only adds three new, empty tables. It does not touch `registrations`, `profiles`, `enrollments`, `payments` or `user_roles`, their records, or their access rules.
+Approved by the owner and applied on 27 December 2026 as `drizzle/migrations/0006_create_complaint_refund_storage.sql`. It adds three new, empty tables. It does not touch `registrations`, `profiles`, `enrollments`, `payments` or `user_roles`, their records, or their access rules.
 
 Before approving, please open More → Database → Manage → Backups and check that a recent backup exists (the last one you reported was 25 December 2026, 16:47:23 UTC).
 
@@ -88,3 +88,16 @@ Limitation: rollback permanently deletes any complaints, refund requests and log
 ## Not part of this change
 
 The earlier held change (consent columns, payment review table, sign-up function lock) stays on hold and is not included here.
+
+## Management choice
+
+The owner selected Lovable Cloud backend view only on 27 December 2026. No administrator page or sign-in flow is requested. The table editor can manage status, internal notes and resolution dates. Audit recording is not automatic: this migration creates storage only; audit writes still require implementation.
+
+## Verification after application
+
+- All three new tables are empty.
+- All 12 live access-rule checks in `src/test/request-storage.security.sql` passed: RLS enabled, no client policies, no anonymous or authenticated privileges, and full server-role request access.
+- Before and after counts match: registrations 9, profiles 2, enrollments 0, payments 0, user_roles 0. The nine existing policy definitions match the pre-migration read.
+- Full suite: 62 tests passed; latest build entry is clean.
+- Independent review: clean, no critical or high findings.
+- No form, payment or production publication changes were made in this storage step. New forms and audit-writing behaviour remain to be implemented; manual table-editor changes do not automatically create audit entries.
