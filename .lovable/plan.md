@@ -8,6 +8,8 @@
 - Keep the trainer profile near the bottom of Home.
 - Keep the whole-website light/dark choice and background animation already requested, with reduced-motion support.
 - Use only the supplied, approved student media; do not invent testimonials, student names, corporate work or achievements.
+- “What we have already done” means the Cohort 1 workshop. Show it through the supplied photos and videos, not a corporate-client work section.
+- Home also includes a compact animated four-stage Cohort 1 timeline; the full interactive journey remains at `/experience`.
 
 ## 1. Rebuild the Home page around the selected sections
 
@@ -16,7 +18,7 @@ Page order:
 1. Introduction with the existing Embeddly message, primary enrolment action and a carousel of real workshop photographs.
 2. Registration form directly below the introduction.
 3. “Who we are”: a concise introduction to Embeddly and Squaroots LLP.
-4. “What Cohort 1 did”: the supplied workshop photographs and student feedback, presented compactly.
+4. “What Cohort 1 did”: a compact animated four-stage timeline, followed by the supplied workshop photographs and student feedback in carousels.
 5. Trainer profile near the bottom.
 
 Remove repeated Home-only blocks that are not part of this selected structure, while keeping their useful information available on the relevant existing pages. Do not change the Basic Plan itself: it remains the single ₹3,800 plan with no promotional code, and its details remain available in the registration flow and Training Program page.
@@ -43,13 +45,13 @@ Remove repeated Home-only blocks that are not part of this selected structure, w
 - Do not autoplay video or sound. Each video keeps native controls, its poster image and an accurate generic label.
 - Present the supplied photographs in a compact carousel with captions, keyboard controls and the existing full-screen photo viewer.
 - Preserve descriptive alternative text and the owner-confirmed media consent.
-- Add the requested timeline animation at the location chosen in the pending timeline answer; keep the existing four-stage Cohort 1 journey content accurate.
+- Add a compact animated four-stage timeline on Home within “What Cohort 1 did”, using the same stage content as `/experience`. Animate the connecting line and active stage as the visitor scrolls, with reduced-motion support; keep the full journey on `/experience`.
 
 ## 4. Organise the remaining pages consistently
 
 - Apply the same spacing, carousel behaviour, theme tokens and mobile layout rules across Home, Cohort 1, Training Program, About, Trainer, FAQ, Contact and the legal/request pages.
 - Avoid duplicating the full registration form on other pages; other enrolment calls to action continue to open `/enrol`.
-- Remove KarthiKesh Robotics only to the extent confirmed by the pending collaborator answer. Do not alter unrelated legacy payment or registration records as part of this visual cleanup.
+- Remove KarthiKesh Robotics from the whole website: the Home card and collaborator section, plan/FAQ/chatbot copy and every other public reference. Keep the `/KKR` redirect and do not alter historical registration or payment records.
 - Keep `/KKR` removed and redirecting home.
 
 ## 5. Preserve business and security behaviour
@@ -70,15 +72,10 @@ Remove repeated Home-only blocks that are not part of this selected structure, w
 ## Verification
 
 - Test the exact video order and confirm feedback 1 is absent from both Home and `/experience`.
+- Search the rendered site and source copy for KarthiKesh Robotics references, and update the affected collaborator tests.
 - Test “See more” expansion, all registration fields, validation, consent checkboxes and Turnstile gating on Home and `/enrol`.
 - Check carousel arrows, swipe, keyboard use, photo viewing, focus restoration and reduced motion.
 - Check the full Home page at phone, tablet and desktop widths, especially total scroll length and carousel sizing.
 - Visually check the other public pages in both light and dark themes after reorganisation.
 - Run the existing regression suite and focused new tests; resolve build errors before completion.
 - Confirm the fee still displays ₹3,800 and payment remains paused. Do not submit real student data or publish.
-
-## Decisions still awaiting answers
-
-- Whether “what we have already done” means the Cohort 1 workshop or work done for companies.
-- Where the requested timeline animation should appear.
-- Whether KarthiKesh Robotics should be removed only from Home or from the whole website.
