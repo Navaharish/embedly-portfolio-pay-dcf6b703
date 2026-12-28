@@ -34,6 +34,10 @@ export function PhotoGallery({ photos, label, priority = false }: { photos: Coho
   </>;
 }
 
+export function CohortVoices() {
+  return <section aria-labelledby="cohort-voices-title" className="mx-auto max-w-6xl px-5 py-16"><p className="eyebrow">Student feedback</p><h2 id="cohort-voices-title" className="mt-5 text-3xl md:text-5xl">Voices of Cohort 1</h2><p className="mt-5 max-w-xl text-muted-foreground">Hear the experience directly from the students who took part.</p><div className="mt-10 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">{cohortVideos.map((video, index) => <figure key={video.url} className="overflow-hidden rounded-xl border border-border bg-card"><video controls playsInline preload="none" poster={video.poster} aria-label={`Student feedback ${index + 1}`} className="aspect-[9/16] w-full bg-muted object-contain"><source src={video.url} type="video/mp4" />Your browser does not support this video.</video><figcaption className="flex items-center gap-2 border-t border-border px-4 py-4 text-sm"><Play className="size-3 text-primary" />Student feedback {index + 1}</figcaption></figure>)}</div></section>;
+}
+
 export function CohortJourney() {
   const [active, setActive] = useState('foundations');
   const [expanded, setExpanded] = useState<string[]>(['foundations']);
@@ -83,7 +87,7 @@ export function CohortJourney() {
       })}</div>
     </section>
     <section className="border-y border-border bg-card"><div className="mx-auto grid max-w-6xl gap-10 px-5 py-16 md:grid-cols-2 md:items-center"><div><p className="eyebrow">Beyond the workbench</p><h2 className="mt-5 text-3xl md:text-5xl">Built together.<br />Remembered together.</h2><p className="mt-5 max-w-md leading-relaxed text-muted-foreground">The experiments are only part of the story. These are the memories shared by Cohort 1.</p></div><PhotoGallery photos={cohortMemories} label="Cohort memories" /></div></section>
-    <section className="mx-auto max-w-6xl px-5 py-20"><p className="eyebrow">Student feedback</p><h2 className="mt-5 text-3xl md:text-5xl">Voices of Cohort 1</h2><p className="mt-5 max-w-xl text-muted-foreground">Hear the experience directly from the students who took part.</p><div className="mt-10 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">{cohortVideos.map((video, index) => <figure key={video.url} className="border border-border bg-card"><video controls playsInline preload="none" poster={video.poster} aria-label={`Student feedback ${index + 1}`} className="aspect-[9/16] w-full bg-muted object-contain"><source src={video.url} type="video/mp4" />Your browser does not support this video.</video><figcaption className="flex items-center gap-2 border-t border-border px-4 py-4 text-sm"><Play className="size-3 text-primary" />Student feedback {index + 1}</figcaption></figure>)}</div></section>
+    <CohortVoices />
     <section className="engineering-grid border-t border-border"><div className="mx-auto max-w-6xl px-5 py-20"><p className="eyebrow">Make something real</p><h2 className="mt-6 max-w-4xl text-4xl leading-tight tracking-tight md:text-6xl">DON'T JUST LEARN ELECTRONICS.<br /><span className="text-primary">BUILD SOMETHING REAL.</span></h2><p className="mt-6 max-w-2xl leading-relaxed text-muted-foreground">From understanding your first electronic component to designing and fabricating your own PCB, experience the complete journey of building an electronic product.</p><Button asChild size="lg" className="mt-8"><Link to="/program">EXPLORE EMBEDDLY<ArrowUpRight className="size-4" /></Link></Button></div></section>
   </>;
 }

@@ -9,6 +9,8 @@ import { TrainerProfile } from "@/components/trainer-profile";
 import { Collaborators } from "@/components/collaborators";
 import { Button } from "@/components/ui/button";
 import { meta } from "@/lib/site";
+import { CohortVoices, PhotoGallery } from "@/components/cohort-journey";
+import { cohortGroup, cohortMemories, cohortStages } from "@/lib/cohort";
 
 export const Route = createFileRoute("/")({
   staticData: { sitemap: true },
@@ -44,6 +46,18 @@ function Index() {
         </div>
       </section>
 
+      <CohortVoices />
+
+      <section aria-labelledby="cohort-gallery-title" className="border-y border-border bg-muted/40">
+        <div className="mx-auto max-w-6xl px-5 py-16">
+          <div className="mb-10 flex flex-wrap items-end justify-between gap-6">
+            <div><p className="eyebrow">Inside the workshop</p><h2 id="cohort-gallery-title" className="mt-5 text-3xl md:text-5xl">Cohort 1 in pictures</h2><p className="mt-5 max-w-xl text-muted-foreground">The experiments, the prototypes and the people. Explore every moment from our first cohort.</p></div>
+            <Button asChild variant="outline"><Link to="/experience">Explore the full journey ↗</Link></Button>
+          </div>
+          <PhotoGallery photos={[cohortGroup, ...cohortStages.flatMap(stage => stage.photos), ...cohortMemories]} label="Cohort 1 photo gallery" />
+        </div>
+      </section>
+
       <Section>
         <div className="grid grid-cols-2 gap-4 md:grid-cols-4">
           {facts.map((f) => (
@@ -53,10 +67,6 @@ function Index() {
             </div>
           ))}
         </div>
-      </Section>
-
-      <Section className="pt-0">
-        <TrainerProfile />
       </Section>
 
       <Section className="pt-0">
@@ -108,6 +118,9 @@ function Index() {
           ))}
         </div>
         <div className="mt-8"><RegisterButton>Enrol Now</RegisterButton></div>
+      </Section>
+      <Section className="pt-0">
+        <TrainerProfile />
       </Section>
       <CTA />
     </>

@@ -82,3 +82,9 @@
 - [x] Verify desktop/mobile layouts, journey interactions, video delivery and regression suite; keep payments paused and do not publish.
 
 Redesign verification: 96 tests pass; desktop and mobile page checks, tablet/reduced-motion checks, lightbox keyboard/focus navigation, scroll progress and all four real video playbacks pass. Latest platform build OK. No publication, payment activation or student-data writes.
+
+## Homepage media and light theme — 28 December 2026
+- [x] Put all four supplied feedback videos and all seven supplied photos before program/trainer content on Home; keep original testimonials.
+- [x] Move the shared trainer profile towards the bottom of Home.
+- [ ] Confirm light-theme scope with the owner before applying colours.
+- [x] Verify Home media, gallery navigation and mobile layout; 4 videos, 7 photos, next/close/focus restoration and mobile overflow checks pass, 96 regression tests pass, platform build OK. Registration and payments unchanged.
