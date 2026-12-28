@@ -6,6 +6,8 @@ import { NAV, LINKEDIN_URL } from "@/lib/site";
 import { approvedLegalPages } from "@/lib/legal";
 import { CompanyDetails } from "@/components/company-details";
 import embeddlyLogo from "@/assets/embeddly-logo.png.asset.json";
+import embeddlyLogoDark from "@/assets/embeddly-final-logo.png.asset.json";
+import { ThemeToggle } from "@/components/site-motion";
 import squarootsLogo from "@/assets/squaroots-logo.png.asset.json";
 import { Button } from "@/components/ui/button";
 
@@ -22,7 +24,8 @@ export function RegisterButton({ children = "Enrol Now", variant = "solid" }: { 
 export function Logo() {
   return (
     <Link to="/" aria-label="Embeddly home" className="flex items-center">
-      <img src={embeddlyLogo.url} alt="Embeddly" className="block h-8 w-auto mix-blend-multiply" width={550} height={136} />
+      <img src={embeddlyLogo.url} alt="Embeddly" className="block h-8 w-auto mix-blend-multiply dark:hidden" width={550} height={136} />
+      <img src={embeddlyLogoDark.url} alt="Embeddly" className="hidden h-8 w-auto dark:block" width={550} height={136} />
     </Link>
   );
 }
@@ -41,11 +44,15 @@ export function Header() {
           ))}
         </nav>
         <div className="hidden items-center gap-3 lg:flex">
+          <ThemeToggle />
           <RegisterButton>Enrol Now</RegisterButton>
         </div>
-        <Button variant="ghost" size="icon" className="lg:hidden" onClick={() => setOpen(!open)} aria-label="Menu" aria-expanded={open} aria-controls="mobile-navigation">
-          {open ? <X /> : <Menu />}
-        </Button>
+        <div className="flex items-center gap-2 lg:hidden">
+          <ThemeToggle />
+          <Button variant="ghost" size="icon" onClick={() => setOpen(!open)} aria-label="Menu" aria-expanded={open} aria-controls="mobile-navigation">
+            {open ? <X /> : <Menu />}
+          </Button>
+        </div>
       </div>
       {open && (
         <nav id="mobile-navigation" className="flex flex-col gap-4 border-t border-border px-5 py-5 lg:hidden">

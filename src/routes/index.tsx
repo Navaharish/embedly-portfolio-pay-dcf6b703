@@ -38,7 +38,7 @@ function Index() {
             <div className="mt-8 space-y-3 text-sm text-muted-foreground"><span className="flex items-center gap-2"><MapPin className="size-4 text-primary" />Salem, Tamil Nadu</span><span className="flex items-center gap-2"><CalendarDays className="size-4 text-primary" />{START_DATE}</span></div>
             <p className="mt-6 text-xs text-muted-foreground">An initiative by Squaroots LLP.</p>
           </div>
-          <div className="relative border border-border bg-card p-3">
+          <div className="float-slow relative border border-border bg-card p-3">
             <div className="flex justify-between px-2 py-3 text-xs uppercase tracking-widest text-muted-foreground"><span>The workbench</span><span className="text-primary">01 / Build</span></div>
             <img src={hero} alt="Soldering a circuit board" width={1600} height={1104} fetchPriority="high" className="w-full object-contain" />
             <div className="flex items-center justify-between gap-4 px-2 py-6"><p className="text-sm text-muted-foreground">From curiosity to circuits.</p><Link to="/experience" className="text-sm text-primary">See the journey ↗</Link></div>

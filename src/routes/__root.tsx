@@ -16,6 +16,7 @@ import { Header, Footer } from "../components/site";
 import { startSessionSync, subscribeSession } from "../lib/session";
 import { ScrollNavigation } from "../components/scroll-navigation";
 import { WebsiteChatbot } from "../components/website-chatbot";
+import { SiteMotion, THEME_BOOT_SCRIPT } from "../components/site-motion";
 
 function NotFoundComponent() {
   return (
@@ -108,8 +109,9 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
 
 function RootShell({ children }: { children: ReactNode }) {
   return (
-    <html lang="en">
+    <html lang="en" suppressHydrationWarning>
       <head>
+        <script dangerouslySetInnerHTML={{ __html: THEME_BOOT_SCRIPT }} />
         <HeadContent />
       </head>
       <body>
@@ -136,6 +138,7 @@ function RootComponent() {
   return (
     <QueryClientProvider client={queryClient}>
       {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
+      <SiteMotion />
       <Header />
       <main>
         <Outlet />

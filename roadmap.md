@@ -88,3 +88,8 @@ Redesign verification: 96 tests pass; desktop and mobile page checks, tablet/red
 - [x] Move the shared trainer profile towards the bottom of Home.
 - [x] Light theme applied to the whole website (owner-confirmed): near-white surfaces, violet ink from the original logo, pale lime tint; original purple logo and matching favicon.
 - [x] Verify Home media, gallery navigation and mobile layout; 4 videos, 7 photos, next/close/focus restoration and mobile overflow checks pass, 96 regression tests pass, platform build OK. Registration and payments unchanged.
+
+## Motion and theme choice — 28 December 2026
+- [x] Remove the "View LinkedIn page" link from the collaborator card.
+- [x] Add more background animation and interaction across the site (reduced-motion safe).
+- [x] Offer a light/dark theme choice.
