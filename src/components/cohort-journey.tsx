@@ -6,7 +6,7 @@ import { Dialog, DialogContent, DialogTitle, DialogDescription } from '@/compone
 import { cohortStages, cohortGroup, cohortAllPhotos, cohortVideos, readingProgress, galleryIndex, type CohortPhoto } from '@/lib/cohort';
 import { MediaCarousel } from '@/components/media-carousel';
 
-export function PhotoGallery({ photos, label, priority = false, autoPlay = false, slideClassName = "sm:basis-1/2 lg:basis-1/3" }: { photos: CohortPhoto[]; label: string; priority?: boolean; autoPlay?: boolean; slideClassName?: string }) {
+export function PhotoGallery({ photos, label, priority = false, autoPlay = false, slideClassName = "sm:basis-1/2 lg:basis-1/3", imageClassName = "aspect-[4/3]" }: { photos: CohortPhoto[]; label: string; priority?: boolean; autoPlay?: boolean; slideClassName?: string; imageClassName?: string }) {
   const [selected, setSelected] = useState<number | null>(null);
   const triggers = useRef<(HTMLButtonElement | null)[]>([]);
   const restore = useRef(0);
@@ -21,7 +21,7 @@ export function PhotoGallery({ photos, label, priority = false, autoPlay = false
         height={image.height}
         loading={index === 0 && priority ? "eager" : "lazy"}
         fetchPriority={index === 0 && priority ? "high" : index === 0 ? "auto" : "low"}
-        className="aspect-[4/3] w-full object-contain"
+        className={`${imageClassName} w-full object-contain`}
       />
     </button>
     <figcaption className="mt-3 flex justify-between gap-3 text-xs text-muted-foreground"><span>{image.caption}</span><span aria-hidden="true">↗</span></figcaption>

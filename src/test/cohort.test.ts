@@ -1,12 +1,12 @@
 import { describe, expect, it } from 'vitest';
-import { cohortAllPhotos, cohortHeroPhotos, cohortGroup, cohortMemories, cohortStages, cohortVideos, galleryIndex, readingProgress } from '@/lib/cohort';
+import { cohortAllPhotos, cohortHeroPhotos, cohortNewPcbPhotos, cohortGroup, cohortMemories, cohortStages, cohortVideos, galleryIndex, readingProgress } from '@/lib/cohort';
 
 describe('cohort journey', () => {
   it('keeps each real photo in only one location and leaves ideation without invented photos', () => {
     const photos = [cohortGroup, ...cohortMemories, ...cohortStages.flatMap(stage => stage.photos)];
-    expect(photos).toHaveLength(7);
-    expect(cohortAllPhotos).toHaveLength(7);
-    expect(new Set(photos.map(photo => photo.url)).size).toBe(7);
+    expect(photos).toHaveLength(12);
+    expect(cohortAllPhotos).toHaveLength(12);
+    expect(new Set(photos.map(photo => photo.url)).size).toBe(12);
     expect(cohortStages.find(stage => stage.id === 'ideation')?.photos).toEqual([]);
   });
   it('shows student feedback 3, 4 and 2 in the requested order', () => {
@@ -14,10 +14,20 @@ describe('cohort journey', () => {
     expect(cohortVideos).toHaveLength(3);
     expect(cohortVideos.every(video => !video.url.includes('feedback_videos_1'))).toBe(true);
   });
-  it('includes all seven supplied photos, including the feedback board, in the Home carousel', () => {
-    expect(cohortHeroPhotos).toHaveLength(7);
+  it('includes all twelve supplied photos, including the feedback board, in the Home carousel', () => {
+    expect(cohortHeroPhotos).toHaveLength(12);
     expect(new Set(cohortHeroPhotos.map(photo => photo.url))).toEqual(new Set(cohortAllPhotos.map(photo => photo.url)));
     expect(cohortHeroPhotos).toContainEqual(cohortMemories[0]);
+  });
+  it('puts the five new PCB images first on Home and in the PCB journey stage', () => {
+    expect(cohortNewPcbPhotos).toHaveLength(5);
+    expect(cohortHeroPhotos.slice(0, 5)).toEqual(cohortNewPcbPhotos);
+    expect(cohortStages.find(stage => stage.id === 'pcb')?.photos.slice(0, 5)).toEqual(cohortNewPcbPhotos);
+    expect(cohortNewPcbPhotos.map(photo => photo.caption)).toEqual([
+      'Designing the PCB layout.', 'A 3D preview of the board design.',
+      'Working through the fabrication process.', 'Processing the circuit board.',
+      'From a layout to physical copper tracks.',
+    ]);
   });
   it('wraps gallery navigation within the selected gallery', () => {
     expect(galleryIndex(0, -1, 3)).toBe(2);

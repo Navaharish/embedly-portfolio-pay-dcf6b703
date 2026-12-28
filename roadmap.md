@@ -110,3 +110,10 @@ Verification: 97 tests pass; platform build OK. Desktop/mobile Home, reduced mot
 - [x] Verify mobile/desktop rotation, form expansion, preserved input and reduced motion; keep payments paused and do not publish.
 
 Verification: 98 regression tests pass; platform build OK. Desktop (1280×1800) and mobile (472×646) checks exercised actual automatic advancement in both Home photo carousels, pause controls, all seven images including the board, Show more / Show less, retained typed details, the immediate registration position, no horizontal overflow and disabled payment. The Cohort 1 page has no separate board feature; its general gallery retains all seven images. Reduced-motion mode starts paused and manual navigation works. No real registration submission, publication or payment activation.
+
+## New PCB photos and faster access to registration — 28 December 2026
+- [x] Add the five supplied PCB design/fabrication images to the fourth journey stage and both general galleries; preserve the original seven.
+- [x] Lead the 12-photo Home carousel with the five new PCB images.
+- [x] Shorten the Home introduction on mobile, reserve stable photo height and keep the real compact registration form immediately after it.
+- [x] Prevent the floating chat control from covering the Home registration form while it is in view.
+- [ ] Check new image delivery, carousel controls/rotation/swipe, gallery and journey membership, mobile/desktop form access and paused payments; run regressions without publishing.

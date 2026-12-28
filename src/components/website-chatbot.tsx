@@ -1,5 +1,5 @@
 import * as Dialog from "@radix-ui/react-dialog";
-import { Link } from "@tanstack/react-router";
+import { Link, useLocation } from "@tanstack/react-router";
 import { MessageCircle, Send, X } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import { Button } from "@/components/ui/button";
@@ -11,6 +11,8 @@ type Message = ChatAnswer & { id: number; from: "assistant" | "visitor" };
 const SUGGESTIONS = ["Plans & prices", "Course start date", "Locations", "Is the kit optional?"];
 
 export function WebsiteChatbot() {
+  const pathname = useLocation({ select: (location) => location.pathname });
+  const [registrationVisible, setRegistrationVisible] = useState(false);
   const [open, setOpen] = useState(false);
   const [question, setQuestion] = useState("");
   const [messages, setMessages] = useState<Message[]>([
@@ -22,6 +24,17 @@ export function WebsiteChatbot() {
   ]);
   const nextId = useRef(1);
   const logEnd = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    setRegistrationVisible(false);
+    const registration = document.getElementById("home-registration");
+    if (!registration) return;
+    const observer = new IntersectionObserver(([entry]) => {
+      setRegistrationVisible(entry?.isIntersecting ?? false);
+    });
+    observer.observe(registration);
+    return () => observer.disconnect();
+  }, [pathname]);
 
   useEffect(() => {
     if (open) logEnd.current?.scrollIntoView({ block: "nearest" });
@@ -44,7 +57,7 @@ export function WebsiteChatbot() {
   return (
     <Dialog.Root open={open} onOpenChange={setOpen}>
       <Dialog.Trigger asChild>
-        <Button className="fixed bottom-6 left-5 z-40 h-12 rounded-full px-5" aria-label="Ask Embeddly a question">
+        <Button className={`fixed bottom-6 left-5 z-40 h-12 rounded-full px-5 ${registrationVisible ? "hidden" : ""}`} aria-label="Ask Embeddly a question">
           <MessageCircle className="h-5 w-5" />
           Ask us
         </Button>
