@@ -9,6 +9,7 @@
 - Keep the whole-website light/dark choice and background animation already requested, with reduced-motion support.
 - Use only the supplied, approved student media; do not invent testimonials, student names, corporate work or achievements.
 - “What we have already done” means the Cohort 1 workshop. Show it through the supplied photos and videos, not a corporate-client work section.
+- Home also includes a compact animated four-stage Cohort 1 timeline; the full interactive journey remains at `/experience`.
 
 ## 1. Rebuild the Home page around the selected sections
 
@@ -17,7 +18,7 @@ Page order:
 1. Introduction with the existing Embeddly message, primary enrolment action and a carousel of real workshop photographs.
 2. Registration form directly below the introduction.
 3. “Who we are”: a concise introduction to Embeddly and Squaroots LLP.
-4. “What Cohort 1 did”: the supplied workshop photographs and student feedback, presented compactly.
+4. “What Cohort 1 did”: a compact animated four-stage timeline, followed by the supplied workshop photographs and student feedback in carousels.
 5. Trainer profile near the bottom.
 
 Remove repeated Home-only blocks that are not part of this selected structure, while keeping their useful information available on the relevant existing pages. Do not change the Basic Plan itself: it remains the single ₹3,800 plan with no promotional code, and its details remain available in the registration flow and Training Program page.
@@ -44,7 +45,7 @@ Remove repeated Home-only blocks that are not part of this selected structure, w
 - Do not autoplay video or sound. Each video keeps native controls, its poster image and an accurate generic label.
 - Present the supplied photographs in a compact carousel with captions, keyboard controls and the existing full-screen photo viewer.
 - Preserve descriptive alternative text and the owner-confirmed media consent.
-- Add the requested timeline animation at the location chosen in the pending timeline answer; keep the existing four-stage Cohort 1 journey content accurate.
+- Add a compact animated four-stage timeline on Home within “What Cohort 1 did”, using the same stage content as `/experience`. Animate the connecting line and active stage as the visitor scrolls, with reduced-motion support; keep the full journey on `/experience`.
 
 ## 4. Organise the remaining pages consistently
 
@@ -80,5 +81,4 @@ Remove repeated Home-only blocks that are not part of this selected structure, w
 
 ## Decisions still awaiting answers
 
-- Where the requested timeline animation should appear.
 - Whether KarthiKesh Robotics should be removed only from Home or from the whole website.
