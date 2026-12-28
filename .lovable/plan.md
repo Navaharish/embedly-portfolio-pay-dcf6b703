@@ -51,7 +51,7 @@ Remove repeated Home-only blocks that are not part of this selected structure, w
 
 - Apply the same spacing, carousel behaviour, theme tokens and mobile layout rules across Home, Cohort 1, Training Program, About, Trainer, FAQ, Contact and the legal/request pages.
 - Avoid duplicating the full registration form on other pages; other enrolment calls to action continue to open `/enrol`.
-- Remove KarthiKesh Robotics only to the extent confirmed by the pending collaborator answer. Do not alter unrelated legacy payment or registration records as part of this visual cleanup.
+- Remove KarthiKesh Robotics from the whole website: the Home card and collaborator section, plan/FAQ/chatbot copy and every other public reference. Keep the `/KKR` redirect and do not alter historical registration or payment records.
 - Keep `/KKR` removed and redirecting home.
 
 ## 5. Preserve business and security behaviour
@@ -72,13 +72,10 @@ Remove repeated Home-only blocks that are not part of this selected structure, w
 ## Verification
 
 - Test the exact video order and confirm feedback 1 is absent from both Home and `/experience`.
+- Search the rendered site and source copy for KarthiKesh Robotics references, and update the affected collaborator tests.
 - Test “See more” expansion, all registration fields, validation, consent checkboxes and Turnstile gating on Home and `/enrol`.
 - Check carousel arrows, swipe, keyboard use, photo viewing, focus restoration and reduced motion.
 - Check the full Home page at phone, tablet and desktop widths, especially total scroll length and carousel sizing.
 - Visually check the other public pages in both light and dark themes after reorganisation.
 - Run the existing regression suite and focused new tests; resolve build errors before completion.
 - Confirm the fee still displays ₹3,800 and payment remains paused. Do not submit real student data or publish.
-
-## Decisions still awaiting answers
-
-- Whether KarthiKesh Robotics should be removed only from Home or from the whole website.
