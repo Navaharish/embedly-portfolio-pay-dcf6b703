@@ -8,6 +8,7 @@
 - Keep the trainer profile near the bottom of Home.
 - Keep the whole-website light/dark choice and background animation already requested, with reduced-motion support.
 - Use only the supplied, approved student media; do not invent testimonials, student names, corporate work or achievements.
+- “What we have already done” means the Cohort 1 workshop. Show it through the supplied photos and videos, not a corporate-client work section.
 
 ## 1. Rebuild the Home page around the selected sections
 
@@ -79,6 +80,5 @@ Remove repeated Home-only blocks that are not part of this selected structure, w
 
 ## Decisions still awaiting answers
 
-- Whether “what we have already done” means the Cohort 1 workshop or work done for companies.
 - Where the requested timeline animation should appear.
 - Whether KarthiKesh Robotics should be removed only from Home or from the whole website.
