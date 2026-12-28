@@ -279,13 +279,20 @@
 .stage-details { display: grid; grid-template-rows: 0fr; transition: grid-template-rows 300ms ease; }
 .stage-details[data-open=true] { grid-template-rows: 1fr; }
 .stage-details > div { overflow: hidden; min-height: 0; }
+.home-timeline { --timeline-progress: 0; position: relative; }
+.home-timeline::before, .home-timeline::after { content: ''; position: absolute; left: 23px; top: 24px; width: 1px; }
+.home-timeline::before { bottom: 24px; background: var(--border); }
+.home-timeline::after { height: calc((100% - 48px) * var(--timeline-progress)); background: var(--primary); box-shadow: 0 0 14px color-mix(in oklab, var(--primary) 30%, transparent); transition: height 400ms ease; }
+.home-timeline-stage { position: relative; display: grid; width: 100%; grid-template-columns: 48px minmax(0, 1fr); align-items: start; gap: 1rem; padding: 1rem 0; text-align: left; }
+.home-timeline-number { position: relative; z-index: 1; display: grid; width: 48px; height: 48px; place-items: center; border: 1px solid var(--border); background: var(--background); color: var(--muted-foreground); font-size: .8rem; transition: border-color 200ms ease, color 200ms ease, transform 200ms ease; }
+.home-timeline-stage[data-active=true] .home-timeline-number { border-color: var(--primary); color: var(--primary); transform: scale(1.06); }
 .photo-button { display: block; width: 100%; border: 1px solid var(--border); background: var(--card); cursor: zoom-in; overflow: hidden; }
 .photo-button img { transition: transform 250ms ease; }
 .photo-button:hover img { transform: scale(1.015); }
 .lightbox-content { max-width: none !important; width: 100vw !important; height: 100dvh; border: 0; border-radius: 0; padding: 3.5rem 1rem 1rem; display: flex; flex-direction: column; }
 :focus-visible { outline: 2px solid var(--primary); outline-offset: 4px; }
 ::selection { background: var(--primary); color: var(--primary-foreground); }
-@media (max-width: 640px) { .journey-stage { padding-left: 3.5rem; } .stage-number { width: 38px; height: 38px; } .journey-stage::before { left: 18px; } }
+@media (max-width: 640px) { .journey-stage { padding-left: 3.5rem; } .stage-number { width: 38px; height: 38px; } .journey-stage::before { left: 18px; } .home-timeline::before, .home-timeline::after { left: 18px; } .home-timeline-stage { grid-template-columns: 38px minmax(0, 1fr); gap: .8rem; } .home-timeline-number { width: 38px; height: 38px; } }
 
 /* Site-wide motion: drifting circuit backdrop, signal pulses, pointer glow, scroll reveal. */
 html { color-scheme: light; }

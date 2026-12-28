@@ -1,25 +1,34 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useRef, useState, type CSSProperties } from 'react';
 import { Link } from '@tanstack/react-router';
 import { ArrowDown, ArrowUpRight, ChevronLeft, ChevronRight, Plus, Minus, Play } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Dialog, DialogContent, DialogTitle, DialogDescription } from '@/components/ui/dialog';
 import { cohortStages, cohortGroup, cohortMemories, cohortVideos, readingProgress, galleryIndex, type CohortPhoto } from '@/lib/cohort';
+import { MediaCarousel } from '@/components/media-carousel';
 
-export function PhotoGallery({ photos, label, priority = false }: { photos: CohortPhoto[]; label: string; priority?: boolean }) {
+export function PhotoGallery({ photos, label, priority = false, autoPlay = false, slideClassName = "sm:basis-1/2 lg:basis-1/3" }: { photos: CohortPhoto[]; label: string; priority?: boolean; autoPlay?: boolean; slideClassName?: string }) {
   const [selected, setSelected] = useState<number | null>(null);
   const triggers = useRef<(HTMLButtonElement | null)[]>([]);
   const restore = useRef(0);
   const photo = selected === null ? undefined : photos[selected];
   function move(direction: number) { setSelected(index => index === null ? null : galleryIndex(index, direction, photos.length)); }
+  const slides = photos.map((image, index) => <figure key={image.url} className="min-w-0">
+    <button ref={element => { triggers.current[index] = element; }} className="photo-button focus-visible:ring-2 focus-visible:ring-primary" aria-label={`Open photo: ${image.caption}`} onClick={() => { restore.current = index; setSelected(index); }}>
+      <img
+        src={image.url}
+        alt={image.alt}
+        width={image.width}
+        height={image.height}
+        loading={index === 0 && priority ? "eager" : "lazy"}
+        fetchPriority={index === 0 && priority ? "high" : index === 0 ? "auto" : "low"}
+        className="aspect-[4/3] w-full object-contain"
+      />
+    </button>
+    <figcaption className="mt-3 flex justify-between gap-3 text-xs text-muted-foreground"><span>{image.caption}</span><span aria-hidden="true">↗</span></figcaption>
+  </figure>);
+  const single = slides[0];
   return <>
-    <div className={`grid gap-4 ${photos.length > 1 ? 'sm:grid-cols-2' : ''}`}>
-      {photos.map((image, index) => <figure key={image.url}>
-        <button ref={element => { triggers.current[index] = element; }} className="photo-button focus-visible:ring-2 focus-visible:ring-primary" aria-label={`Open photo: ${image.caption}`} onClick={() => { restore.current = index; setSelected(index); }}>
-          <img src={image.url} alt={image.alt} width={image.width} height={image.height} {...(priority ? { fetchPriority: 'high' as const } : { loading: 'lazy' as const })} className="max-h-[520px] w-full object-contain" />
-        </button>
-        <figcaption className="mt-3 flex justify-between gap-3 text-xs text-muted-foreground"><span>{image.caption}</span><span aria-hidden="true">↗</span></figcaption>
-      </figure>)}
-    </div>
+    {photos.length > 1 ? <MediaCarousel label={label} slides={slides} autoPlay={autoPlay} slideClassName={slideClassName} /> : single ? <div>{single}</div> : null}
     <Dialog open={selected !== null} onOpenChange={open => { if (!open) setSelected(null); }}>
       <DialogContent className="lightbox-content" onCloseAutoFocus={event => { event.preventDefault(); triggers.current[restore.current]?.focus(); }} onKeyDown={event => { if (event.key === 'ArrowLeft') { event.preventDefault(); move(-1); } if (event.key === 'ArrowRight') { event.preventDefault(); move(1); } }}>
         <DialogTitle>{label}</DialogTitle>
@@ -35,7 +44,65 @@ export function PhotoGallery({ photos, label, priority = false }: { photos: Coho
 }
 
 export function CohortVoices() {
-  return <section aria-labelledby="cohort-voices-title" className="mx-auto max-w-6xl px-5 py-16"><p className="eyebrow">Student feedback</p><h2 id="cohort-voices-title" className="mt-5 text-3xl md:text-5xl">Voices of Cohort 1</h2><p className="mt-5 max-w-xl text-muted-foreground">Hear the experience directly from the students who took part.</p><div className="mt-10 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">{cohortVideos.map((video, index) => <figure key={video.url} className="overflow-hidden rounded-xl border border-border bg-card"><video controls playsInline preload="none" poster={video.poster} aria-label={`Student feedback ${index + 1}`} className="aspect-[9/16] w-full bg-muted object-contain"><source src={video.url} type="video/mp4" />Your browser does not support this video.</video><figcaption className="flex items-center gap-2 border-t border-border px-4 py-4 text-sm"><Play className="size-3 text-primary" />Student feedback {index + 1}</figcaption></figure>)}</div></section>;
+  const slides = cohortVideos.map(video => <figure key={video.url} className="overflow-hidden rounded-xl border border-border bg-card">
+    <video controls playsInline preload="none" poster={video.poster} aria-label={`Student feedback ${video.student}`} className="aspect-[9/16] w-full bg-muted object-contain">
+      <source src={video.url} type="video/mp4" />Your browser does not support this video.
+    </video>
+    <figcaption className="flex items-center gap-2 border-t border-border px-4 py-4 text-sm"><Play className="size-3 text-primary" />Student feedback {video.student}</figcaption>
+  </figure>);
+  return <section aria-labelledby="cohort-voices-title" className="mx-auto max-w-6xl px-5 py-16">
+    <p className="eyebrow">Student feedback</p>
+    <h2 id="cohort-voices-title" className="mt-5 text-3xl md:text-5xl">Voices of Cohort 1</h2>
+    <p className="mt-5 max-w-xl text-muted-foreground">Hear the experience directly from the students who took part.</p>
+    <div className="mt-10"><MediaCarousel label="Student feedback videos" slides={slides} slideClassName="sm:basis-1/2 lg:basis-1/3" /></div>
+  </section>;
+}
+
+export function CohortTimelinePreview() {
+  const [active, setActive] = useState(cohortStages[0]?.id ?? '');
+  const stageRefs = useRef<(HTMLButtonElement | null)[]>([]);
+  useEffect(() => {
+    const observer = new IntersectionObserver(entries => {
+      const visible = entries.filter(entry => entry.isIntersecting).sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top);
+      const id = visible[0]?.target.getAttribute('data-stage');
+      if (id) setActive(id);
+    }, { rootMargin: '-20% 0px -55% 0px', threshold: 0 });
+    stageRefs.current.forEach(element => { if (element) observer.observe(element); });
+    return () => observer.disconnect();
+  }, []);
+  const activeIndex = Math.max(0, cohortStages.findIndex(stage => stage.id === active));
+  const activeStage = cohortStages[activeIndex];
+  if (!activeStage) return null;
+  return <div className="mt-10">
+    <div
+      className="home-timeline"
+      role="group"
+      aria-label="Cohort 1 four-stage timeline"
+      style={{ '--timeline-progress': String(activeIndex / Math.max(1, cohortStages.length - 1)) } as CSSProperties}
+    >
+      {cohortStages.map((stage, index) => <button
+        key={stage.id}
+        ref={element => { stageRefs.current[index] = element; }}
+        type="button"
+        data-stage={stage.id}
+        data-active={active === stage.id}
+        className="home-timeline-stage"
+        aria-pressed={active === stage.id}
+        onClick={() => setActive(stage.id)}
+      >
+        <span className="home-timeline-number">{stage.number}</span>
+        <span className="min-w-0 text-left">
+          <span className="block text-lg font-semibold">{stage.title}</span>
+          <span className="mt-1 block text-sm text-muted-foreground">{stage.tagline}</span>
+        </span>
+      </button>)}
+    </div>
+    <div className="mt-6 rounded-lg border border-border bg-card p-5">
+      <p className="text-xs font-semibold uppercase tracking-[.15em] text-primary">Stage {activeStage.number}</p>
+      <p className="mt-3 leading-relaxed text-muted-foreground">{activeStage.description}</p>
+      <Button asChild variant="outline" className="mt-5"><Link to="/experience">Explore the full journey</Link></Button>
+    </div>
+  </div>;
 }
 
 export function CohortJourney() {
@@ -66,7 +133,7 @@ export function CohortJourney() {
   function toggle(id: string) { setExpanded(previous => previous.includes(id) ? previous.filter(value => value !== id) : [...previous, id]); }
   return <>
     <section className="engineering-grid border-b border-border">
-      <div className="mx-auto grid max-w-6xl gap-12 px-5 py-16 lg:grid-cols-[1.05fr_1fr] lg:items-center lg:py-24">
+      <div className="mx-auto grid max-w-6xl grid-cols-1 gap-12 px-5 py-16 lg:grid-cols-[1.05fr_1fr] lg:items-center lg:py-24">
         <div><p className="eyebrow">Embeddly / Cohort 01</p><h1 className="editorial-title mt-8">FROM LEARNING<br />TO <span className="text-primary">BUILDING.</span></h1><p className="mt-7 max-w-lg text-lg leading-relaxed text-muted-foreground">A hands-on journey where students explore electronics, develop ideas, build prototypes and fabricate their own PCBs.</p><Button className="mt-9" size="lg" onClick={() => select('foundations')}>EXPLORE THE JOURNEY <ArrowDown className="size-4" /></Button><p className="mt-8 text-xs text-muted-foreground">A real cohort. Real experiments. Real hardware.</p></div>
         <div><PhotoGallery photos={[cohortGroup]} label="Cohort 1" priority /></div>
       </div>
@@ -86,7 +153,7 @@ export function CohortJourney() {
         </article>;
       })}</div>
     </section>
-    <section className="border-y border-border bg-card"><div className="mx-auto grid max-w-6xl gap-10 px-5 py-16 md:grid-cols-2 md:items-center"><div><p className="eyebrow">Beyond the workbench</p><h2 className="mt-5 text-3xl md:text-5xl">Built together.<br />Remembered together.</h2><p className="mt-5 max-w-md leading-relaxed text-muted-foreground">The experiments are only part of the story. These are the memories shared by Cohort 1.</p></div><PhotoGallery photos={cohortMemories} label="Cohort memories" /></div></section>
+    <section className="border-y border-border bg-card"><div className="mx-auto grid max-w-6xl grid-cols-1 gap-10 px-5 py-16 md:grid-cols-2 md:items-center"><div><p className="eyebrow">Beyond the workbench</p><h2 className="mt-5 text-3xl md:text-5xl">Built together.<br />Remembered together.</h2><p className="mt-5 max-w-md leading-relaxed text-muted-foreground">The experiments are only part of the story. These are the memories shared by Cohort 1.</p></div><PhotoGallery photos={cohortMemories} label="Cohort memories" /></div></section>
     <CohortVoices />
     <section className="engineering-grid border-t border-border"><div className="mx-auto max-w-6xl px-5 py-20"><p className="eyebrow">Make something real</p><h2 className="mt-6 max-w-4xl text-4xl leading-tight tracking-tight md:text-6xl">DON'T JUST LEARN ELECTRONICS.<br /><span className="text-primary">BUILD SOMETHING REAL.</span></h2><p className="mt-6 max-w-2xl leading-relaxed text-muted-foreground">From understanding your first electronic component to designing and fabricating your own PCB, experience the complete journey of building an electronic product.</p><Button asChild size="lg" className="mt-8"><Link to="/program">EXPLORE EMBEDDLY<ArrowUpRight className="size-4" /></Link></Button></div></section>
   </>;

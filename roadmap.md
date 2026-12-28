@@ -93,3 +93,12 @@ Redesign verification: 96 tests pass; desktop and mobile page checks, tablet/red
 - [x] Remove the "View LinkedIn page" link from the collaborator card.
 - [x] Add more background animation and interaction across the site (reduced-motion safe).
 - [x] Offer a light/dark theme choice.
+
+## Home registration and Cohort 1 organisation — 28 December 2026
+- [x] Reuse the full enrolment form on Home with a compact “See more” view.
+- [x] Add responsive photo and video carousels; remove feedback 1 and order feedback 3, 4, then 2.
+- [x] Add the compact animated four-stage Cohort 1 timeline to Home.
+- [x] Reorganise Home around registration, Who we are, Cohort 1 and the trainer; remove KarthiKesh Robotics site-wide.
+- [x] Verify mobile/desktop behaviour, themes, regression tests, ₹3,800 pricing and paused payments.
+
+Verification: 97 tests pass; platform build OK. Desktop/mobile Home, reduced motion, carousels, lightbox focus, timeline selection, /enrol, /experience, public pages in light/dark and /KKR redirect checked. No publication, payment activation or student-data writes.
