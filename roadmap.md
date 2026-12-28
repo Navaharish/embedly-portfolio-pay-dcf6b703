@@ -86,5 +86,5 @@ Redesign verification: 96 tests pass; desktop and mobile page checks, tablet/red
 ## Homepage media and light theme — 28 December 2026
 - [x] Put all four supplied feedback videos and all seven supplied photos before program/trainer content on Home; keep original testimonials.
 - [x] Move the shared trainer profile towards the bottom of Home.
-- [ ] Confirm light-theme scope with the owner before applying colours.
+- [x] Light theme applied to the whole website (owner-confirmed): near-white surfaces, violet ink from the original logo, pale lime tint; original purple logo and matching favicon.
 - [x] Verify Home media, gallery navigation and mobile layout; 4 videos, 7 photos, next/close/focus restoration and mobile overflow checks pass, 96 regression tests pass, platform build OK. Registration and payments unchanged.

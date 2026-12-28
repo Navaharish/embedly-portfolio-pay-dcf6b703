@@ -73,25 +73,26 @@
 }
 
 :root {
+  /* Light paper surfaces, deep violet ink from the Embeddly wordmark, lime tints. */
   --radius: 0.5rem;
-  --background: oklch(0.16 0.012 245);
-  --foreground: oklch(0.96 0.006 120);
-  --card: oklch(0.195 0.013 245);
+  --background: oklch(0.985 0.006 110);
+  --foreground: oklch(0.21 0.05 290);
+  --card: oklch(1 0 0);
   --card-foreground: var(--foreground);
-  --popover: var(--background);
+  --popover: oklch(1 0 0);
   --popover-foreground: var(--foreground);
-  --primary: oklch(0.9 0.19 125);
-  --primary-foreground: oklch(0.17 0.015 130);
-  --secondary: oklch(0.78 0.12 130);
-  --secondary-foreground: oklch(0.17 0.015 130);
-  --muted: oklch(0.215 0.012 245);
-  --muted-foreground: oklch(0.72 0.012 245);
-  --accent: oklch(0.26 0.025 130);
+  --primary: oklch(0.27 0.13 290);
+  --primary-foreground: oklch(0.99 0.01 110);
+  --secondary: oklch(0.5 0.15 135);
+  --secondary-foreground: oklch(1 0 0);
+  --muted: oklch(0.955 0.01 110);
+  --muted-foreground: oklch(0.44 0.03 290);
+  --accent: oklch(0.94 0.09 125);
   --accent-foreground: var(--primary);
-  --destructive: oklch(0.55 0.19 25);
+  --destructive: oklch(0.52 0.2 25);
   --destructive-foreground: oklch(1 0 0);
-  --border: oklch(0.32 0.014 245);
-  --input: var(--border);
+  --border: oklch(0.88 0.015 290);
+  --input: oklch(0.8 0.02 290);
   --ring: var(--primary);
   --chart-1: var(--primary);
   --chart-2: var(--secondary);
@@ -106,9 +107,9 @@
   --sidebar-accent-foreground: var(--primary);
   --sidebar-border: var(--border);
   --sidebar-ring: var(--ring);
-  --hero-overlay: oklch(0.16 0.012 245 / 80%);
-  --hero-foreground: oklch(1 0 0);
-  --hero-muted: oklch(0.91 0.01 295);
+  --hero-overlay: oklch(0.985 0.006 110 / 80%);
+  --hero-foreground: var(--foreground);
+  --hero-muted: var(--muted-foreground);
 }
 
 @theme inline {

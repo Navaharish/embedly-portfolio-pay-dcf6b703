@@ -5,7 +5,7 @@ import { START_DATE, WORKSHOP_NAME } from "@/lib/plans";
 import { NAV, LINKEDIN_URL } from "@/lib/site";
 import { approvedLegalPages } from "@/lib/legal";
 import { CompanyDetails } from "@/components/company-details";
-import embeddlyLogo from "@/assets/embeddly-final-logo.png.asset.json";
+import embeddlyLogo from "@/assets/embeddly-logo.png.asset.json";
 import squarootsLogo from "@/assets/squaroots-logo.png.asset.json";
 import { Button } from "@/components/ui/button";
 
@@ -22,7 +22,7 @@ export function RegisterButton({ children = "Enrol Now", variant = "solid" }: { 
 export function Logo() {
   return (
     <Link to="/" aria-label="Embeddly home" className="flex items-center">
-      <img src={embeddlyLogo.url} alt="Embeddly" className="block h-8 w-auto" width={550} height={136} />
+      <img src={embeddlyLogo.url} alt="Embeddly" className="block h-8 w-auto mix-blend-multiply" width={550} height={136} />
     </Link>
   );
 }
