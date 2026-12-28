@@ -51,7 +51,7 @@ export function EnrolmentForm({ compact = false }: { compact?: boolean }) {
 
   return (
     <div>
-      <p className="mb-8 rounded-lg border border-border bg-card p-4 text-sm text-muted-foreground">
+      <p className={`${showAll ? "mb-8" : "mb-4"} rounded-lg border border-border bg-card p-4 text-sm text-muted-foreground`}>
         Before you enter your details, please read our <Link to="/privacy" target="_blank" className="font-medium text-primary underline">Privacy Policy</Link>. It explains what we collect, why, and who receives it.
       </p>
       {showAll && (
@@ -61,11 +61,11 @@ export function EnrolmentForm({ compact = false }: { compact?: boolean }) {
           ))}
         </ol>
       )}
-      <div className="space-y-12">
-        <div className="space-y-12">
+      <div className={showAll ? "space-y-12" : "space-y-5"}>
+        <div className={showAll ? "space-y-12" : "space-y-5"}>
           <div>
-            <h2 className="text-2xl font-bold">1. Your plan</h2>
-            <div className="mt-6 max-w-2xl">
+            {showAll && <h2 className="text-2xl font-bold">1. Your plan</h2>}
+            <div className={`${showAll ? "mt-6" : ""} max-w-2xl`}>
               {showAll ? (
                 <PlanCard id="basic" />
               ) : (
@@ -90,8 +90,8 @@ export function EnrolmentForm({ compact = false }: { compact?: boolean }) {
             </div>
           )}
           <div id={detailsId}>
-            <h2 className="text-2xl font-bold">{showAll ? "3. Your details" : "Your details"}</h2>
-            <div className="mt-6 grid gap-4 md:grid-cols-2">
+            <h2 className={`${showAll ? "text-2xl" : "text-lg"} font-bold`}>{showAll ? "3. Your details" : "Your details"}</h2>
+            <div className={`${showAll ? "mt-6 md:grid-cols-2" : "mt-3 sm:grid-cols-3"} grid gap-4`}>
               {field("fullName", "Full name")}
               {field("phone", "Mobile / WhatsApp number", "tel", "10-digit number")}
               {field("email", "Email address", "email")}
@@ -112,7 +112,7 @@ export function EnrolmentForm({ compact = false }: { compact?: boolean }) {
                 aria-expanded={expanded}
                 aria-controls={detailsId}
               >
-                {expanded ? "See less" : "See more — complete registration"}
+                {expanded ? "Show less" : "Show more"}
               </Button>
             )}
           </div>

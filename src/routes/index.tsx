@@ -50,11 +50,11 @@ function Index() {
       </section>
 
       <section id="home-registration" aria-labelledby="home-registration-title" className="scroll-mt-6 border-b border-border bg-muted/40">
-        <div className="mx-auto max-w-6xl px-5 py-12 md:py-16">
-          <div className="mb-8 max-w-3xl">
+        <div className="mx-auto max-w-6xl px-5 py-8 md:py-10">
+          <div className="mb-5 max-w-3xl">
             <p className="eyebrow">Registration</p>
-            <h2 id="home-registration-title" className="mt-5 text-3xl md:text-5xl">Start with your details. See more when you’re ready.</h2>
-            <p className="mt-5 text-muted-foreground">Register for the one-week Basic Plan in Salem for ₹3,800. The full review, consent and security steps are one click away.</p>
+            <h2 id="home-registration-title" className="mt-3 text-2xl md:text-3xl">Start your registration.</h2>
+            <p className="mt-3 text-sm text-muted-foreground">One week · Salem · ₹3,800. Select “Show more” to complete your registration.</p>
           </div>
           <EnrolmentForm compact />
         </div>
@@ -105,7 +105,7 @@ function Index() {
             </div>
             <Button asChild variant="outline"><Link to="/experience">Explore the full journey ↗</Link></Button>
           </div>
-          <PhotoGallery photos={cohortAllPhotos} label="Cohort 1 photo gallery" />
+          <PhotoGallery photos={cohortAllPhotos} label="Cohort 1 photo gallery" autoPlay />
         </div>
       </section>
 

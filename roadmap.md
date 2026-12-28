@@ -102,3 +102,11 @@ Redesign verification: 96 tests pass; desktop and mobile page checks, tablet/red
 - [x] Verify mobile/desktop behaviour, themes, regression tests, ₹3,800 pricing and paused payments.
 
 Verification: 97 tests pass; platform build OK. Desktop/mobile Home, reduced motion, carousels, lightbox focus, timeline selection, /enrol, /experience, public pages in light/dark and /KKR redirect checked. No publication, payment activation or student-data writes.
+
+## Compact registration and automatic galleries — 28 December 2026
+- [x] Include all seven supplied photos in the automatically rotating Home introduction and gallery.
+- [x] Keep the registration section immediately below the introduction; shorten the collapsed view and use Show more / Show less.
+- [x] Replace the separate feedback-board feature with the general photo gallery on the Cohort 1 page.
+- [x] Verify mobile/desktop rotation, form expansion, preserved input and reduced motion; keep payments paused and do not publish.
+
+Verification: 98 regression tests pass; platform build OK. Desktop (1280×1800) and mobile (472×646) checks exercised actual automatic advancement in both Home photo carousels, pause controls, all seven images including the board, Show more / Show less, retained typed details, the immediate registration position, no horizontal overflow and disabled payment. The Cohort 1 page has no separate board feature; its general gallery retains all seven images. Reduced-motion mode starts paused and manual navigation works. No real registration submission, publication or payment activation.

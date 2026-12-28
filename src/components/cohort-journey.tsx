@@ -3,7 +3,7 @@ import { Link } from '@tanstack/react-router';
 import { ArrowDown, ArrowUpRight, ChevronLeft, ChevronRight, Plus, Minus, Play } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Dialog, DialogContent, DialogTitle, DialogDescription } from '@/components/ui/dialog';
-import { cohortStages, cohortGroup, cohortMemories, cohortVideos, readingProgress, galleryIndex, type CohortPhoto } from '@/lib/cohort';
+import { cohortStages, cohortGroup, cohortAllPhotos, cohortVideos, readingProgress, galleryIndex, type CohortPhoto } from '@/lib/cohort';
 import { MediaCarousel } from '@/components/media-carousel';
 
 export function PhotoGallery({ photos, label, priority = false, autoPlay = false, slideClassName = "sm:basis-1/2 lg:basis-1/3" }: { photos: CohortPhoto[]; label: string; priority?: boolean; autoPlay?: boolean; slideClassName?: string }) {
@@ -153,7 +153,7 @@ export function CohortJourney() {
         </article>;
       })}</div>
     </section>
-    <section className="border-y border-border bg-card"><div className="mx-auto grid max-w-6xl grid-cols-1 gap-10 px-5 py-16 md:grid-cols-2 md:items-center"><div><p className="eyebrow">Beyond the workbench</p><h2 className="mt-5 text-3xl md:text-5xl">Built together.<br />Remembered together.</h2><p className="mt-5 max-w-md leading-relaxed text-muted-foreground">The experiments are only part of the story. These are the memories shared by Cohort 1.</p></div><PhotoGallery photos={cohortMemories} label="Cohort memories" /></div></section>
+    <section aria-labelledby="journey-gallery-title" className="border-y border-border bg-card"><div className="mx-auto max-w-6xl px-5 py-12"><p className="eyebrow">Inside the workshop</p><h2 id="journey-gallery-title" className="mt-4 text-3xl md:text-5xl">Cohort 1 in pictures</h2><div className="mt-8"><PhotoGallery photos={cohortAllPhotos} label="Cohort 1 photo gallery" /></div></div></section>
     <CohortVoices />
     <section className="engineering-grid border-t border-border"><div className="mx-auto max-w-6xl px-5 py-20"><p className="eyebrow">Make something real</p><h2 className="mt-6 max-w-4xl text-4xl leading-tight tracking-tight md:text-6xl">DON'T JUST LEARN ELECTRONICS.<br /><span className="text-primary">BUILD SOMETHING REAL.</span></h2><p className="mt-6 max-w-2xl leading-relaxed text-muted-foreground">From understanding your first electronic component to designing and fabricating your own PCB, experience the complete journey of building an electronic product.</p><Button asChild size="lg" className="mt-8"><Link to="/program">EXPLORE EMBEDDLY<ArrowUpRight className="size-4" /></Link></Button></div></section>
   </>;

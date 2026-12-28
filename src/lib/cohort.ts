@@ -31,7 +31,7 @@ export const cohortStages: CohortStage[] = [
   { id: 'pcb', number: '04', short: 'Design & fabricate', title: 'PCB Design & Fabrication', tagline: 'From circuit connections to your own PCB.', description: 'Move from temporary connections to a board of your own. Explore the full process, from a schematic and layout to fabrication, assembly and testing.', activities: ['Understand PCB fundamentals.', 'Learn PCB schematic design and layout.', 'Understand component placement and routing.', 'Build circuits using Zero PCB.', 'Design and fabricate an actual PCB.', 'Perform soldering, assembly and testing.'], outcome: 'Students experience the complete PCB development process and learn to fabricate their own circuit boards.', photos: [design1Photo, design2Photo, fabricationPhoto] },
 ];
 
-export const cohortHeroPhotos: CohortPhoto[] = [design2Photo, fabricationPhoto, prototypePhoto, basicsPhoto, design1Photo];
+export const cohortHeroPhotos: CohortPhoto[] = [design2Photo, fabricationPhoto, prototypePhoto, basicsPhoto, design1Photo, cohortGroup, ...cohortMemories];
 export const cohortAllPhotos: CohortPhoto[] = [cohortGroup, ...cohortStages.flatMap(stage => stage.photos), ...cohortMemories];
 export const cohortVideos = [
   { ...video3, poster: poster3.url, student: 3 },
