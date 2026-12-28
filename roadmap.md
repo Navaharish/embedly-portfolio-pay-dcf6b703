@@ -74,3 +74,11 @@
 - [x] Deliver final-security-readiness report: eight unresolved dependency advisories, no rate limiter, report-only CSP, DNS/Turnstile/legal/payment release gates documented.
 - [x] Deep security scan complete at 08:50:36 UTC, zero findings; independent review of updates clean, zero findings.
 - [ ] External/legal release gates and explicit production approval — owner actions only.
+
+## Approved whole-website redesign — 28 December 2026
+- [x] Dark-and-lime shared design system and adapted logo/favicon.
+- [x] Recompose Home and restyle all existing pages without changing business or security logic.
+- [x] Replace /experience with interactive four-stage Cohort 1 journey, real-photo lightbox and four feedback videos.
+- [x] Verify desktop/mobile layouts, journey interactions, video delivery and regression suite; keep payments paused and do not publish.
+
+Redesign verification: 96 tests pass; desktop and mobile page checks, tablet/reduced-motion checks, lightbox keyboard/focus navigation, scroll progress and all four real video playbacks pass. Latest platform build OK. No publication, payment activation or student-data writes.

@@ -5,7 +5,7 @@ import { START_DATE, WORKSHOP_NAME } from "@/lib/plans";
 import { NAV, LINKEDIN_URL } from "@/lib/site";
 import { approvedLegalPages } from "@/lib/legal";
 import { CompanyDetails } from "@/components/company-details";
-import embeddlyLogo from "@/assets/embeddly-logo.png.asset.json";
+import embeddlyLogo from "@/assets/embeddly-final-logo.png.asset.json";
 import squarootsLogo from "@/assets/squaroots-logo.png.asset.json";
 import { Button } from "@/components/ui/button";
 
@@ -22,7 +22,7 @@ export function RegisterButton({ children = "Enrol Now", variant = "solid" }: { 
 export function Logo() {
   return (
     <Link to="/" aria-label="Embeddly home" className="flex items-center">
-      <img src={embeddlyLogo.url} alt="Embeddly" className="block h-8 w-auto" />
+      <img src={embeddlyLogo.url} alt="Embeddly" className="block h-8 w-auto" width={550} height={136} />
     </Link>
   );
 }
@@ -87,10 +87,10 @@ export function Footer() {
 
 export function PageHero({ eyebrow, title, children }: { eyebrow: string; title: string; children?: ReactNode }) {
   return (
-    <section className="border-b border-border bg-muted">
+    <section className="engineering-grid border-b border-border bg-background">
       <div className="mx-auto max-w-6xl px-5 py-16 md:py-20">
-        <p className="text-sm font-semibold text-secondary">{eyebrow}</p>
-        <h1 className="mt-4 max-w-3xl text-4xl font-bold text-primary md:text-6xl">{title}</h1>
+        <p className="eyebrow">{eyebrow}</p>
+        <h1 className="mt-6 max-w-4xl text-4xl font-bold tracking-tight text-foreground md:text-6xl">{title}</h1>
         {children && <div className="mt-6 max-w-2xl text-lg text-muted-foreground">{children}</div>}
       </div>
     </section>

@@ -17,3 +17,5 @@
 - Use Lovable-managed app email with React Email templates in `src/lib/email-templates` and fixed server-side triggers; this keeps delivery, retries, suppression, and unsubscribe handling managed without queues or email tables.
 - Bind database role checks to the authenticated caller and deny anonymous execution; this preserves self/admin policies without exposing other accounts' roles. Keep database regression fixtures transactional so security checks leave no account changes.
 - Apply security headers through the shared server response path and keep recognised preview hosts frameable; this protects public pages without breaking the editor or duplicating response logic.
+
+- Keep cohort descriptions and media assignments in a typed client-safe module and journey interactions in reusable components; this lets future cohorts reuse the presentation without changing business workflows.

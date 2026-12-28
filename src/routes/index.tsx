@@ -26,29 +26,28 @@ const facts: { n?: number; suffix?: string; text?: string; label: string }[] = [
 function Index() {
   return (
     <>
-      <section data-navigation-intro className="relative overflow-hidden border-b border-border">
-        <img src={hero} alt="Soldering a circuit board" width={1600} height={1104} className="absolute inset-0 h-full w-full object-cover" />
-        <div className="absolute inset-0 bg-hero-overlay" />
-        <div className="relative mx-auto max-w-6xl px-5 py-12 md:py-24 text-hero-foreground">
-          <p className="text-sm font-semibold text-hero-muted">{WORKSHOP_NAME} · Learn by Building. Build by Doing.</p>
-          <h1 className="mt-5 max-w-3xl text-4xl font-bold leading-[1.05] md:text-7xl">Don't Just Learn Electronics. <span>Build It.</span></h1>
-          <p className="mt-6 max-w-xl text-lg text-hero-muted">Get hands-on experience in electronics, embedded systems, PCB design, and hardware prototyping through Embeddly's practical internship training program.</p>
-          <div className="mt-10 flex flex-wrap gap-4">
-            <RegisterButton>Enrol Now</RegisterButton>
-            <Button asChild variant="outline" size="lg" className="h-auto min-h-12 whitespace-normal"><Link to="/program">Explore the Program</Link></Button>
+      <section data-navigation-intro className="engineering-grid relative overflow-hidden border-b border-border">
+        <div className="mx-auto grid max-w-6xl gap-12 px-5 py-16 lg:grid-cols-[1.2fr_1fr] lg:items-center lg:py-24">
+          <div>
+            <p className="eyebrow">{WORKSHOP_NAME} / Hands-on engineering</p>
+            <h1 className="editorial-title mt-8">Don't Just Learn Electronics.<br /><span className="text-primary">Build It.</span></h1>
+            <p className="mt-7 max-w-xl text-lg leading-relaxed text-muted-foreground">Get hands-on experience in electronics, embedded systems, PCB design, and hardware prototyping through Embeddly's practical internship training program.</p>
+            <div className="mt-9 flex flex-wrap gap-4"><RegisterButton>Enrol Now</RegisterButton><Button asChild variant="outline" size="lg" className="h-auto min-h-12 whitespace-normal"><Link to="/program">Explore the Program</Link></Button></div>
+            <div className="mt-8 space-y-3 text-sm text-muted-foreground"><span className="flex items-center gap-2"><MapPin className="size-4 text-primary" />Salem, Tamil Nadu</span><span className="flex items-center gap-2"><CalendarDays className="size-4 text-primary" />{START_DATE}</span></div>
+            <p className="mt-6 text-xs text-muted-foreground">An initiative by Squaroots LLP.</p>
           </div>
-          <div className="mt-8 flex flex-wrap gap-x-6 gap-y-2 text-sm text-hero-muted">
-            <span className="inline-flex items-center gap-2"><MapPin className="h-4 w-4 text-secondary" />Salem, Tamil Nadu</span>
-            <span className="inline-flex items-center gap-2"><CalendarDays className="h-4 w-4 text-secondary" />{START_DATE}</span>
+          <div className="relative border border-border bg-card p-3">
+            <div className="flex justify-between px-2 py-3 text-xs uppercase tracking-widest text-muted-foreground"><span>The workbench</span><span className="text-primary">01 / Build</span></div>
+            <img src={hero} alt="Soldering a circuit board" width={1600} height={1104} fetchPriority="high" className="w-full object-contain" />
+            <div className="flex items-center justify-between gap-4 px-2 py-6"><p className="text-sm text-muted-foreground">From curiosity to circuits.</p><Link to="/experience" className="text-sm text-primary">See the journey ↗</Link></div>
           </div>
-          <p className="mt-4 text-sm text-hero-muted">An initiative by Squaroots LLP.</p>
         </div>
       </section>
 
       <Section>
         <div className="grid grid-cols-2 gap-4 md:grid-cols-4">
           {facts.map((f) => (
-            <div key={f.label} className="rounded-lg border border-border bg-card p-6">
+            <div key={f.label} className="border border-border bg-card p-6">
               <div className="font-display text-3xl font-bold text-primary">{f.n !== undefined ? <CountUp to={f.n} suffix={f.suffix} /> : f.text}</div>
               <div className="mt-1 text-sm text-muted-foreground">{f.label}</div>
             </div>
@@ -70,7 +69,7 @@ function Index() {
           ].map(([Icon, t, d]) => {
             const I = Icon as typeof Cpu;
             return (
-              <div key={t as string} className="rounded-lg border border-border bg-card p-6">
+              <div key={t as string} className="border border-border bg-card p-6">
                 <I className="h-6 w-6 text-secondary" />
                 <h3 className="mt-4 text-lg font-semibold">{t as string}</h3>
                 <p className="mt-2 text-sm text-muted-foreground">{d as string}</p>
@@ -101,7 +100,7 @@ function Index() {
       <Section className="pt-0">
         <div className="grid gap-6 md:grid-cols-2">
           {(["salem"] as const).map((id) => (
-            <div key={id} className="rounded-lg border border-border bg-card p-6">
+            <div key={id} className="border border-border bg-card p-6">
               <MapPin className="h-5 w-5 text-primary" />
               <h3 className="mt-3 text-lg font-semibold">{LOCATIONS[id].name}</h3>
               <p className="mt-1 text-sm text-muted-foreground">{LOCATIONS[id].address}</p>

@@ -74,23 +74,23 @@
 
 :root {
   --radius: 0.5rem;
-  --background: oklch(1 0 0);
-  --foreground: oklch(0.255 0.016 302);
-  --card: oklch(1 0 0);
+  --background: oklch(0.16 0.012 245);
+  --foreground: oklch(0.96 0.006 120);
+  --card: oklch(0.195 0.013 245);
   --card-foreground: var(--foreground);
   --popover: var(--background);
   --popover-foreground: var(--foreground);
-  --primary: oklch(0.26 0.119 293);
-  --primary-foreground: oklch(1 0 0);
-  --secondary: oklch(0.558 0.08 121);
-  --secondary-foreground: oklch(1 0 0);
-  --muted: oklch(0.97 0.003 286);
-  --muted-foreground: oklch(0.47 0.015 300);
-  --accent: oklch(0.955 0.013 295);
+  --primary: oklch(0.9 0.19 125);
+  --primary-foreground: oklch(0.17 0.015 130);
+  --secondary: oklch(0.78 0.12 130);
+  --secondary-foreground: oklch(0.17 0.015 130);
+  --muted: oklch(0.215 0.012 245);
+  --muted-foreground: oklch(0.72 0.012 245);
+  --accent: oklch(0.26 0.025 130);
   --accent-foreground: var(--primary);
   --destructive: oklch(0.55 0.19 25);
   --destructive-foreground: oklch(1 0 0);
-  --border: oklch(0.89 0.007 295);
+  --border: oklch(0.32 0.014 245);
   --input: var(--border);
   --ring: var(--primary);
   --chart-1: var(--primary);
@@ -106,7 +106,7 @@
   --sidebar-accent-foreground: var(--primary);
   --sidebar-border: var(--border);
   --sidebar-ring: var(--ring);
-  --hero-overlay: oklch(0.22 0.08 293 / 76%);
+  --hero-overlay: oklch(0.16 0.012 245 / 80%);
   --hero-foreground: oklch(1 0 0);
   --hero-muted: oklch(0.91 0.01 295);
 }
@@ -243,3 +243,24 @@
   from { opacity: 0; transform: translate(-50%, -50%) scale(.9); }
   to { opacity: 1; transform: translate(-50%, -50%) scale(1); }
 }
+
+/* Engineering editorial system shared across all pages. */
+.engineering-grid { background-image: linear-gradient(to right, color-mix(in oklab, var(--border) 35%, transparent) 1px, transparent 1px), linear-gradient(to bottom, color-mix(in oklab, var(--border) 35%, transparent) 1px, transparent 1px); background-size: 64px 64px; }
+.editorial-title { font-size: clamp(2.6rem, 6.5vw, 6rem); line-height: 1.02; letter-spacing: -.05em; }
+.eyebrow { display: flex; align-items: center; gap: .7rem; color: var(--primary); font-size: .72rem; font-weight: 600; letter-spacing: .18em; text-transform: uppercase; }
+.eyebrow::before { content: ''; width: 8px; height: 8px; background: var(--primary); }
+.journey-stage { scroll-margin-top: 120px; position: relative; border-bottom: 1px solid var(--border); padding: 2.5rem 0 2.5rem 5rem; }
+.journey-stage::before { content: ''; position: absolute; top: 0; bottom: 0; left: 23px; width: 1px; background: var(--border); }
+.journey-stage[data-active=true]::before { background: var(--primary); box-shadow: 0 0 14px color-mix(in oklab, var(--primary) 30%, transparent); }
+.stage-number { position: absolute; left: 0; top: 2.5rem; width: 48px; height: 48px; display: grid; place-items: center; background: var(--background); border: 1px solid var(--border); color: var(--muted-foreground); }
+.journey-stage[data-active=true] .stage-number { border-color: var(--primary); color: var(--primary); }
+.stage-details { display: grid; grid-template-rows: 0fr; transition: grid-template-rows 300ms ease; }
+.stage-details[data-open=true] { grid-template-rows: 1fr; }
+.stage-details > div { overflow: hidden; min-height: 0; }
+.photo-button { display: block; width: 100%; border: 1px solid var(--border); background: var(--card); cursor: zoom-in; overflow: hidden; }
+.photo-button img { transition: transform 250ms ease; }
+.photo-button:hover img { transform: scale(1.015); }
+.lightbox-content { max-width: none !important; width: 100vw !important; height: 100dvh; border: 0; border-radius: 0; padding: 3.5rem 1rem 1rem; display: flex; flex-direction: column; }
+:focus-visible { outline: 2px solid var(--primary); outline-offset: 4px; }
+::selection { background: var(--primary); color: var(--primary-foreground); }
+@media (max-width: 640px) { .journey-stage { padding-left: 3.5rem; } .stage-number { width: 38px; height: 38px; } .journey-stage::before { left: 18px; } }
