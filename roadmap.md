@@ -124,8 +124,8 @@ Verification: 98 regression tests pass; platform build OK. Desktop (1280×1800) 
 - [x] Screenshot sections follow the visitor-selected light/dark theme.
 - [x] Verify Home section order, full form visibility, mobile layout and retained payment pause at 1280, 578 and 375 pixels; light/dark switch retains entered details.
 - [x] Certificate guaranteed for workshop completers; shown in learning outcomes and Terms.
-- [ ] Admin content management and separate admin address — owner confirmed admin@squaroots.com and no new profile fields; account does not exist yet, awaiting owner creation and storage approval; no changes to existing student data.
-- [x] Prepare complete two-table content-storage SQL, access rules and rollback for owner review in .lovable/reviews/admin-content-storage.md; not applied.
+- [ ] Admin content management and separate admin address — owner confirmed admin@squaroots.com and no new profile fields; account creation and real admin login still await the owner; content storage approved and applied; no changes to existing student data.
+- [x] Prepare complete two-table content-storage SQL, access rules and rollback for owner review in .lovable/reviews/admin-content-storage.md; approved and applied on 29 December using the owner-reported 28 December 16:47:21 UTC backup.
 - [ ] Cloudinary hosting setup — owner needs an account and connection guidance; no media sent to another service.
 - [x] /enrol sequence: introduction, information card, PCB-focused outcomes, trainer, feedback, complete form. Shared sections preserve the visitor's theme and existing media.
 - [x] Scroll-aware header hides on downward scroll and returns upward or on keyboard focus; checked desktop/mobile.
@@ -133,3 +133,8 @@ Verification: 98 regression tests pass; platform build OK. Desktop (1280×1800) 
 - [x] Retired KKR and PCB event pages have no public content or navigation links; permanent redirects retained for old shared URLs and legacy receipt facts preserved.
 - [x] 100 regression tests pass; latest platform build OK. No student data, payment activation or publication.
 - [ ] Payment sandbox verification only after the enhancement checks and external test configuration; no real payments or publishing.
+
+## Content storage approval — 29 December 2026
+- [x] Apply the exact approved two-table migration; no business rows or existing access policies changed.
+- [x] Verify live content grants/policies: 11 read-only checks pass; all nine existing policy fingerprints and registration/payment fingerprints match; both content tables are empty; 100 regression tests pass; platform build OK; independent review clean.
+- [ ] Admin dashboard and real admin login await account creation; no publication or payment activation authorised.

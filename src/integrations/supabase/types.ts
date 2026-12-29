@@ -14,6 +14,44 @@ export type Database = {
   }
   public: {
     Tables: {
+      content_drafts: {
+        Row: {
+          content: NonNullable<Json>
+          page_key: string
+          updated_at: string
+        }
+        ComputedFields: never
+        Insert: {
+          content?: NonNullable<Json>
+          page_key: string
+          updated_at?: string
+        }
+        Update: {
+          content?: NonNullable<Json>
+          page_key?: string
+          updated_at?: string
+        }
+        Relationships: []
+      }
+      content_publications: {
+        Row: {
+          content: NonNullable<Json>
+          page_key: string
+          published_at: string
+        }
+        ComputedFields: never
+        Insert: {
+          content?: NonNullable<Json>
+          page_key: string
+          published_at?: string
+        }
+        Update: {
+          content?: NonNullable<Json>
+          page_key?: string
+          published_at?: string
+        }
+        Relationships: []
+      }
       enrollments: {
         Row: {
           course: string
