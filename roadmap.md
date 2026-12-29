@@ -124,7 +124,8 @@ Verification: 98 regression tests pass; platform build OK. Desktop (1280×1800) 
 - [x] Screenshot sections follow the visitor-selected light/dark theme.
 - [x] Verify Home section order, full form visibility, mobile layout and retained payment pause at 1280, 578 and 375 pixels; light/dark switch retains entered details.
 - [x] Certificate guaranteed for workshop completers; shown in learning outcomes and Terms.
-- [ ] Admin content management and separate admin address — owner confirmed admin@squaroots.com; awaiting profile requirements and secure access setup; no changes to existing student data.
+- [ ] Admin content management and separate admin address — owner confirmed admin@squaroots.com and no new profile fields; account does not exist yet, awaiting owner creation and storage approval; no changes to existing student data.
+- [x] Prepare complete two-table content-storage SQL, access rules and rollback for owner review in .lovable/reviews/admin-content-storage.md; not applied.
 - [ ] Cloudinary hosting setup — owner needs an account and connection guidance; no media sent to another service.
 - [x] /enrol sequence: introduction, information card, PCB-focused outcomes, trainer, feedback, complete form. Shared sections preserve the visitor's theme and existing media.
 - [x] Scroll-aware header hides on downward scroll and returns upward or on keyboard focus; checked desktop/mobile.
