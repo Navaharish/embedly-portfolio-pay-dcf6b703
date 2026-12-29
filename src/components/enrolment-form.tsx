@@ -1,4 +1,4 @@
-import { Link } from "@tanstack/react-router";
+import { LegalPolicyLink } from "@/components/legal-policy-link";
 import { useServerFn } from "@tanstack/react-start";
 import { useId, useState } from "react";
 import { useMutation } from "@tanstack/react-query";
@@ -12,6 +12,7 @@ import { Label } from "@/components/ui/label";
 import { LOCATIONS, PLANS, checkoutReadyFor, inr, totalFor } from "@/lib/plans";
 import { createRegistration } from "@/lib/registration.functions";
 import { registrationSchema } from "@/lib/registration";
+import { LEGAL_PAGES, GRIEVANCE_OFFICER } from "@/lib/legal";
 
 const STEPS = ["Plan", "Venue", "Details", "Review and pay"];
 
@@ -34,7 +35,8 @@ export function EnrolmentForm({ compact = false }: { compact?: boolean }) {
     onError: () => { setTurnstileToken(null); setTurnstileRound((n) => n + 1); },
   });
   const payload = { ...form, plan: "basic" as const, location: "salem" as const, withKit: false as const, ageConfirmed, confirmed, registrationConsent, courseCommunicationsConsent, marketingConsent };
-  const valid = registrationSchema.safeParse(payload).success;
+  const privacyAvailable = LEGAL_PAGES.privacy.status === "approved";
+  const valid = privacyAvailable && registrationSchema.safeParse(payload).success;
   const amount = totalFor("basic");
   const checkoutReady = checkoutReadyFor(amount);
   const detailsDone = Object.values(form).every((v) => v.trim());
@@ -52,7 +54,7 @@ export function EnrolmentForm({ compact = false }: { compact?: boolean }) {
   return (
     <div>
       <p className={`${showAll ? "mb-8" : "mb-4"} rounded-lg border border-border bg-card p-4 text-sm text-muted-foreground`}>
-        Before you enter your details, please read our <Link to="/privacy" target="_blank" className="font-medium text-primary underline">Privacy Policy</Link>. It explains what we collect, why, and who receives it.
+        {privacyAvailable ? <>Before you enter your details, please read our <LegalPolicyLink page="privacy" newTab />. It explains what we collect, why, and who receives it.</> : <>Registration cannot continue until our Privacy Policy is available. Please do not enter your details yet. For privacy questions, email <a href={`mailto:${GRIEVANCE_OFFICER.email}`} className="font-medium text-primary underline">{GRIEVANCE_OFFICER.email}</a>.</>}
       </p>
       {showAll && (
         <ol className="mb-10 flex flex-wrap gap-2 text-xs font-semibold">
@@ -139,8 +141,8 @@ export function EnrolmentForm({ compact = false }: { compact?: boolean }) {
                 I have reviewed my plan, Salem training venue, and total fee.
               </label>
               <label className="flex gap-3 text-sm">
-                <Checkbox checked={registrationConsent} onCheckedChange={(c) => setRegistrationConsent(c === true)} className="mt-0.5" />
-                <span>I have read the <Link to="/privacy" target="_blank" className="font-medium text-primary underline">Privacy Policy</Link> and agree to my details being used to process my registration and payment.</span>
+                <Checkbox disabled={!privacyAvailable} checked={registrationConsent} onCheckedChange={(c) => setRegistrationConsent(c === true)} className="mt-0.5" />
+                <span>{privacyAvailable ? <>I have read the <LegalPolicyLink page="privacy" newTab /> and agree to my details being used to process my registration and payment.</> : "Privacy consent is unavailable until the Privacy Policy is available."}</span>
               </label>
               <label className="flex gap-3 text-sm">
                 <Checkbox checked={courseCommunicationsConsent} onCheckedChange={(c) => setCourseCommunicationsConsent(c === true)} className="mt-0.5" />
@@ -156,7 +158,7 @@ export function EnrolmentForm({ compact = false }: { compact?: boolean }) {
               <Button type="button" className="w-full sm:w-auto" size="lg" disabled={!valid || payment.isPending || !checkoutReady || !turnstileToken} onClick={() => { if (turnstileToken) payment.mutate({ data: { ...payload, turnstileToken } }); }}>{payment.isPending ? "Saving…" : "Continue to Payment"}</Button>
               {payment.isError && <p className="text-sm text-destructive sm:text-right" role="alert">{payment.error.message.startsWith("Human verification") ? "We couldn’t confirm the security check. Please complete it again." : "We couldn’t save your registration. Please try again."}</p>}
               {!checkoutReady && <p role="status" className="text-sm text-muted-foreground sm:text-right">Payment is temporarily unavailable while the Razorpay fee is updated to match your total.</p>}
-              {!valid && <p className="text-xs text-muted-foreground sm:text-right">Complete every step, enter a valid phone and email, and tick every box except the optional one to continue.</p>}
+              {privacyAvailable && !valid && <p className="text-xs text-muted-foreground sm:text-right">Complete every step, enter a valid phone and email, and tick every box except the optional one to continue.</p>}
               {valid && !turnstileToken && <p className="text-xs text-muted-foreground sm:text-right">Complete the security check to continue.</p>}
             </div>
           </aside>

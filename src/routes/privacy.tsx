@@ -1,4 +1,5 @@
-import { createFileRoute, Link } from "@tanstack/react-router";
+import { createFileRoute } from "@tanstack/react-router";
+import { LegalPolicyLink } from "@/components/legal-policy-link";
 import { LegalError, LegalNotFound, LegalPage, LegalSection, Pending, legalHead, loadLegalPage } from "@/components/legal";
 import { COMPANY, COMPLAINT_ACKNOWLEDGEMENT, COMPLAINT_RESOLUTION, GRIEVANCE_OFFICER, LEGAL_PAGES } from "@/lib/legal";
 import { ComplaintForm } from "@/components/request-forms";
@@ -110,7 +111,7 @@ function Privacy() {
           <li>Communicating the outcome to you.</li>
         </ol>
         <p>You will be informed of the outcome through your registered contact details. If additional time is required, we will communicate relevant updates. Complaints are normally resolved within {COMPLAINT_RESOLUTION}; a complex complaint may take longer, and we will tell you if it does.</p>
-        <p>Please report concerns as early as possible, preferably during the training period. All complaints are treated respectfully and reviewed case by case. Refund requests follow the <Link to="/refund">Refund and Cancellation Policy</Link>.</p>
+        <p>Please report concerns as early as possible, preferably during the training period. All complaints are treated respectfully and reviewed case by case. Refund requests follow the <LegalPolicyLink page="refund" />.</p>
       </LegalSection>
     </LegalPage>
   );

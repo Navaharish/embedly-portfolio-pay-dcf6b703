@@ -2,6 +2,7 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { LegalError, LegalNotFound, LegalPage, LegalSection, Pending, legalHead, loadLegalPage } from "@/components/legal";
 import { COMPANY, LEGAL_PAGES } from "@/lib/legal";
 import { LOCATIONS, PLANS, START_DATE, WORKSHOP_NAME, inr } from "@/lib/plans";
+import { LegalPolicyLink } from "@/components/legal-policy-link";
 
 export const Route = createFileRoute("/terms")({
   staticData: { sitemap: LEGAL_PAGES.terms.status === "approved" },
@@ -39,7 +40,7 @@ function Terms() {
       </LegalSection>
 
       <LegalSection title="5. Cancellations and refunds">
-        <p>Cancellations and refunds are covered by the <Link to="/refund">Refund and Cancellation Policy</Link>.</p>
+        <p>Cancellations and refunds are covered by the <LegalPolicyLink page="refund" />.</p>
       </LegalSection>
 
       <LegalSection title="6. Certificate">
@@ -62,7 +63,7 @@ function Terms() {
       </LegalSection>
 
       <LegalSection title="10. Privacy and complaints">
-        <p>How we handle your information, and how to reach the Grievance Officer, is set out in the <Link to="/privacy">Privacy Policy</Link>.</p>
+        <p>How we handle your information, and how to reach the Grievance Officer, is set out in the <LegalPolicyLink page="privacy" />.</p>
       </LegalSection>
     </LegalPage>
   );
