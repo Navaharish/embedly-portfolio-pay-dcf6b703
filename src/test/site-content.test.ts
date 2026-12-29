@@ -4,6 +4,18 @@ import {
 } from "@/lib/site-content";
 
 describe("editable website content", () => {
+  it("keeps older drafts and publications at 5.5 seconds when speed is absent", () => {
+    const { photoCarouselSeconds: _speed, ...olderContent } = defaultSiteContent;
+    expect(parseSiteContent(olderContent)?.photoCarouselSeconds).toBe(5.5);
+  });
+
+  it.each([2, 5.5, 10, 30])("accepts shared photo speed %s", (seconds) => {
+    expect(parseSiteContent({ ...defaultSiteContent, photoCarouselSeconds: seconds })?.photoCarouselSeconds).toBe(seconds);
+  });
+
+  it.each([0, 1.5, 30.5, 5.25, NaN, Infinity, "5.5"])("rejects invalid photo speed %s", (seconds) => {
+    expect(parseSiteContent({ ...defaultSiteContent, photoCarouselSeconds: seconds })).toBeNull();
+  });
   it("starts from the existing website content", () => {
     expect(siteContentSchema.safeParse(defaultSiteContent).success).toBe(true);
     expect(defaultSiteContent.heroSlides).toHaveLength(12);

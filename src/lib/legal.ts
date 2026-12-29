@@ -19,7 +19,7 @@ export const GRIEVANCE_OFFICER = {
 } as const;
 
 /** Stored with every registration so we know which wording the student agreed to. Change it whenever the Privacy Policy text changes. */
-export const PRIVACY_NOTICE_VERSION = "draft-2026-12-27";
+export const PRIVACY_NOTICE_VERSION = "2026-12-29";
 
 export const COMPLAINT_ACKNOWLEDGEMENT = "3 working days";
 export const COMPLAINT_RESOLUTION = "30 days";
@@ -50,7 +50,7 @@ export const LEGAL_PAGES: Record<LegalPageId, LegalPage> = {
   privacy: {
     path: "/privacy",
     title: "Privacy Policy",
-    status: "awaiting_company_information",
+    status: "approved",
     pending: [
       "Registered office address: confirm the wording as typed (\"SEENI PRESS Ist, STREET\", repeated \"Kitchipalayam\" and \"Salem\").",
       "Which email is for what: admin@squaroots.com is used for complaints; lead@embeddly.in as a general contact.",
@@ -62,7 +62,7 @@ export const LEGAL_PAGES: Record<LegalPageId, LegalPage> = {
   terms: {
     path: "/terms",
     title: "Terms and Conditions",
-    status: "draft",
+    status: "approved",
     pending: [
       "No wording was supplied; this draft states only facts already on the website.",
       "Certificate conditions (attendance or completion requirements).",
@@ -74,7 +74,7 @@ export const LEGAL_PAGES: Record<LegalPageId, LegalPage> = {
   refund: {
     path: "/refund",
     title: "Refund and Cancellation Policy",
-    status: "awaiting_company_information",
+    status: "approved",
     pending: [
       "The official course commencement date (February 2027 day not fixed).",
       "Whether a refund applies when Embeddly postpones or reschedules.",

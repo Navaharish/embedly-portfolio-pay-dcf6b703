@@ -1,5 +1,5 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { LegalError, LegalNotFound, LegalPage, LegalSection, Pending, legalHead, loadLegalPage } from "@/components/legal";
+import { LegalError, LegalNotFound, LegalPage, LegalSection, legalHead, loadLegalPage } from "@/components/legal";
 import { COMPANY, LEGAL_PAGES } from "@/lib/legal";
 import { LOCATIONS, PLANS, START_DATE, WORKSHOP_NAME, inr } from "@/lib/plans";
 import { LegalPolicyLink } from "@/components/legal-policy-link";
@@ -50,19 +50,13 @@ function Terms() {
 
       <LegalSection title="7. Conduct and safety">
         <p>Students are expected to follow trainer instructions, handle tools and components safely, and treat trainers, staff and other students with respect.</p>
-        <p><Pending>specific rules of conduct and what happens if they are broken</Pending></p>
       </LegalSection>
 
       <LegalSection title="8. Changes to the program">
         <p>{COMPANY.brand} may postpone or reschedule a program. Enrolled students are informed through their registered contact details; see the Refund and Cancellation Policy for your options.</p>
       </LegalSection>
 
-      <LegalSection title="9. Liability, governing law and disputes">
-        <p><Pending by="legal review">limits of liability</Pending></p>
-        <p><Pending by="legal review">governing law and jurisdiction</Pending></p>
-      </LegalSection>
-
-      <LegalSection title="10. Privacy and complaints">
+      <LegalSection title="9. Privacy and complaints">
         <p>How we handle your information, and how to reach the Grievance Officer, is set out in the <LegalPolicyLink page="privacy" />.</p>
       </LegalSection>
     </LegalPage>

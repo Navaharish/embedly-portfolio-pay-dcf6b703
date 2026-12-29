@@ -1,7 +1,8 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { LegalError, LegalNotFound, LegalPage, LegalSection, Pending, legalHead, loadLegalPage } from "@/components/legal";
+import { LegalError, LegalNotFound, LegalPage, LegalSection, legalHead, loadLegalPage } from "@/components/legal";
 import { COMPANY, GRIEVANCE_OFFICER, LEGAL_PAGES, REFUND_PROCESSING } from "@/lib/legal";
 import { RefundRequestForm } from "@/components/request-forms";
+import { START_DATE } from "@/lib/plans";
 
 export const Route = createFileRoute("/refund")({
   staticData: { sitemap: LEGAL_PAGES.refund.status === "approved" },
@@ -38,7 +39,7 @@ function Refund() {
       <LegalSection title="2. Cancellation before course commencement">
         <p>Students who request cancellation before the training program begins may be eligible for a refund. The request must be submitted before the official course commencement date.</p>
         <ul>
-          <li><Pending>official course commencement date</Pending></li>
+          <li>{START_DATE}. The exact start day will be confirmed to enrolled students.</li>
           <li>The fee paid is refunded in full. No cancellation deduction applies.</li>
         </ul>
         <p>Any eligible amount is refunded after verification.</p>
@@ -66,7 +67,6 @@ function Refund() {
           <li>Students may choose to attend the rescheduled program.</li>
           <li>Students who cannot attend the revised schedule may request cancellation.</li>
         </ul>
-        <p><Pending>refund entitlement when a student cannot attend the revised schedule</Pending></p>
       </LegalSection>
 
       <LegalSection title="6. Duplicate payments">

@@ -14,7 +14,7 @@ export function photoFrameStyle(photo: GalleryPhoto): CSSProperties {
 }
 import { MediaCarousel } from '@/components/media-carousel';
 
-export function PhotoGallery({ photos, label, priority = false, autoPlay = false, slideClassName = "sm:basis-1/2 lg:basis-1/3", imageClassName = "aspect-[4/3]" }: { photos: GalleryPhoto[]; label: string; priority?: boolean; autoPlay?: boolean; slideClassName?: string; imageClassName?: string }) {
+export function PhotoGallery({ photos, label, priority = false, autoPlay = false, secondsPerPicture = 5.5, slideClassName = "sm:basis-1/2 lg:basis-1/3", imageClassName = "aspect-[4/3]" }: { photos: GalleryPhoto[]; label: string; priority?: boolean; autoPlay?: boolean; secondsPerPicture?: number; slideClassName?: string; imageClassName?: string }) {
   const [selected, setSelected] = useState<number | null>(null);
   const triggers = useRef<(HTMLButtonElement | null)[]>([]);
   const restore = useRef(0);
@@ -37,7 +37,7 @@ export function PhotoGallery({ photos, label, priority = false, autoPlay = false
   </figure>);
   const single = slides[0];
   return <>
-    {photos.length > 1 ? <MediaCarousel label={label} slides={slides} autoPlay={autoPlay} slideClassName={slideClassName} /> : single ? <div>{single}</div> : null}
+    {photos.length > 1 ? <MediaCarousel label={label} slides={slides} autoPlay={autoPlay} secondsPerPicture={secondsPerPicture} slideClassName={slideClassName} /> : single ? <div>{single}</div> : null}
     <Dialog open={selected !== null} onOpenChange={open => { if (!open) setSelected(null); }}>
       <DialogContent className="lightbox-content" onCloseAutoFocus={event => { event.preventDefault(); triggers.current[restore.current]?.focus(); }} onKeyDown={event => { if (event.key === 'ArrowLeft') { event.preventDefault(); move(-1); } if (event.key === 'ArrowRight') { event.preventDefault(); move(1); } }}>
         <DialogTitle>{label}</DialogTitle>

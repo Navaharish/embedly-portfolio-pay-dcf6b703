@@ -1,5 +1,13 @@
 # Security remediation tracker
 
+## Current approved work — 29 December 2026
+
+- [ ] Add and verify one saved admin speed for both Home photo carousels.
+- [ ] Add Cloudinary video-address editing and provide upload guidance; playback awaits the owner's video address.
+- [ ] Apply legal-draft approval and verify public policy links without internal placeholders.
+- [ ] Prepare isolated Razorpay Test Mode; provider configuration awaits the owner's connection and test page.
+- [ ] Verify hosted live price at ₹3,800 after the owner updates it; live payments and deployment remain paused.
+
 ## Phase 1 — dependency safety (complete; residual email-parser advisories documented)
 
 - [x] Record the approved architecture safeguards: preserve all tables, records, RLS, hosted Razorpay pages, anonymous registration, and KKR pricing/kit/locations.

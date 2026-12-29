@@ -1,6 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { LegalPolicyLink } from "@/components/legal-policy-link";
-import { LegalError, LegalNotFound, LegalPage, LegalSection, Pending, legalHead, loadLegalPage } from "@/components/legal";
+import { LegalError, LegalNotFound, LegalPage, LegalSection, legalHead, loadLegalPage } from "@/components/legal";
 import { COMPANY, COMPLAINT_ACKNOWLEDGEMENT, COMPLAINT_RESOLUTION, GRIEVANCE_OFFICER, LEGAL_PAGES } from "@/lib/legal";
 import { ComplaintForm } from "@/components/request-forms";
 
@@ -65,9 +65,7 @@ function Privacy() {
       </LegalSection>
 
       <LegalSection title="7. How long we keep it, and your choices">
-        <p><Pending by="legal review">how long registration and payment records are kept</Pending></p>
-        <p><Pending by="legal review">how to ask for your information to be corrected or deleted, and how to withdraw consent</Pending></p>
-        <p>Until this is finalised, send any such request to the Grievance Officer below.</p>
+        <p>Contact the Grievance Officer below to ask about retention of your registration and payment records, request correction or deletion of your information, or withdraw consent.</p>
       </LegalSection>
 
       <LegalSection title="8. Grievance Officer and privacy contact">

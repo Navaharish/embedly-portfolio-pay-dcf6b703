@@ -7,7 +7,7 @@ import { START_DATE, WORKSHOP_NAME } from "@/lib/plans";
 
 /** Home introduction with the editable headline and carousel. */
 export function HomeHero() {
-  const { home, heroSlides } = useSiteContent();
+  const { home, heroSlides, photoCarouselSeconds } = useSiteContent();
   return (
     <section data-navigation-intro className="engineering-grid relative overflow-hidden border-b border-border">
       <div className="mx-auto grid max-w-6xl grid-cols-1 gap-6 px-5 py-7 sm:gap-10 sm:py-12 lg:grid-cols-[1.2fr_1fr] lg:items-center lg:py-16">
@@ -29,7 +29,7 @@ export function HomeHero() {
         </div>
         <div className="min-w-0 relative border border-border bg-card p-3">
           <div className="flex justify-between gap-4 px-2 py-3 text-xs uppercase tracking-widest text-muted-foreground"><span>Cohort 1 / Highlights</span><span className="text-primary">Real hardware</span></div>
-          <PhotoGallery photos={heroSlides} label="Cohort 1 workshop highlights" priority autoPlay slideClassName="basis-full" imageClassName="h-48 sm:h-72 lg:h-80" />
+          <PhotoGallery photos={heroSlides} label="Cohort 1 workshop highlights" priority autoPlay secondsPerPicture={photoCarouselSeconds} slideClassName="basis-full" imageClassName="h-48 sm:h-72 lg:h-80" />
         </div>
       </div>
     </section>
@@ -38,7 +38,7 @@ export function HomeHero() {
 
 /** Home photo gallery with the editable title and images. */
 export function HomeGallery() {
-  const { home, gallery } = useSiteContent();
+  const { home, gallery, photoCarouselSeconds } = useSiteContent();
   return (
     <section aria-labelledby="cohort-gallery-title" className="border-b border-border">
       <div className="mx-auto max-w-6xl px-5 py-16">
@@ -50,7 +50,7 @@ export function HomeGallery() {
           </div>
           <Button asChild variant="outline"><Link to="/experience">Explore the full journey ↗</Link></Button>
         </div>
-        <PhotoGallery photos={gallery} label="Cohort 1 photo gallery" autoPlay />
+        <PhotoGallery photos={gallery} label="Cohort 1 photo gallery" autoPlay secondsPerPicture={photoCarouselSeconds} />
       </div>
     </section>
   );

@@ -244,6 +244,11 @@ function VideoListEditor({ videos, upload, onChange }: { videos: SiteVideo[]; up
                   <Label htmlFor={`${video.id}-title`}>Title</Label>
                   <Input id={`${video.id}-title`} value={video.title} maxLength={120} onChange={(event) => update(index, { title: event.target.value })} />
                 </div>
+                <div className="space-y-2">
+                  <Label htmlFor={`${video.id}-url`}>Video address</Label>
+                  <Input id={`${video.id}-url`} type="url" value={video.url} maxLength={600} onChange={(event) => update(index, { url: event.target.value })} />
+                  <p className="text-xs text-muted-foreground">For Cloudinary, paste the secure MP4 delivery address, not the console or sharing-page link. Preview playback before publishing.</p>
+                </div>
                 <p className="text-xs text-muted-foreground">{video.poster ? "Has a cover image." : "No cover image yet."}</p>
                 <div className="flex flex-wrap gap-2">
                   <FileButton label="Replace video" icon="video" accept="video/mp4" disabled={busy} onFile={(file) => void run(file, "video", (media) => update(index, { url: media.url }))} />
@@ -400,6 +405,11 @@ export function AdminEditor({ initial, published, publishedAt, hasDraft, library
         </TabsContent>
 
         <TabsContent value="carousel" className="mt-6">
+          <div className="mb-6 max-w-sm space-y-2 rounded-lg border border-border bg-card p-4">
+            <Label htmlFor="photo-carousel-seconds">Seconds per picture</Label>
+            <Input id="photo-carousel-seconds" type="number" min={2} max={30} step={0.5} value={Number.isNaN(content.photoCarouselSeconds) ? "" : content.photoCarouselSeconds} aria-describedby="photo-carousel-help" onChange={(event) => change({ ...content, photoCarouselSeconds: event.target.valueAsNumber })} />
+            <p id="photo-carousel-help" className="text-sm text-muted-foreground">Controls both Home photo carousels. Higher numbers rotate more slowly. Choose 2–30 seconds in half-second steps. Save a draft and check Preview before publishing.</p>
+          </div>
           <PhotoListEditor title="Home carousel slides" description="The rotating pictures beside the Home headline, in this order." photos={content.heroSlides} library={library} upload={upload} onChange={(heroSlides) => change({ ...content, heroSlides })} />
         </TabsContent>
 

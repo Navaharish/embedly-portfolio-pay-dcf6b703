@@ -15,10 +15,11 @@ type MediaCarouselProps = {
   slides: ReactNode[];
   slideClassName?: string;
   autoPlay?: boolean;
+  secondsPerPicture?: number;
 };
 
 /** Touch-friendly carousel with keyboard controls and an explicit motion stop. */
-export function MediaCarousel({ label, slides, slideClassName = "", autoPlay = false }: MediaCarouselProps) {
+export function MediaCarousel({ label, slides, slideClassName = "", autoPlay = false, secondsPerPicture = 5.5 }: MediaCarouselProps) {
   const [api, setApi] = useState<CarouselApi>();
   const [current, setCurrent] = useState(0);
   const [playing, setPlaying] = useState(false);
@@ -46,9 +47,9 @@ export function MediaCarousel({ label, slides, slideClassName = "", autoPlay = f
 
   useEffect(() => {
     if (!playing || !api) return;
-    const timer = window.setInterval(() => api.scrollNext(), 5500);
+    const timer = window.setInterval(() => api.scrollNext(), secondsPerPicture * 1000);
     return () => window.clearInterval(timer);
-  }, [api, playing]);
+  }, [api, playing, secondsPerPicture]);
 
   if (slides.length === 0) return null;
 

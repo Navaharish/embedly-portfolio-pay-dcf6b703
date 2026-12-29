@@ -16,6 +16,11 @@ describe("legal page publication gate", () => {
     for (const host of [...PUBLIC_HOSTS, PREVIEW]) expect(isLegalPageVisible("approved", host)).toBe(true);
   });
 
+  it("makes all three owner-approved policies public", () => {
+    expect(approvedLegalPages().map((page) => page.path)).toEqual(["/privacy", "/terms", "/refund"]);
+    for (const id of LEGAL_PAGE_IDS) expect(isLegalPageVisible(LEGAL_PAGES[id].status, "embeddly.in")).toBe(true);
+  });
+
   it("links from the footer only to approved pages", () => {
     const approved = LEGAL_PAGE_IDS.filter((id) => LEGAL_PAGES[id].status === "approved").map((id) => LEGAL_PAGES[id].path);
     expect(approvedLegalPages().map((page) => page.path)).toEqual(approved);
