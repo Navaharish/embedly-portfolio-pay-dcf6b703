@@ -29,7 +29,6 @@ function Terms() {
           <li><strong>Program:</strong> {WORKSHOP_NAME} — {PLANS.basic.name}, {PLANS.basic.duration.toLowerCase()}, offline.</li>
           <li><strong>Venue:</strong> {LOCATIONS.salem.address}.</li>
           <li><strong>Timing:</strong> {START_DATE}. The exact start day will be confirmed to enrolled students.</li>
-          <li><strong>Seats:</strong> the batch is limited.</li>
         </ul>
         <p>What the plan includes is listed on the <Link to="/program">Training Program</Link> page.</p>
       </LegalSection>
@@ -45,7 +44,7 @@ function Terms() {
 
       <LegalSection title="6. Certificate">
         <p>The {PLANS.basic.name} includes an internship and training certificate.</p>
-        <p><Pending>attendance or completion conditions for the certificate</Pending></p>
+        <p>The internship certificate is guaranteed for everyone who completes the workshop.</p>
       </LegalSection>
 
       <LegalSection title="7. Conduct and safety">

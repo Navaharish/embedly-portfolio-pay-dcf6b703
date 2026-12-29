@@ -16,7 +16,7 @@ export function TrainerProfile({ eyebrow = "Meet your trainer" }: { eyebrow?: st
     <div className="border-y border-border bg-muted py-10 md:py-12">
       <div className="relative grid items-center gap-10 md:grid-cols-[280px_1fr]">
         <div className="relative">
-          <img src={trainer.url} alt="Akshay V, Embeddly trainer" className="relative aspect-square w-full rounded-lg object-cover" />
+          <img src={trainer.url} alt="Akshay V, Embeddly trainer" loading="lazy" width={560} height={560} className="relative aspect-square w-full rounded-lg object-cover" />
         </div>
         <div>
           <p className="text-sm font-semibold text-primary">{eyebrow}</p>

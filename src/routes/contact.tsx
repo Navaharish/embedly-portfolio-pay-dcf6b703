@@ -14,7 +14,7 @@ function Contact() {
   return (
     <>
       <PageHero eyebrow="Contact & register" title="Secure your seat.">
-        Review your one-week {WORKSHOP_NAME} Basic Plan in Salem, enter your details, then review your fee. Only 24 seats; {START_DATE}.
+        Review your one-week {WORKSHOP_NAME} Basic Plan in Salem, enter your details, then review your fee. {START_DATE}.
       </PageHero>
       <Section>
         <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">

@@ -55,6 +55,7 @@ export function CohortVoices() {
     <h2 id="cohort-voices-title" className="mt-5 text-3xl md:text-5xl">Voices of Cohort 1</h2>
     <p className="mt-5 max-w-xl text-muted-foreground">Hear the experience directly from the students who took part.</p>
     <div className="mt-10"><MediaCarousel label="Student feedback videos" slides={slides} slideClassName="sm:basis-1/2 lg:basis-1/3" /></div>
+    <div className="mt-8"><Button asChild><Link to="/enrol" hash="enrol-registration">Enrol Now <ArrowUpRight /></Link></Button></div>
   </section>;
 }
 

@@ -1,5 +1,5 @@
 import { Link } from "@tanstack/react-router";
-import { useState, type ReactNode } from "react";
+import { useEffect, useState, type ReactNode } from "react";
 import { Menu, X, ArrowUpRight } from "lucide-react";
 import { START_DATE, WORKSHOP_NAME } from "@/lib/plans";
 import { NAV, LINKEDIN_URL } from "@/lib/site";
@@ -14,7 +14,7 @@ import { Button } from "@/components/ui/button";
 export function RegisterButton({ children = "Enrol Now", variant = "solid" }: { children?: ReactNode; variant?: "solid" | "ghost" }) {
   return (
     <Button asChild variant={variant === "solid" ? "default" : "outline"} size="lg" className="h-auto min-h-12 whitespace-normal text-center font-semibold">
-    <Link to="/enrol">
+    <Link to="/enrol" hash="enrol-registration">
       {children} <ArrowUpRight className="h-4 w-4" />
     </Link>
     </Button>
@@ -32,8 +32,19 @@ export function Logo() {
 
 export function Header() {
   const [open, setOpen] = useState(false);
+  const [hidden, setHidden] = useState(false);
+  useEffect(() => {
+    let previous = window.scrollY;
+    const onScroll = () => {
+      const next = window.scrollY;
+      setHidden(next > 100 && next > previous);
+      previous = next;
+    };
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
   return (
-    <header className="relative z-40 border-b border-border bg-background">
+    <header data-testid="site-header" data-hidden={hidden && !open} onFocusCapture={() => setHidden(false)} className={`sticky top-0 z-40 border-b border-border bg-background transition-transform motion-reduce:transition-none focus-within:translate-y-0 ${hidden && !open ? "-translate-y-full" : "translate-y-0"}`}>
       <div className="mx-auto flex max-w-6xl items-center justify-between px-5 py-4">
         <Logo />
         <nav className="hidden items-center gap-6 lg:flex">
@@ -113,7 +124,7 @@ export function CTA() {
     <section className="border-t border-border bg-accent">
       <div className="mx-auto max-w-6xl px-5 py-14 text-center md:py-20">
         <h2 className="text-3xl font-bold text-primary md:text-4xl">Ready to build real hardware?</h2>
-        <p className="mx-auto mt-3 max-w-xl text-muted-foreground">Only 24 seats. {WORKSHOP_NAME} in Salem · {START_DATE}.</p>
+        <p className="mx-auto mt-3 max-w-xl text-muted-foreground">{WORKSHOP_NAME} in Salem · {START_DATE}.</p>
         <div className="mt-8 flex justify-center"><RegisterButton /></div>
       </div>
     </section>

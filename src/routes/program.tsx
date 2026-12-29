@@ -1,5 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { Clock, CalendarDays, Hand, MapPin, Users, Package, GraduationCap, Award } from "lucide-react";
+import { Clock, CalendarDays, Hand, MapPin, Package, GraduationCap, Award } from "lucide-react";
 import { PageHero, Section, CTA, RegisterButton } from "@/components/site";
 import { TrainerProfile } from "@/components/trainer-profile";
 import { START_DATE, WORKSHOP_NAME } from "@/lib/plans";
@@ -16,7 +16,6 @@ const details = [
   [CalendarDays, "Start date", START_DATE],
   [Hand, "Mode", "Offline, hands-on learning"],
   [MapPin, "Venue", "Sai Foundation, Sona College of Technology, Salem"],
-  [Users, "Batch capacity", "24 students only"],
 ] as const;
 
 const learn = [

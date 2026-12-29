@@ -117,3 +117,18 @@ Verification: 98 regression tests pass; platform build OK. Desktop (1280×1800) 
 - [x] Shorten the Home introduction on mobile, reserve stable photo height and keep the real compact registration form immediately after it.
 - [x] Prevent the floating chat control from covering the Home registration form while it is in view.
 - [ ] Check new image delivery, carousel controls/rotation/swipe, gallery and journey membership, mobile/desktop form access and paused payments; run regressions without publishing.
+
+## Complete enhancement brief — 29 December 2026
+- [x] Confirm Home layout: trust sections before a full visible form; apply program information, learning outcomes, trainer, feedback, then registration using existing components.
+- [x] Remove advertised seat counts from program, Contact, FAQ, Terms, shared calls to action and chatbot.
+- [x] Screenshot sections follow the visitor-selected light/dark theme.
+- [x] Verify Home section order, full form visibility, mobile layout and retained payment pause at 1280, 578 and 375 pixels; light/dark switch retains entered details.
+- [x] Certificate guaranteed for workshop completers; shown in learning outcomes and Terms.
+- [ ] Admin content management and separate admin address — owner confirmed admin@squaroots.com; awaiting profile requirements and secure access setup; no changes to existing student data.
+- [ ] Cloudinary hosting setup — owner needs an account and connection guidance; no media sent to another service.
+- [x] /enrol sequence: introduction, information card, PCB-focused outcomes, trainer, feedback, complete form. Shared sections preserve the visitor's theme and existing media.
+- [x] Scroll-aware header hides on downward scroll and returns upward or on keyboard focus; checked desktop/mobile.
+- [x] One shared video-play listener pauses other playing videos; real feedback 3 → 4 handoff checked on /experience, unit test retained.
+- [x] Retired KKR and PCB event pages have no public content or navigation links; permanent redirects retained for old shared URLs and legacy receipt facts preserved.
+- [x] 100 regression tests pass; latest platform build OK. No student data, payment activation or publication.
+- [ ] Payment sandbox verification only after the enhancement checks and external test configuration; no real payments or publishing.

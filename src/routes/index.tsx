@@ -1,12 +1,13 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArrowDown, ArrowUpRight, CalendarDays, CircuitBoard, Cpu, MapPin, Wrench } from "lucide-react";
-import { CohortTimelinePreview, CohortVoices, PhotoGallery } from "@/components/cohort-journey";
+import { CohortVoices, PhotoGallery } from "@/components/cohort-journey";
 import { EnrolmentForm } from "@/components/enrolment-form";
 import { Section } from "@/components/site";
 import { TrainerProfile } from "@/components/trainer-profile";
 import { Button } from "@/components/ui/button";
 import { cohortAllPhotos, cohortHeroPhotos } from "@/lib/cohort";
 import { START_DATE, WORKSHOP_NAME } from "@/lib/plans";
+import { LearningOutcomes, ProgramInformation } from "@/components/program-sections";
 import { meta } from "@/lib/site";
 
 export const Route = createFileRoute("/")({
@@ -49,16 +50,7 @@ function Index() {
         </div>
       </section>
 
-      <section id="home-registration" aria-labelledby="home-registration-title" className="scroll-mt-6 border-b border-border bg-muted/40">
-        <div className="mx-auto max-w-6xl px-5 py-8 md:py-10">
-          <div className="mb-5 max-w-3xl">
-            <p className="eyebrow">Registration</p>
-            <h2 id="home-registration-title" className="mt-3 text-2xl md:text-3xl">Start your registration.</h2>
-            <p className="mt-3 text-sm text-muted-foreground">One week · Salem · ₹3,800. Select “Show more” to complete your registration.</p>
-          </div>
-          <EnrolmentForm compact />
-        </div>
-      </section>
+      <ProgramInformation />
 
       <Section>
         <div className="grid grid-cols-1 gap-10 lg:grid-cols-[0.9fr_1.1fr]">
@@ -86,14 +78,7 @@ function Index() {
         </div>
       </Section>
 
-      <section aria-labelledby="cohort-work-title" className="border-y border-border bg-muted/40">
-        <div className="mx-auto max-w-6xl px-5 py-16">
-          <p className="eyebrow">What Cohort 1 did</p>
-          <h2 id="cohort-work-title" className="mt-5 text-3xl md:text-5xl">From first circuit to fabricated PCB.</h2>
-          <p className="mt-5 max-w-2xl text-muted-foreground">Follow the real workshop journey through four stages, using the photographs and feedback shared by Cohort 1.</p>
-          <CohortTimelinePreview />
-        </div>
-      </section>
+      <LearningOutcomes />
 
       <section aria-labelledby="cohort-gallery-title" className="border-b border-border">
         <div className="mx-auto max-w-6xl px-5 py-16">
@@ -109,11 +94,22 @@ function Index() {
         </div>
       </section>
 
-      <CohortVoices />
-
       <Section className="pt-0">
         <TrainerProfile />
       </Section>
+
+      <CohortVoices />
+
+      <section id="home-registration" aria-labelledby="home-registration-title" className="scroll-mt-6 border-b border-border bg-muted/40">
+        <div className="mx-auto max-w-6xl px-5 py-8 md:py-10">
+          <div className="mb-5 max-w-3xl">
+            <p className="eyebrow">Registration</p>
+            <h2 id="home-registration-title" className="mt-3 text-2xl md:text-3xl">Start your registration.</h2>
+            <p className="mt-3 text-sm text-muted-foreground">One week · Salem · ₹3,800. Complete your details and review your registration below.</p>
+          </div>
+          <EnrolmentForm />
+        </div>
+      </section>
     </>
   );
 }

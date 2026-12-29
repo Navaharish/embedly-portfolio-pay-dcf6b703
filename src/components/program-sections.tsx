@@ -1,0 +1,35 @@
+import { CalendarDays, Clock, Hand, MapPin } from "lucide-react";
+import { CohortTimelinePreview, PhotoGallery } from "@/components/cohort-journey";
+import { RegisterButton, Section } from "@/components/site";
+import { cohortStages } from "@/lib/cohort";
+import { LOCATIONS, PLANS, START_DATE } from "@/lib/plans";
+
+export function ProgramInformation() {
+  return <Section>
+    <p className="eyebrow">Program information</p>
+    <h2 className="mt-4 text-3xl md:text-4xl">Your week at the workbench.</h2>
+    <div className="mt-8 grid gap-px overflow-hidden rounded-lg border border-border bg-border md:grid-cols-2">
+      {[[Clock, "Duration", `${PLANS.basic.duration} (${PLANS.basic.name})`], [CalendarDays, "Start date", START_DATE], [Hand, "Mode", "Offline, hands-on learning"], [MapPin, "Venue", LOCATIONS.salem.address]].map(([icon, label, value]) => {
+        const Icon = icon as typeof Clock;
+        return <div key={label as string} className="flex gap-4 bg-card p-6"><Icon className="mt-1 size-5 shrink-0 text-primary" /><div className="min-w-0"><p className="text-xs uppercase tracking-wider text-muted-foreground">{label as string}</p><p className="mt-2 font-medium">{value as string}</p></div></div>;
+      })}
+    </div>
+    <div className="mt-6"><RegisterButton /></div>
+  </Section>;
+}
+
+export function LearningOutcomes() {
+  const pcb = cohortStages.find(stage => stage.id === "pcb");
+  return <section aria-labelledby="cohort-work-title" className="border-y border-border bg-muted/40">
+    <div className="mx-auto max-w-6xl px-5 py-16">
+      <p className="eyebrow">What you will get · What Cohort 1 did</p>
+      <h2 id="cohort-work-title" className="mt-5 text-3xl md:text-5xl">From first circuit to fabricated PCB.</h2>
+      <p className="mt-5 max-w-2xl text-muted-foreground">Build foundations in electronics, connect and interface sensors, develop prototypes, and explore PCB design and fabrication.</p>
+      <div className="mt-8 grid grid-cols-1 gap-8 rounded-lg border border-primary/30 bg-card p-5 md:grid-cols-2 md:p-8">
+        <div><p className="eyebrow">Make your own board</p><h3 className="mt-4 text-2xl">PCB fabrication</h3><p className="mt-3 text-muted-foreground">Follow a circuit from design to a physical PCB, with hands-on assembly and testing.</p><h3 className="mt-6 font-semibold">An internship certificate</h3><p className="mt-2 text-sm text-muted-foreground">Guaranteed for everyone who completes the workshop.</p><div className="mt-6"><RegisterButton /></div></div>
+        <div className="min-w-0">{pcb && <PhotoGallery photos={pcb.photos} label="PCB fabrication learning outcomes" />}</div>
+      </div>
+      <CohortTimelinePreview />
+    </div>
+  </section>;
+}

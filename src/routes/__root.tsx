@@ -17,6 +17,7 @@ import { startSessionSync, subscribeSession } from "../lib/session";
 import { ScrollNavigation } from "../components/scroll-navigation";
 import { WebsiteChatbot } from "../components/website-chatbot";
 import { SiteMotion, THEME_BOOT_SCRIPT } from "../components/site-motion";
+import { SingleVideoPlayback } from "../components/single-video-playback";
 
 function NotFoundComponent() {
   return (
@@ -139,6 +140,7 @@ function RootComponent() {
     <QueryClientProvider client={queryClient}>
       {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
       <SiteMotion />
+      <SingleVideoPlayback />
       <Header />
       <main>
         <Outlet />

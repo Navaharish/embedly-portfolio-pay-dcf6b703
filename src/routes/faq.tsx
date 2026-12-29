@@ -6,7 +6,7 @@ import { PLANS, LOCATIONS, START_DATE, inr } from "@/lib/plans";
 
 export const Route = createFileRoute("/faq")({
   staticData: { sitemap: true },
-  head: () => meta("FAQ — Embeddly Hardware Internship", "Answers about duration, venue, seats and what you receive in the Embeddly hardware internship."),
+  head: () => meta("FAQ — Embeddly Hardware Internship", "Answers about duration, venue and what you receive in the Embeddly hardware internship."),
   component: Faq,
 });
 
@@ -14,7 +14,6 @@ const faqs = [
   ["How long is the program?", `The ${PLANS.basic.name} is a one-week workshop. The standard fee is ${inr(PLANS.basic.price)}.`],
   ["When does it start?", `Embeddly 2.0 is planned for the ${START_DATE.replace(" (planned)", "").replace(/^First/, "first")}. The exact start day will be confirmed.`],
   ["Where is it held?", `The workshop is held in Salem at ${LOCATIONS.salem.address}.`],
-  ["How many seats are there?", "The batch is limited to 24 students."],
   ["Do I get a certificate?", "Yes. The Basic Plan includes an internship and training certificate."],
   ["Do I have to buy the electronics kit?", "There is no personal-kit purchase option in standard enrolment. Components and tools are available at the training office."],
   ["How do I enrol?", 'Use any "Enrol Now" button, review your Basic Plan and Salem venue, fill in your details and review your total. Payment will reopen once the Razorpay fee is updated.'],

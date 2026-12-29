@@ -1,5 +1,5 @@
 import { CONTACT_EMAIL, CONTACT_PHONES } from "@/lib/site";
-import { LOCATIONS, PLANS, SEATS, START_DATE, WORKSHOP_NAME, inr } from "@/lib/plans";
+import { LOCATIONS, PLANS, START_DATE, WORKSHOP_NAME, inr } from "@/lib/plans";
 
 export type ChatAnswer = {
   text: string;
@@ -32,7 +32,7 @@ export function answerFor(question: string): ChatAnswer {
   }
 
   if (mentions("start", "starting", "date", "when", "december", "february")) {
-    return { text: `${WORKSHOP_NAME}: ${START_DATE}. The exact start day will be confirmed. There are ${SEATS} seats.`, action: { label: "Enrol now", to: "/enrol" } };
+    return { text: `${WORKSHOP_NAME}: ${START_DATE}. The exact start day will be confirmed.`, action: { label: "Enrol now", to: "/enrol" } };
   }
 
   if (mentions("duration", "how long", "week")) {
