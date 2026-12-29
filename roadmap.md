@@ -6,7 +6,12 @@
 - [x] Add Cloudinary video-address editing and provide official upload guidance.
 - [x] Integrate the owner's supplied Cloudinary videos in FB1 → FB2 → FB3 order. All three decoded and played on Home, Enrol and Experience at desktop/mobile widths; previous playback paused when the next video played. Neutral FB labels avoid unconfirmed student attribution; old portrait covers were removed rather than assigned to new clips. 132 tests passed and build OK. No content publication, deployment or payment activation.
 - [x] Apply legal-draft approval and verify public policy links without internal placeholders. All three policies are readable in the updated app; no deployment occurred and unresolved legal details were not invented.
-- [ ] Prepare isolated Razorpay Test Mode; the owner declined the connection card, so no payment integration or test webhook was added. Await a Test Mode connection and test page; never use the live webhook for testing.
+- [ ] Razorpay Test Mode (plan approved 29 December 2026; hosted test page + separate signed test webhook, no account connection needed).
+  - [x] Test-only checkout switch: offered only on preview hosts and only when the test page link and RAZORPAY_TEST_WEBHOOK_SECRET exist; TEST MODE label on the form; TEST-labelled receipt subject. Inactive now (no link, no secret). 139 tests pass.
+  - [ ] Waiting on owner: latest backup time + approval for the `is_test` marker on registrations and payment_reviews.
+  - [ ] After approval: migration, registration handler writes test rows on preview hosts only, live/test webhook stores scoped by marker, new /api/public/razorpay-test-webhook route, isolation tests.
+  - [ ] Owner steps: add preview address to Cloudflare Turnstile, create ₹3,800 Test Mode payment page (send link), create Test Mode webhook, enter its secret in the secure box.
+  - [ ] Run success / failure / cancel / duplicate / mismatch / refund checks together, then remove test rows.
 - [ ] Verify hosted live price at ₹3,800 after the owner updates it; live payments and deployment remain paused.
 
 Verification: 132 tests passed; latest build OK. Cloudinary playback is now browser-verified across all three public pages at desktop/mobile widths. The Cloudflare registration challenge returned HTTP 400 during local browser checks and was not solved; registration submission and real Razorpay Test Mode payments remain untested. Payment hold remains in place.

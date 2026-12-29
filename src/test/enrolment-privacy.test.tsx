@@ -4,7 +4,9 @@ import { EnrolmentForm } from "@/components/enrolment-form";
 import { LEGAL_PAGES } from "@/lib/legal";
 
 vi.mock("@tanstack/react-start", () => ({ useServerFn: () => vi.fn() }));
-vi.mock("@tanstack/react-query", () => ({ useMutation: () => ({ isPending: false, isError: false, mutate: vi.fn() }) }));
+vi.mock("@tanstack/react-query", () => ({ useMutation: () => ({ isPending: false, isError: false, mutate: vi.fn() }), useQuery: () => ({ data: checkoutMode }) }));
+vi.mock("@/lib/checkout.functions", () => ({ getCheckoutMode: vi.fn() }));
+let checkoutMode: { test: boolean } | undefined;
 vi.mock("@/lib/registration.functions", () => ({ createRegistration: vi.fn() }));
 vi.mock("@/components/plan-cards", () => ({ PlanCard: () => null }));
 vi.mock("@/components/turnstile-widget", () => ({ TurnstileWidget: () => null }));
@@ -12,7 +14,7 @@ vi.mock("@tanstack/react-router", () => ({
   Link: ({ to, children }: { to: string; children: React.ReactNode }) => <a href={to}>{children}</a>,
 }));
 const original = LEGAL_PAGES.privacy.status;
-afterEach(() => { cleanup(); LEGAL_PAGES.privacy.status = original; });
+afterEach(() => { cleanup(); checkoutMode = undefined; LEGAL_PAGES.privacy.status = original; });
 
 describe("registration privacy availability", () => {
   it("blocks unreadable-policy consent and removes broken links until approval", () => {
@@ -28,5 +30,16 @@ describe("registration privacy availability", () => {
     render(<EnrolmentForm />);
     expect(screen.getAllByRole("link", { name: "Privacy Policy" })).toHaveLength(2);
     expect(screen.getByRole("checkbox", { name: /I have read the Privacy Policy/ })).toBeEnabled();
+  });
+  it("keeps payment paused and unlabelled outside test mode", () => {
+    render(<EnrolmentForm />);
+    expect(screen.queryByText(/TEST MODE/)).not.toBeInTheDocument();
+    expect(screen.getByText(/Payment is temporarily unavailable/)).toBeInTheDocument();
+  });
+  it("labels test checkout clearly when the host offers it", () => {
+    checkoutMode = { test: true };
+    render(<EnrolmentForm />);
+    expect(screen.getByText(/TEST MODE — no real money/)).toBeInTheDocument();
+    expect(screen.queryByText(/Payment is temporarily unavailable/)).not.toBeInTheDocument();
   });
 });

@@ -77,7 +77,8 @@ const PaymentConfirmation = ({
 
 export const template = {
   component: PaymentConfirmation,
-  subject: "Thank you for registering — your Embeddly payment is confirmed",
+  // Razorpay Test Mode receipts are labelled so they are never mistaken for real ones.
+  subject: (data: Record<string, unknown>) => `${data["testMode"] === true ? "TEST — " : ""}Thank you for registering — your Embeddly payment is confirmed`,
   displayName: "Payment confirmation",
   previewData: {
     fullName: "Aarav",

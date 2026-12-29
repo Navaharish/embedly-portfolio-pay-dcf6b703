@@ -1,7 +1,7 @@
 import { LegalPolicyLink } from "@/components/legal-policy-link";
 import { useServerFn } from "@tanstack/react-start";
 import { useId, useState } from "react";
-import { useMutation } from "@tanstack/react-query";
+import { useMutation, useQuery } from "@tanstack/react-query";
 import { MapPin } from "lucide-react";
 import { PlanCard } from "@/components/plan-cards";
 import { TurnstileWidget } from "@/components/turnstile-widget";
@@ -11,6 +11,7 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { LOCATIONS, PLANS, checkoutReadyFor, inr, totalFor } from "@/lib/plans";
 import { createRegistration } from "@/lib/registration.functions";
+import { getCheckoutMode } from "@/lib/checkout.functions";
 import { registrationSchema } from "@/lib/registration";
 import { LEGAL_PAGES, GRIEVANCE_OFFICER } from "@/lib/legal";
 
@@ -38,7 +39,11 @@ export function EnrolmentForm({ compact = false }: { compact?: boolean }) {
   const privacyAvailable = LEGAL_PAGES.privacy.status === "approved";
   const valid = privacyAvailable && registrationSchema.safeParse(payload).success;
   const amount = totalFor("basic");
-  const checkoutReady = checkoutReadyFor(amount);
+  const loadCheckoutMode = useServerFn(getCheckoutMode);
+  // Browser-only lookup: test checkout exists only on preview addresses.
+  const checkoutMode = useQuery({ queryKey: ["checkout-mode"], queryFn: () => loadCheckoutMode(), staleTime: Infinity });
+  const testMode = checkoutMode.data?.test === true;
+  const checkoutReady = testMode || checkoutReadyFor(amount);
   const detailsDone = Object.values(form).every((v) => v.trim());
   const stepDone = [true, true, detailsDone, valid];
   const current = stepDone.findIndex((d) => !d);
@@ -153,6 +158,7 @@ export function EnrolmentForm({ compact = false }: { compact?: boolean }) {
                 Optional: I would like to hear about future Embeddly programs and offers.
               </label>
             </div>
+            {testMode && <p role="status" className="mt-6 rounded-lg border border-primary bg-accent p-3 text-sm font-semibold text-accent-foreground">TEST MODE — no real money. This opens the Razorpay test payment page.</p>}
             <div className="mt-6 flex flex-col items-stretch gap-3 sm:items-end">
               <TurnstileWidget key={turnstileRound} onToken={setTurnstileToken} />
               <Button type="button" className="w-full sm:w-auto" size="lg" disabled={!valid || payment.isPending || !checkoutReady || !turnstileToken} onClick={() => { if (turnstileToken) payment.mutate({ data: { ...payload, turnstileToken } }); }}>{payment.isPending ? "Saving…" : "Continue to Payment"}</Button>
