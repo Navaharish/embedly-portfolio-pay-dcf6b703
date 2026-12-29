@@ -138,3 +138,10 @@ Verification: 98 regression tests pass; platform build OK. Desktop (1280×1800) 
 - [x] Apply the exact approved two-table migration; no business rows or existing access policies changed.
 - [x] Verify live content grants/policies: 11 read-only checks pass; all nine existing policy fingerprints and registration/payment fingerprints match; both content tables are empty; 100 regression tests pass; platform build OK; independent review clean.
 - [ ] Admin dashboard and real admin login await account creation; no publication or payment activation authorised.
+
+## Admin content page — 29 December 2026
+- [x] Admin role granted to admin@squaroots.com; private sign-in at /auth and content editor at /admin (owner confirmed embeddly.in/admin, content only; student records stay backend-only).
+- [x] Edit Home text, Home carousel, photo gallery (order, captions, cropping, position, padding) and student videos; save draft, preview, publish, discard.
+- [x] Uploads go to private storage through a one-time slot issued only to the verified admin; public pages read published content only and fall back to the code content.
+- [x] Checked signed in as the admin: upload, save draft, draft not visible publicly, reload, discard, sign out. 117 tests pass. Publish was not pressed against the live content.
+- [ ] Not built yet from the brief: Cloudinary video delivery (needs the owner's Cloudinary account), editing of other pages' text, password reset page for the admin.

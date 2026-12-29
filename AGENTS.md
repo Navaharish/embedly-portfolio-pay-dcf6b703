@@ -21,3 +21,5 @@
 - Keep cohort descriptions and media assignments in a typed client-safe module and journey interactions in reusable components; this lets future cohorts reuse the presentation without changing business workflows.
 
 - Keep editable content drafts separate from public publications; require the verified designated admin email and database admin role for content writes so public reads cannot expose drafts.
+
+- Read editable content through the shared site-content provider fed by the root loader, with the code content as fallback; serve admin uploads from private storage through the public media route, with upload slots issued only by the admin-verified server function. This keeps drafts private and the site working when no content is published.
