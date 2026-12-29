@@ -3,16 +3,24 @@ import { Link } from '@tanstack/react-router';
 import { ArrowDown, ArrowUpRight, ChevronLeft, ChevronRight, Plus, Minus, Play } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Dialog, DialogContent, DialogTitle, DialogDescription } from '@/components/ui/dialog';
-import { cohortStages, cohortGroup, cohortAllPhotos, cohortVideos, readingProgress, galleryIndex, type CohortPhoto } from '@/lib/cohort';
+import { cohortStages, cohortGroup, readingProgress, galleryIndex, type CohortPhoto } from '@/lib/cohort';
+import { useSiteContent } from '@/components/site-content-context';
+
+/** A photo with the optional framing the administrator can set. */
+export type GalleryPhoto = CohortPhoto & { fit?: 'contain' | 'cover' | undefined; x?: number | undefined; y?: number | undefined; padding?: number | undefined };
+
+export function photoFrameStyle(photo: GalleryPhoto): CSSProperties {
+  return { objectFit: photo.fit ?? 'contain', objectPosition: `${photo.x ?? 50}% ${photo.y ?? 50}%`, padding: `${photo.padding ?? 0}px` };
+}
 import { MediaCarousel } from '@/components/media-carousel';
 
-export function PhotoGallery({ photos, label, priority = false, autoPlay = false, slideClassName = "sm:basis-1/2 lg:basis-1/3", imageClassName = "aspect-[4/3]" }: { photos: CohortPhoto[]; label: string; priority?: boolean; autoPlay?: boolean; slideClassName?: string; imageClassName?: string }) {
+export function PhotoGallery({ photos, label, priority = false, autoPlay = false, slideClassName = "sm:basis-1/2 lg:basis-1/3", imageClassName = "aspect-[4/3]" }: { photos: GalleryPhoto[]; label: string; priority?: boolean; autoPlay?: boolean; slideClassName?: string; imageClassName?: string }) {
   const [selected, setSelected] = useState<number | null>(null);
   const triggers = useRef<(HTMLButtonElement | null)[]>([]);
   const restore = useRef(0);
   const photo = selected === null ? undefined : photos[selected];
   function move(direction: number) { setSelected(index => index === null ? null : galleryIndex(index, direction, photos.length)); }
-  const slides = photos.map((image, index) => <figure key={image.url} className="min-w-0">
+  const slides = photos.map((image, index) => <figure key={`${image.url}-${index}`} className="min-w-0">
     <button ref={element => { triggers.current[index] = element; }} className="photo-button focus-visible:ring-2 focus-visible:ring-primary" aria-label={`Open photo: ${image.caption}`} onClick={() => { restore.current = index; setSelected(index); }}>
       <img
         src={image.url}
@@ -21,7 +29,8 @@ export function PhotoGallery({ photos, label, priority = false, autoPlay = false
         height={image.height}
         loading={index === 0 && priority ? "eager" : "lazy"}
         fetchPriority={index === 0 && priority ? "high" : index === 0 ? "auto" : "low"}
-        className={`${imageClassName} w-full object-contain`}
+        className={`${imageClassName} w-full`}
+        style={photoFrameStyle(image)}
       />
     </button>
     <figcaption className="mt-3 flex justify-between gap-3 text-xs text-muted-foreground"><span>{image.caption}</span><span aria-hidden="true">↗</span></figcaption>
@@ -44,11 +53,13 @@ export function PhotoGallery({ photos, label, priority = false, autoPlay = false
 }
 
 export function CohortVoices() {
-  const slides = cohortVideos.map(video => <figure key={video.url} className="overflow-hidden rounded-xl border border-border bg-card">
-    <video controls playsInline preload="none" poster={video.poster} aria-label={`Student feedback ${video.student}`} className="aspect-[9/16] w-full bg-muted object-contain">
+  const { videos } = useSiteContent();
+  if (videos.length === 0) return null;
+  const slides = videos.map(video => <figure key={video.id} className="overflow-hidden rounded-xl border border-border bg-card">
+    <video controls playsInline preload="none" {...(video.poster ? { poster: video.poster } : {})} aria-label={video.title} className="aspect-[9/16] w-full bg-muted object-contain">
       <source src={video.url} type="video/mp4" />Your browser does not support this video.
     </video>
-    <figcaption className="flex items-center gap-2 border-t border-border px-4 py-4 text-sm"><Play className="size-3 text-primary" />Student feedback {video.student}</figcaption>
+    <figcaption className="flex items-center gap-2 border-t border-border px-4 py-4 text-sm"><Play className="size-3 text-primary" />{video.title}</figcaption>
   </figure>);
   return <section aria-labelledby="cohort-voices-title" className="mx-auto max-w-6xl px-5 py-16">
     <p className="eyebrow">Student feedback</p>
@@ -107,6 +118,7 @@ export function CohortTimelinePreview() {
 }
 
 export function CohortJourney() {
+  const { gallery, home } = useSiteContent();
   const [active, setActive] = useState('foundations');
   const [expanded, setExpanded] = useState<string[]>(['foundations']);
   const [progress, setProgress] = useState(0);
@@ -154,7 +166,7 @@ export function CohortJourney() {
         </article>;
       })}</div>
     </section>
-    <section aria-labelledby="journey-gallery-title" className="border-y border-border bg-card"><div className="mx-auto max-w-6xl px-5 py-12"><p className="eyebrow">Inside the workshop</p><h2 id="journey-gallery-title" className="mt-4 text-3xl md:text-5xl">Cohort 1 in pictures</h2><div className="mt-8"><PhotoGallery photos={cohortAllPhotos} label="Cohort 1 photo gallery" /></div></div></section>
+    <section aria-labelledby="journey-gallery-title" className="border-y border-border bg-card"><div className="mx-auto max-w-6xl px-5 py-12"><p className="eyebrow">Inside the workshop</p><h2 id="journey-gallery-title" className="mt-4 text-3xl md:text-5xl">{home.galleryTitle}</h2><div className="mt-8"><PhotoGallery photos={gallery} label="Cohort 1 photo gallery" /></div></div></section>
     <CohortVoices />
     <section className="engineering-grid border-t border-border"><div className="mx-auto max-w-6xl px-5 py-20"><p className="eyebrow">Make something real</p><h2 className="mt-6 max-w-4xl text-4xl leading-tight tracking-tight md:text-6xl">DON'T JUST LEARN ELECTRONICS.<br /><span className="text-primary">BUILD SOMETHING REAL.</span></h2><p className="mt-6 max-w-2xl leading-relaxed text-muted-foreground">From understanding your first electronic component to designing and fabricating your own PCB, experience the complete journey of building an electronic product.</p><Button asChild size="lg" className="mt-8"><Link to="/program">EXPLORE EMBEDDLY<ArrowUpRight className="size-4" /></Link></Button></div></section>
   </>;

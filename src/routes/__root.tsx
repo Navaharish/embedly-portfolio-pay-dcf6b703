@@ -4,6 +4,7 @@ import {
   Link,
   createRootRouteWithContext,
   useRouter,
+  useLocation,
   HeadContent,
   Scripts,
   type ErrorComponentProps,
@@ -18,6 +19,9 @@ import { ScrollNavigation } from "../components/scroll-navigation";
 import { WebsiteChatbot } from "../components/website-chatbot";
 import { SiteMotion, THEME_BOOT_SCRIPT } from "../components/site-motion";
 import { SingleVideoPlayback } from "../components/single-video-playback";
+import { SiteContentProvider } from "../components/site-content-context";
+import { getPublishedSiteContent } from "../lib/site-content.functions";
+import { Toaster } from "../components/ui/sonner";
 
 function NotFoundComponent() {
   return (
@@ -81,6 +85,15 @@ function ErrorComponent({ error, reset }: ErrorComponentProps) {
 
 export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()({
   staticData: { sitemap: false },
+  // Published content is optional: any failure keeps the content written in code.
+  loader: async () => {
+    try {
+      return { siteContent: await getPublishedSiteContent() };
+    } catch {
+      return { siteContent: null };
+    }
+  },
+  staleTime: 60_000,
   head: () => ({
     meta: [
       { charSet: "utf-8" },
@@ -136,18 +149,33 @@ function RootComponent() {
     });
   }, [router, queryClient]);
 
+  const { siteContent } = Route.useLoaderData();
+  // The private admin pages use their own plain layout without public navigation.
+  const isPrivatePage = useLocation({ select: (location) => location.pathname === "/auth" || location.pathname.startsWith("/admin") });
+
   return (
     <QueryClientProvider client={queryClient}>
-      {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
-      <SiteMotion />
-      <SingleVideoPlayback />
-      <Header />
-      <main>
-        <Outlet />
-      </main>
-      <Footer />
-      <ScrollNavigation />
-      <WebsiteChatbot />
+      <SiteContentProvider content={siteContent}>
+        <SiteMotion />
+        <SingleVideoPlayback />
+        {isPrivatePage ? (
+          <main>
+            {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
+            <Outlet />
+          </main>
+        ) : (
+          <>
+            <Header />
+            <main>
+              <Outlet />
+            </main>
+            <Footer />
+            <ScrollNavigation />
+            <WebsiteChatbot />
+          </>
+        )}
+        <Toaster />
+      </SiteContentProvider>
     </QueryClientProvider>
   );
 }
