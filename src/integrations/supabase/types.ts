@@ -141,6 +141,7 @@ export type Database = {
           currency: string
           event_type: string
           id: string
+          is_test: boolean
           payer_email: string | null
           razorpay_payment_id: string
           reason: string
@@ -156,6 +157,7 @@ export type Database = {
           currency: string
           event_type: string
           id?: string
+          is_test?: boolean
           payer_email?: string | null
           razorpay_payment_id: string
           reason: string
@@ -170,6 +172,7 @@ export type Database = {
           currency?: string
           event_type?: string
           id?: string
+          is_test?: boolean
           payer_email?: string | null
           razorpay_payment_id?: string
           reason?: string
@@ -330,6 +333,7 @@ export type Database = {
           full_name: string
           id: string
           interest: string | null
+          is_test: boolean
           kit_status: string | null
           location: string
           marketing_consent: boolean | null
@@ -362,6 +366,7 @@ export type Database = {
           full_name: string
           id?: string
           interest?: string | null
+          is_test?: boolean
           kit_status?: string | null
           location: string
           marketing_consent?: boolean | null
@@ -393,6 +398,7 @@ export type Database = {
           full_name?: string
           id?: string
           interest?: string | null
+          is_test?: boolean
           kit_status?: string | null
           location?: string
           marketing_consent?: boolean | null
