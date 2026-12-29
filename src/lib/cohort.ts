@@ -1,6 +1,3 @@
-import poster2 from '@/assets/cohort-feedback-2.jpg.asset.json';
-import poster3 from '@/assets/cohort-feedback-3.jpg.asset.json';
-import poster4 from '@/assets/cohort-feedback-4.jpg.asset.json';
 import basics from '@/assets/cohort-basics_of_electronics_1.jpeg.asset.json';
 import design1 from '@/assets/cohort-pcb_design_1.jpeg.asset.json';
 import design2 from '@/assets/cohort-pcb_design_2.jpeg.asset.json';
@@ -8,9 +5,6 @@ import fabrication from '@/assets/cohort-PCB_fabrication_2.jpeg.asset.json';
 import prototype from '@/assets/cohort-prototype_building_3.jpeg.asset.json';
 import group from '@/assets/cohort-validation_cerimony_1.jpeg.asset.json';
 import memories from '@/assets/cohort-WhatsApp_Image_2026-12-12_at_3.21.25_PM.jpeg.asset.json';
-import video2 from '@/assets/cohort-feedback_videos_2.mp4.asset.json';
-import video3 from '@/assets/cohort-feedback_videos_3.mp4.asset.json';
-import video4 from '@/assets/cohort-feedback_videos_4.mp4.asset.json';
 import pcbLayout from '@/assets/cohort-new-pcb_design_2.jpeg.asset.json';
 import pcbPreview from '@/assets/cohort-new-pcb_design_3.jpeg.asset.json';
 import pcbHandling from '@/assets/cohort-new-pcb_fabrication_3.jpeg.asset.json';
@@ -47,9 +41,9 @@ export const cohortStages: CohortStage[] = [
 export const cohortHeroPhotos: CohortPhoto[] = [...cohortNewPcbPhotos, design2Photo, fabricationPhoto, prototypePhoto, basicsPhoto, design1Photo, cohortGroup, ...cohortMemories];
 export const cohortAllPhotos: CohortPhoto[] = [cohortGroup, ...cohortStages.flatMap(stage => stage.photos), ...cohortMemories];
 export const cohortVideos = [
-  { ...video3, poster: poster3.url, student: 3 },
-  { ...video4, poster: poster4.url, student: 4 },
-  { ...video2, poster: poster2.url, student: 2 },
+  { id: 'feedback-fb1', title: 'Student feedback — FB1', url: 'https://res.cloudinary.com/hjzxpuhr/video/upload/v1798539952/fb1.mp4', poster: '' },
+  { id: 'feedback-fb2', title: 'Student feedback — FB2', url: 'https://res.cloudinary.com/hjzxpuhr/video/upload/v1798539938/FB2.mp4', poster: '' },
+  { id: 'feedback-fb3', title: 'Student feedback — FB3', url: 'https://res.cloudinary.com/hjzxpuhr/video/upload/v1798539954/fb3.mp4', poster: '' },
 ];
 
 export function readingProgress(top: number, height: number, viewport: number): number {

@@ -4,12 +4,12 @@
 
 - [x] Add and verify one saved admin speed for both Home photo carousels. Signed-in browser checks exercised save, reload, both preview rotations, pause, draft discard and mobile controls. Default remains 5.5 seconds; no content was published.
 - [x] Add Cloudinary video-address editing and provide official upload guidance.
-- [ ] Verify real Cloudinary delivery/playback after the owner supplies an intended public MP4 address.
+- [x] Integrate the owner's supplied Cloudinary videos in FB1 → FB2 → FB3 order. All three decoded and played on Home, Enrol and Experience at desktop/mobile widths; previous playback paused when the next video played. Neutral FB labels avoid unconfirmed student attribution; old portrait covers were removed rather than assigned to new clips. 132 tests passed and build OK. No content publication, deployment or payment activation.
 - [x] Apply legal-draft approval and verify public policy links without internal placeholders. All three policies are readable in the updated app; no deployment occurred and unresolved legal details were not invented.
 - [ ] Prepare isolated Razorpay Test Mode; the owner declined the connection card, so no payment integration or test webhook was added. Await a Test Mode connection and test page; never use the live webhook for testing.
 - [ ] Verify hosted live price at ₹3,800 after the owner updates it; live payments and deployment remain paused.
 
-Verification: 132 tests passed; latest build OK. Browser checks exercised desktop/mobile admin and Enrol, approved policies and retained payment hold. Temporary test draft removed; both content tables returned to zero rows. Cloudinary provider playback and real Razorpay Test Mode payments remain untested.
+Verification: 132 tests passed; latest build OK. Cloudinary playback is now browser-verified across all three public pages at desktop/mobile widths. The Cloudflare registration challenge returned HTTP 400 during local browser checks and was not solved; registration submission and real Razorpay Test Mode payments remain untested. Payment hold remains in place.
 
 ## Phase 1 — dependency safety (complete; residual email-parser advisories documented)
 

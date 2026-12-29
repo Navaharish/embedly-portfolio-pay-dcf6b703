@@ -20,7 +20,7 @@ describe("editable website content", () => {
     expect(siteContentSchema.safeParse(defaultSiteContent).success).toBe(true);
     expect(defaultSiteContent.heroSlides).toHaveLength(12);
     expect(defaultSiteContent.gallery).toHaveLength(12);
-    expect(defaultSiteContent.videos.map((video) => video.title)).toEqual(["Student feedback 3", "Student feedback 4", "Student feedback 2"]);
+    expect(defaultSiteContent.videos.map((video) => video.title)).toEqual(["Student feedback — FB1", "Student feedback — FB2", "Student feedback — FB3"]);
   });
 
   it("accepts only secure or same-site media addresses", () => {

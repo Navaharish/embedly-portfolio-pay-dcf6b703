@@ -9,10 +9,14 @@ describe('cohort journey', () => {
     expect(new Set(photos.map(photo => photo.url)).size).toBe(12);
     expect(cohortStages.find(stage => stage.id === 'ideation')?.photos).toEqual([]);
   });
-  it('shows student feedback 3, 4 and 2 in the requested order', () => {
-    expect(cohortVideos.map(video => video.student)).toEqual([3, 4, 2]);
+  it('shows the supplied Cloudinary feedback in FB1, FB2, FB3 order', () => {
+    expect(cohortVideos.map(video => video.url)).toEqual([
+      'https://res.cloudinary.com/hjzxpuhr/video/upload/v1798539952/fb1.mp4',
+      'https://res.cloudinary.com/hjzxpuhr/video/upload/v1798539938/FB2.mp4',
+      'https://res.cloudinary.com/hjzxpuhr/video/upload/v1798539954/fb3.mp4',
+    ]);
     expect(cohortVideos).toHaveLength(3);
-    expect(cohortVideos.every(video => !video.url.includes('feedback_videos_1'))).toBe(true);
+    expect(cohortVideos.every(video => video.poster === '')).toBe(true);
   });
   it('includes all twelve supplied photos, including the feedback board, in the Home carousel', () => {
     expect(cohortHeroPhotos).toHaveLength(12);

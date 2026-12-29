@@ -92,10 +92,10 @@ export const defaultSiteContent: SiteContent = {
   heroSlides: cohortHeroPhotos.map((photo, index) => toSitePhoto(photo, `hero-${index + 1}`)),
   gallery: cohortAllPhotos.map((photo, index) => toSitePhoto(photo, `gallery-${index + 1}`)),
   videos: cohortVideos.map((video) => ({
-    id: `video-${video.student}`,
+    id: video.id,
     url: video.url,
     poster: video.poster,
-    title: `Student feedback ${video.student}`,
+    title: video.title,
   })),
 };
 
