@@ -6,6 +6,7 @@
 - One seconds-per-picture setting controls both Home photo carousels. It does not control student videos.
 - Use Cloudinary for video hosting.
 - The owner has not yet changed the hosted Razorpay page to ₹3,800. Keep live payments paused.
+- The owner approved public availability of the current Privacy, Terms and Refund drafts. This does not confirm missing legal details or authorize deployment or live-payment activation.
 - Preserve student records, existing prices, registration fields, security checks and backend-only management of registrations, complaints and refunds.
 
 ## 1. Shared photo-carousel speed
@@ -39,11 +40,14 @@ The shared carousel currently advances every 5.5 seconds. Home enables automatic
 - Ask the owner to complete the provider's interactive test checkout when automation cannot do so.
 - Report actual provider verification separately from local simulated regression tests.
 
-## 4. Live-payment preparation, not activation
+## 4. Approved legal pages and live-payment preparation, not activation
 
 - Guide the owner to update the existing hosted payment page to ₹3,800 with no promo code.
 - Verify the displayed checkout amount rather than assuming an update succeeded.
-- Privacy, Terms and Refund publication approval is still awaiting the owner's answer. Do not approve or publish them automatically.
+- Apply the owner's approval to all three legal pages, enabling public access, footer/form links and sitemap discovery in the updated app.
+- The drafts contain internal Pending placeholders for retention, legal terms and dates. Remove internal review placeholders from public output without inventing missing terms. Preserve confirmed wording and contact instructions; use the already-confirmed first week of February 2027 rather than an invented exact date.
+- Update the privacy notice version consistently with the approved public wording, preserving historical consent evidence.
+- Clearly report that retention details, jurisdiction and other unresolved terms are not independently legally verified. Company approval is not a legal-compliance certification.
 - Before release, check readable legal links, consent, Turnstile hostname configuration, webhook delivery and receipt delivery.
 - Keep deployment and live-payment activation behind separate explicit approval.
 
@@ -64,9 +68,8 @@ The shared carousel currently advances every 5.5 seconds. Home enables automatic
 
 ## Waiting on the owner
 
-- Answer to the existing legal-page approval question.
 - Cloudinary account setup and the intended video delivery address.
 - Razorpay Test Mode page/webhook configuration and any securely supplied secret.
 - Hosted live page price update and later explicit release approval.
 
-The plan is a draft until the outstanding legal-page answer is received and it is presented for approval.
+No app changes, external uploads, payment requests or deployment will occur until the plan is approved.
