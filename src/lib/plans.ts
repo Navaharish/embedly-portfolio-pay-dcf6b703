@@ -34,14 +34,14 @@ export const LOCATIONS = {
 } as const;
 
 export const PAYMENT_LINKS = {
-  basic_without_kit: "https://rzp.io/rzp/embeddlytrainingfee",
+  basic_without_kit: "https://rzp.io/rzp/vfMPGDlQ",
   basic_with_kit: "https://pages.razorpay.com/withKit",
   classic_without_kit: "https://rzp.io/rzp/yBshSZE",
   classic_with_kit: "https://rzp.io/rzp/2DlV17E",
 } as const;
 
-// Historical verified amount only; do not enable checkout without separate approval.
-export const CHECKOUT_VERIFIED_AMOUNT_INR = 2900;
+// Hosted page verified at ₹3,800 on 30 December 2026; activation still needs separate approval.
+export const CHECKOUT_VERIFIED_AMOUNT_INR = 3800;
 export const PAYMENTS_ENABLED = false;
 
 export function totalFor(_plan: PlanId = "basic") {

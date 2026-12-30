@@ -24,7 +24,7 @@ describe("single workshop plan", () => {
   it("rejects Classic submissions", () => expect(registrationSchema.safeParse({ ...valid, plan: "classic" }).success).toBe(false));
   it("rejects Chennai submissions", () => expect(registrationSchema.safeParse({ ...valid, location: "chennai" }).success).toBe(false));
   it("rejects kit purchases", () => expect(registrationSchema.safeParse({ ...valid, withKit: true }).success).toBe(false));
-  it("retains the existing Basic Razorpay URL", () => expect(paymentLinkFor()).toBe("https://rzp.io/rzp/embeddlytrainingfee"));
+  it("uses the owner’s new Live Mode ₹3,800 Razorpay URL", () => expect(paymentLinkFor()).toBe("https://rzp.io/rzp/vfMPGDlQ"));
   it("keeps all totals paused until separate payment approval", () => {
     for (const amount of [3800, 4000, 3600, 2900]) {
       expect(checkoutReadyFor(amount)).toBe(false);

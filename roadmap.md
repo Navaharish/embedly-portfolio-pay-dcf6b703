@@ -1,5 +1,10 @@
 # Security remediation tracker
 
+## Home updates — 30 December 2026
+- [x] Remove Who we are on Home only; replace its four-stage presentation with syllabus cards, bullet outcomes and one relevant supplied photo per topic.
+- [x] Verified both photo carousels automatically advance and pause at 1280px and 390px; all four single syllabus photos load, Who we are is absent, no horizontal overflow, payment disabled. 139 regression tests passed; build OK.
+- [x] Save owner’s new Live Mode link https://rzp.io/rzp/vfMPGDlQ; hosted page confirms INR 380000 paise and is_test_mode false. Keep payments paused; no transaction or deployment.
+
 ## Current approved work — 29 December 2026
 
 - [x] Add and verify one saved admin speed for both Home photo carousels. Signed-in browser checks exercised save, reload, both preview rotations, pause, draft discard and mobile controls. Default remains 5.5 seconds; no content was published.

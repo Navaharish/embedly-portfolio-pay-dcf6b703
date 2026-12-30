@@ -33,3 +33,32 @@ export function LearningOutcomes() {
     </div>
   </section>;
 }
+
+/** Home presents every syllabus topic at once, with one relevant workshop photo. */
+export function HomeSyllabus() {
+  const planningPhoto = cohortStages.find(stage => stage.id === "pcb")?.photos.find(photo => photo.caption === "Planning the circuit.");
+  return <section aria-labelledby="home-syllabus-title" className="border-y border-border bg-muted/40">
+    <div className="mx-auto max-w-6xl px-5 py-12 md:py-16">
+      <p className="eyebrow">Workshop syllabus</p>
+      <h2 id="home-syllabus-title" className="mt-4 text-3xl md:text-5xl">What you will learn and build.</h2>
+      <p className="mt-5 max-w-2xl text-muted-foreground">Four practical topics, from your first circuit to a working prototype and a fabricated PCB. Photos show work from Cohort 1.</p>
+      <div className="mt-8 grid gap-6 md:grid-cols-2">
+        {cohortStages.map(stage => {
+          const photo = stage.photos[0] ?? planningPhoto;
+          return <article key={stage.id} aria-labelledby={`syllabus-${stage.id}`} className="overflow-hidden rounded-xl border border-border bg-card">
+            {photo && <div className="border-b border-border bg-muted/40 p-4"><PhotoGallery photos={[photo]} label={`${stage.title} workshop photo`} imageClassName="aspect-[4/3] max-h-64" /></div>}
+            <div className="p-5 md:p-6">
+              <p className="text-xs font-semibold uppercase tracking-widest text-primary">Topic {stage.number}</p>
+              <h3 id={`syllabus-${stage.id}`} className="mt-3 text-xl md:text-2xl">{stage.title}</h3>
+              <ul className="mt-4 list-disc space-y-2 pl-5 text-sm leading-relaxed text-muted-foreground">
+                {stage.activities.map(activity => <li key={activity}>{activity}</li>)}
+              </ul>
+              <div className="mt-5 border-t border-border pt-4"><p className="font-semibold">What you get</p><ul className="mt-2 list-disc pl-5 text-sm leading-relaxed text-muted-foreground"><li>{stage.outcome}</li></ul></div>
+            </div>
+          </article>;
+        })}
+      </div>
+      <div className="mt-6 rounded-lg border border-primary/30 bg-card p-5"><h3 className="font-semibold">An internship certificate</h3><ul className="mt-2 list-disc pl-5 text-sm text-muted-foreground"><li>Guaranteed for everyone who completes the workshop.</li></ul></div>
+    </div>
+  </section>;
+}
