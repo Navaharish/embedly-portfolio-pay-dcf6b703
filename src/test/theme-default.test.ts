@@ -8,10 +8,10 @@ afterEach(() => {
 });
 
 describe("default website theme", () => {
-  it("starts in dark mode when no preference is saved", () => {
+  it("starts in light mode when no preference is saved", () => {
     localStorage.removeItem(THEME_STORAGE_KEY);
     new Function(THEME_BOOT_SCRIPT)();
-    expect(document.documentElement.classList.contains("dark")).toBe(true);
+    expect(document.documentElement.classList.contains("dark")).toBe(false);
   });
 
   it("respects an explicitly saved light choice", () => {
@@ -21,9 +21,16 @@ describe("default website theme", () => {
     expect(document.documentElement.classList.contains("dark")).toBe(false);
   });
 
-  it("keeps dark mode when storage is unavailable", () => {
-    vi.spyOn(Storage.prototype, "getItem").mockImplementation(() => { throw new Error("Storage unavailable"); });
+  it("respects an explicitly saved dark choice", () => {
+    localStorage.setItem(THEME_STORAGE_KEY, "dark");
     new Function(THEME_BOOT_SCRIPT)();
     expect(document.documentElement.classList.contains("dark")).toBe(true);
+  });
+
+  it("keeps light mode when storage is unavailable", () => {
+    document.documentElement.classList.add("dark");
+    vi.spyOn(Storage.prototype, "getItem").mockImplementation(() => { throw new Error("Storage unavailable"); });
+    new Function(THEME_BOOT_SCRIPT)();
+    expect(document.documentElement.classList.contains("dark")).toBe(false);
   });
 });

@@ -4,8 +4,8 @@ import { Button } from "@/components/ui/button";
 
 export const THEME_STORAGE_KEY = "embeddly-theme";
 
-/** Runs before first paint; dark is the default unless light was explicitly chosen. */
-export const THEME_BOOT_SCRIPT = `try{document.documentElement.classList.toggle("dark",localStorage.getItem("${THEME_STORAGE_KEY}")!=="light")}catch(e){document.documentElement.classList.add("dark")}`;
+/** Runs before first paint; light is the default unless dark was explicitly chosen. */
+export const THEME_BOOT_SCRIPT = `try{document.documentElement.classList.toggle("dark",localStorage.getItem("${THEME_STORAGE_KEY}")==="dark")}catch(e){document.documentElement.classList.remove("dark")}`;
 
 export function ThemeToggle() {
   const toggle = () => {
@@ -24,16 +24,7 @@ export function ThemeToggle() {
   );
 }
 
-const PULSES = [
-  { axis: "x", line: 2, delay: 0, duration: 9 },
-  { axis: "x", line: 6, delay: 3.5, duration: 12 },
-  { axis: "x", line: 10, delay: 6, duration: 10 },
-  { axis: "y", line: 4, delay: 1.5, duration: 11 },
-  { axis: "y", line: 11, delay: 5, duration: 13 },
-  { axis: "y", line: 17, delay: 8, duration: 10 },
-] as const;
-
-/** Animated circuit backdrop, pointer glow and scroll reveal for every page. */
+/** Calm blue backdrop, pointer glow and scroll reveal for every page. */
 export function SiteMotion() {
   const backdrop = useRef<HTMLDivElement>(null);
 
@@ -100,13 +91,6 @@ export function SiteMotion() {
       <div className="site-backdrop-orb site-backdrop-orb-a" />
       <div className="site-backdrop-orb site-backdrop-orb-b" />
       <div className="site-backdrop-glow" />
-      {PULSES.map((p) => (
-        <span
-          key={`${p.axis}${p.line}`}
-          className={`site-backdrop-pulse site-backdrop-pulse-${p.axis}`}
-          style={{ ["--line" as string]: p.line, animationDelay: `${p.delay}s`, animationDuration: `${p.duration}s` }}
-        />
-      ))}
     </div>
   );
 }

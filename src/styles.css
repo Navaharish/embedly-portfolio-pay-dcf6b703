@@ -110,6 +110,7 @@
   --hero-overlay: oklch(0.985 0.006 110 / 80%);
   --hero-foreground: var(--foreground);
   --hero-muted: var(--muted-foreground);
+  --backdrop-blue: oklch(0.55 0.19 265);
 }
 
 .dark {
@@ -294,27 +295,22 @@
 ::selection { background: var(--primary); color: var(--primary-foreground); }
 @media (max-width: 640px) { .journey-stage { padding-left: 3.5rem; } .stage-number { width: 38px; height: 38px; } .journey-stage::before { left: 18px; } .home-timeline::before, .home-timeline::after { left: 18px; } .home-timeline-stage { grid-template-columns: 38px minmax(0, 1fr); gap: .8rem; } .home-timeline-number { width: 38px; height: 38px; } }
 
-/* Site-wide motion: drifting circuit backdrop, signal pulses, pointer glow, scroll reveal. */
+/* Site-wide motion: static circuit grid, soft blue ambience and scroll reveal. */
 html { color-scheme: light; }
 html.dark { color-scheme: dark; }
 body { transition: background-color 300ms ease, color 300ms ease; }
 .site-backdrop { position: fixed; inset: 0; z-index: -1; overflow: hidden; pointer-events: none; --px: 70vw; --py: 20vh; }
-.site-backdrop-grid { position: absolute; inset: -64px; background-image: linear-gradient(to right, color-mix(in oklab, var(--border) 45%, transparent) 1px, transparent 1px), linear-gradient(to bottom, color-mix(in oklab, var(--border) 45%, transparent) 1px, transparent 1px); background-size: 64px 64px; animation: grid-drift 28s linear infinite; }
-.site-backdrop-glow { position: absolute; inset: 0; background: radial-gradient(420px circle at var(--px) var(--py), color-mix(in oklab, var(--secondary) 16%, transparent), transparent 70%); }
-.site-backdrop-orb { position: absolute; width: 46vmax; height: 46vmax; border-radius: 50%; filter: blur(90px); opacity: .5; }
-.site-backdrop-orb-a { top: -18vmax; right: -12vmax; background: color-mix(in oklab, var(--accent) 80%, transparent); animation: orb-float 22s ease-in-out infinite alternate; }
-.site-backdrop-orb-b { bottom: -22vmax; left: -14vmax; background: color-mix(in oklab, var(--primary) 14%, transparent); animation: orb-float 28s ease-in-out infinite alternate-reverse; }
-.site-backdrop-pulse { position: absolute; opacity: 0; animation-timing-function: linear; animation-iteration-count: infinite; }
-.site-backdrop-pulse-x { top: calc(var(--line) * 64px); left: 0; width: 140px; height: 2px; background: linear-gradient(to right, transparent, var(--secondary)); animation-name: pulse-x; }
-.site-backdrop-pulse-y { left: calc(var(--line) * 64px); top: 0; width: 2px; height: 140px; background: linear-gradient(to bottom, transparent, var(--secondary)); animation-name: pulse-y; }
-.engineering-grid { animation: grid-drift 28s linear infinite; }
+.site-backdrop-grid { position: absolute; inset: -64px; background-image: linear-gradient(to right, color-mix(in oklab, var(--border) 28%, transparent) 1px, transparent 1px), linear-gradient(to bottom, color-mix(in oklab, var(--border) 28%, transparent) 1px, transparent 1px); background-size: 64px 64px; }
+.site-backdrop-glow { position: absolute; inset: 0; background: radial-gradient(420px circle at var(--px) var(--py), color-mix(in oklab, var(--backdrop-blue) 8%, transparent), transparent 70%); }
+.site-backdrop-orb { position: absolute; width: 46vmax; height: 46vmax; border-radius: 50%; filter: blur(90px); opacity: .35; }
+.site-backdrop-orb-a { top: -18vmax; right: -12vmax; background: color-mix(in oklab, var(--backdrop-blue) 24%, transparent); animation: orb-float 45s ease-in-out infinite alternate; }
+.site-backdrop-orb-b { bottom: -22vmax; left: -14vmax; background: color-mix(in oklab, var(--backdrop-blue) 16%, transparent); animation: orb-float 55s ease-in-out infinite alternate-reverse; }
+@media (max-width: 640px) { .site-backdrop-orb { animation: none; } }
 .eyebrow::before { animation: node-blink 2.4s ease-in-out infinite; }
 .float-slow { animation: float-slow 7s ease-in-out infinite; }
 main .rounded-lg.border.bg-card:not(:has(input, textarea)) { transition: transform 250ms ease, box-shadow 250ms ease, border-color 250ms ease; }
 main .rounded-lg.border.bg-card:not(:has(input, textarea)):hover { transform: translateY(-4px); box-shadow: 0 18px 36px -22px color-mix(in oklab, var(--primary) 55%, transparent); }
 @keyframes grid-drift { to { background-position: 64px 64px; } }
-@keyframes orb-float { to { transform: translate3d(6vmax, 5vmax, 0) scale(1.12); } }
-@keyframes pulse-x { 0% { transform: translateX(-160px); opacity: 0; } 8%, 85% { opacity: .9; } 100% { transform: translateX(100vw); opacity: 0; } }
-@keyframes pulse-y { 0% { transform: translateY(-160px); opacity: 0; } 8%, 85% { opacity: .9; } 100% { transform: translateY(100vh); opacity: 0; } }
+@keyframes orb-float { to { transform: translate3d(2vmax, 1vmax, 0) scale(1.03); } }
 @keyframes node-blink { 50% { opacity: .35; transform: scale(.7); } }
 @keyframes float-slow { 50% { transform: translateY(-10px); } }
