@@ -14,7 +14,7 @@ export function photoFrameStyle(photo: GalleryPhoto): CSSProperties {
 }
 import { MediaCarousel } from '@/components/media-carousel';
 
-export function PhotoGallery({ photos, label, priority = false, autoPlay = false, secondsPerPicture = 5.5, slideClassName = "sm:basis-1/2 lg:basis-1/3", imageClassName = "aspect-[4/3]" }: { photos: GalleryPhoto[]; label: string; priority?: boolean; autoPlay?: boolean; secondsPerPicture?: number; slideClassName?: string; imageClassName?: string }) {
+export function PhotoGallery({ photos, label, priority = false, autoPlay = true, secondsPerPicture = 5.5, slideClassName = "sm:basis-1/2 lg:basis-1/3", imageClassName = "aspect-[4/3]" }: { photos: GalleryPhoto[]; label: string; priority?: boolean; autoPlay?: boolean; secondsPerPicture?: number; slideClassName?: string; imageClassName?: string }) {
   const [selected, setSelected] = useState<number | null>(null);
   const triggers = useRef<(HTMLButtonElement | null)[]>([]);
   const restore = useRef(0);
@@ -65,7 +65,7 @@ export function CohortVoices() {
     <p className="eyebrow">Student feedback</p>
     <h2 id="cohort-voices-title" className="mt-5 text-3xl md:text-5xl">Voices of Cohort 1</h2>
     <p className="mt-5 max-w-xl text-muted-foreground">Hear the experience directly from the students who took part.</p>
-    <div className="mt-10"><MediaCarousel label="Student feedback videos" slides={slides} slideClassName="sm:basis-1/2 lg:basis-1/3" /></div>
+    <div className="mt-10"><MediaCarousel label="Student feedback videos" slides={slides} slideClassName="sm:basis-1/2" /></div>
     <div className="mt-8"><Button asChild><Link to="/enrol" hash="enrol-registration">Enrol Now <ArrowUpRight /></Link></Button></div>
   </section>;
 }

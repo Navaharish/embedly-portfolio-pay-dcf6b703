@@ -38,27 +38,22 @@ export function LearningOutcomes() {
 export function HomeSyllabus() {
   const planningPhoto = cohortStages.find(stage => stage.id === "pcb")?.photos.find(photo => photo.caption === "Planning the circuit.");
   return <section aria-labelledby="home-syllabus-title" className="border-y border-border bg-muted/40">
-    <div className="mx-auto max-w-6xl px-5 py-12 md:py-16">
+    <div className="mx-auto max-w-6xl px-5 py-8 md:py-10">
       <p className="eyebrow">Workshop syllabus</p>
-      <h2 id="home-syllabus-title" className="mt-4 text-3xl md:text-5xl">What you will learn and build.</h2>
-      <p className="mt-5 max-w-2xl text-muted-foreground">Four practical topics, from your first circuit to a working prototype and a fabricated PCB. Photos show work from Cohort 1.</p>
-      <div className="mt-8 grid gap-6 md:grid-cols-2">
+      <h2 id="home-syllabus-title" className="mt-3 text-2xl md:text-3xl">What you will learn.</h2>
+      <div className="mt-5 grid gap-3 sm:grid-cols-2">
         {cohortStages.map(stage => {
           const photo = stage.photos[0] ?? planningPhoto;
-          return <article key={stage.id} aria-labelledby={`syllabus-${stage.id}`} className="overflow-hidden rounded-xl border border-border bg-card">
-            {photo && <div className="border-b border-border bg-muted/40 p-4"><PhotoGallery photos={[photo]} label={`${stage.title} workshop photo`} imageClassName="aspect-[4/3] max-h-64" /></div>}
-            <div className="p-5 md:p-6">
+          return <article key={stage.id} aria-labelledby={`syllabus-${stage.id}`} className="flex items-center gap-4 rounded-lg border border-border bg-card p-3">
+            {photo && <img src={photo.url} alt={photo.alt} width={photo.width} height={photo.height} loading="lazy" className="size-20 shrink-0 rounded-md bg-muted object-contain sm:size-24" />}
+            <div className="min-w-0">
               <p className="text-xs font-semibold uppercase tracking-widest text-primary">Topic {stage.number}</p>
-              <h3 id={`syllabus-${stage.id}`} className="mt-3 text-xl md:text-2xl">{stage.title}</h3>
-              <ul className="mt-4 list-disc space-y-2 pl-5 text-sm leading-relaxed text-muted-foreground">
-                {stage.activities.map(activity => <li key={activity}>{activity}</li>)}
-              </ul>
-              <div className="mt-5 border-t border-border pt-4"><p className="font-semibold">What you get</p><ul className="mt-2 list-disc pl-5 text-sm leading-relaxed text-muted-foreground"><li>{stage.outcome}</li></ul></div>
+              <h3 id={`syllabus-${stage.id}`} className="mt-2 text-base sm:text-lg">{stage.title}</h3>
             </div>
           </article>;
         })}
       </div>
-      <div className="mt-6 rounded-lg border border-primary/30 bg-card p-5"><h3 className="font-semibold">An internship certificate</h3><ul className="mt-2 list-disc pl-5 text-sm text-muted-foreground"><li>Guaranteed for everyone who completes the workshop.</li></ul></div>
+      <p className="mt-4 text-sm text-muted-foreground">Internship certificate guaranteed for workshop completers.</p>
     </div>
   </section>;
 }

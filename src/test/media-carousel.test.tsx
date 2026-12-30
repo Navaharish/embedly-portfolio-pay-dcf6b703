@@ -33,13 +33,21 @@ describe("photo rotation timing", () => {
     expect(api.scrollNext).toHaveBeenCalledTimes(1);
     act(() => { vi.advanceTimersByTime(1); });
     expect(api.scrollNext).toHaveBeenCalledTimes(2);
-    fireEvent.click(screen.getByRole("button", { name: "Pause rotation" }));
+    fireEvent.click(screen.getByRole("button", { name: "Next slide" }));
     view.rerender(<MediaCarousel {...props} secondsPerPicture={2} />);
     act(() => { vi.advanceTimersByTime(6000); });
     expect(api.scrollNext).toHaveBeenCalledTimes(2);
-    fireEvent.click(screen.getByRole("button", { name: "Play rotation" }));
+  });
+
+  it("starts without a play button and stops when video playback begins", () => {
+    vi.useFakeTimers();
+    render(<MediaCarousel label="Videos" slides={[<video key="video" aria-label="Feedback" />, "B"]} secondsPerPicture={2} />);
     act(() => { vi.advanceTimersByTime(2000); });
-    expect(api.scrollNext).toHaveBeenCalledTimes(3);
+    expect(api.scrollNext).toHaveBeenCalledTimes(1);
+    expect(screen.queryByRole("button", { name: "Play rotation" })).toBeNull();
+    fireEvent.play(screen.getByLabelText("Feedback"));
+    act(() => { vi.advanceTimersByTime(6000); });
+    expect(api.scrollNext).toHaveBeenCalledTimes(1);
   });
 
   it("does not start automatically when reduced motion is requested", () => {

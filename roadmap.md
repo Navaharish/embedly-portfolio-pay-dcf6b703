@@ -1,5 +1,11 @@
 # Security remediation tracker
 
+## Compact Home and automatic carousels — 30 December 2026
+- [x] Remove rotation buttons; start all carousels automatically with reduced-motion support, arrows to stop, and stop on video playback.
+- [x] Reduce Home syllabus to four compact headings and small supplied photos.
+- [x] Desktop/mobile browser checks verify automatic photo/video rotation, arrows stopping motion, reduced-motion manual navigation, compact syllabus images, no overflow and Home gallery removal. Learning Experience retains all 11 published gallery photos and rotates automatically. All 140 tests pass; build OK.
+- [x] Owner clarified removal of the whole “Cohort 1 in pictures” section from Home; keep the Learning Experience gallery and Home introduction carousel.
+
 ## Home updates — 30 December 2026
 - [x] Remove Who we are on Home only; replace its four-stage presentation with syllabus cards, bullet outcomes and one relevant supplied photo per topic.
 - [x] Verified both photo carousels automatically advance and pause at 1280px and 390px; all four single syllabus photos load, Who we are is absent, no horizontal overflow, payment disabled. 139 regression tests passed; build OK.

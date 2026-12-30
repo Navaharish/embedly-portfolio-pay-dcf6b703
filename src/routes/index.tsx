@@ -1,6 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { CohortVoices } from "@/components/cohort-journey";
-import { HomeGallery, HomeHero } from "@/components/home-sections";
+import { HomeHero } from "@/components/home-sections";
 import { EnrolmentForm } from "@/components/enrolment-form";
 import { Section } from "@/components/site";
 import { TrainerProfile } from "@/components/trainer-profile";
@@ -21,8 +21,6 @@ function Index() {
       <ProgramInformation />
 
       <HomeSyllabus />
-
-      <HomeGallery />
 
       <Section className="pt-0">
         <TrainerProfile />

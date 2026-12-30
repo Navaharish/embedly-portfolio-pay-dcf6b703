@@ -1,6 +1,4 @@
 import { useEffect, useState, type ReactNode } from "react";
-import { Pause, Play } from "lucide-react";
-import { Button } from "@/components/ui/button";
 import {
   Carousel,
   CarouselContent,
@@ -19,7 +17,7 @@ type MediaCarouselProps = {
 };
 
 /** Touch-friendly carousel with keyboard controls and an explicit motion stop. */
-export function MediaCarousel({ label, slides, slideClassName = "", autoPlay = false, secondsPerPicture = 5.5 }: MediaCarouselProps) {
+export function MediaCarousel({ label, slides, slideClassName = "", autoPlay = true, secondsPerPicture = 5.5 }: MediaCarouselProps) {
   const [api, setApi] = useState<CarouselApi>();
   const [current, setCurrent] = useState(0);
   const [playing, setPlaying] = useState(false);
@@ -56,6 +54,7 @@ export function MediaCarousel({ label, slides, slideClassName = "", autoPlay = f
   return (
     <div
       className="media-carousel"
+      onPlayCapture={() => setPlaying(false)}
       onPointerDown={(event) => {
         if (event.target instanceof Element && event.target.closest("button")) return;
         setPlaying(false);
@@ -78,12 +77,7 @@ export function MediaCarousel({ label, slides, slideClassName = "", autoPlay = f
               {current + 1} / {slides.length}
             </span>
             <div className="flex items-center gap-2">
-              {autoPlay && (
-                <Button type="button" variant="outline" size="sm" onClick={() => setPlaying((value) => !value)}>
-                  {playing ? <Pause /> : <Play />}
-                  {playing ? "Pause rotation" : "Play rotation"}
-                </Button>
-              )}
+              {autoPlay && <span className="text-xs text-muted-foreground">{playing ? "Use arrows to pause" : "Manual navigation"}</span>}
               <div className="flex items-center gap-2" onClickCapture={() => setPlaying(false)}>
                 <CarouselPrevious className="static size-10 translate-y-0" />
                 <CarouselNext className="static size-10 translate-y-0" />
