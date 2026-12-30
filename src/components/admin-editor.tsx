@@ -1,4 +1,4 @@
-import { useRef, useState, type ChangeEvent } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState, type ChangeEvent } from "react";
 import { ArrowDown, ArrowUp, ImagePlus, Trash2, Upload, Video } from "lucide-react";
 import { toast } from "sonner";
 import { CohortVoices, photoFrameStyle } from "@/components/cohort-journey";
@@ -16,10 +16,14 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@
 import { Slider } from "@/components/ui/slider";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Textarea } from "@/components/ui/textarea";
-import { firstContentError, moveItem, type SiteContent, type SitePhoto, type SiteVideo } from "@/lib/site-content";
+import {
+  contentMediaPaths, firstContentError, isPublishedMedia, mediaPathOf, moveItem, withMediaSources,
+  type SiteContent, type SitePhoto, type SiteVideo,
+} from "@/lib/site-content";
 
 export type UploadedMedia = { url: string; width: number; height: number };
 type UploadFn = (file: File, kind: "image" | "video") => Promise<UploadedMedia>;
+type MediaSource = (url: string) => string;
 
 type AdminEditorProps = {
   initial: SiteContent;
@@ -29,6 +33,8 @@ type AdminEditorProps = {
   /** Photos already on the website that the administrator may pick instead of uploading. */
   library: SitePhoto[];
   upload: UploadFn;
+  /** Private addresses for uploads that visitors cannot open because they are not published. */
+  previewMedia?: (paths: string[]) => Promise<Record<string, string>>;
   onSaveDraft: (content: SiteContent) => Promise<void>;
   onPublish: (content: SiteContent) => Promise<string>;
   onDiscardDraft: () => Promise<void>;
@@ -72,7 +78,7 @@ function OrderButtons({ name, index, length, onMove, onRemove }: { name: string;
   );
 }
 
-function PhotoListEditor({ title, description, photos, library, upload, onChange }: { title: string; description: string; photos: SitePhoto[]; library: SitePhoto[]; upload: UploadFn; onChange: (photos: SitePhoto[]) => void }) {
+function PhotoListEditor({ title, description, photos, library, upload, mediaSrc, onChange }: { title: string; description: string; photos: SitePhoto[]; library: SitePhoto[]; upload: UploadFn; mediaSrc: MediaSource; onChange: (photos: SitePhoto[]) => void }) {
   const [adding, setAdding] = useState(false);
   const [busy, setBusy] = useState(false);
   const usedUrls = new Set(photos.map((photo) => photo.url));
@@ -111,7 +117,7 @@ function PhotoListEditor({ title, description, photos, library, upload, onChange
             <li key={photo.id} className="grid grid-cols-1 gap-5 rounded-lg border border-border bg-card p-4 md:grid-cols-[14rem_minmax(0,1fr)]">
               <div>
                 <div className="aspect-[4/3] overflow-hidden rounded-md border border-border bg-muted">
-                  <img src={photo.url} alt={photo.alt} className="size-full" style={photoFrameStyle(photo)} />
+                  <img src={mediaSrc(photo.url)} alt={photo.alt} className="size-full" style={photoFrameStyle(photo)} />
                 </div>
                 <p className="mt-2 text-xs text-muted-foreground">Position {index + 1} of {photos.length}</p>
               </div>
@@ -189,7 +195,7 @@ function PhotoListEditor({ title, description, photos, library, upload, onChange
                     className="rounded-md border border-border bg-card p-2 text-left hover:border-primary focus-visible:ring-2 focus-visible:ring-primary"
                     onClick={() => { onChange([...photos, { ...photo, id: newId("photo") }]); setAdding(false); }}
                   >
-                    <img src={photo.url} alt={photo.alt} loading="lazy" className="aspect-[4/3] w-full object-contain" />
+                    <img src={mediaSrc(photo.url)} alt={photo.alt} loading="lazy" className="aspect-[4/3] w-full object-contain" />
                     <span className="mt-2 block text-xs text-muted-foreground">{photo.caption}</span>
                   </button>
                 ))}
@@ -202,7 +208,7 @@ function PhotoListEditor({ title, description, photos, library, upload, onChange
   );
 }
 
-function VideoListEditor({ videos, upload, onChange }: { videos: SiteVideo[]; upload: UploadFn; onChange: (videos: SiteVideo[]) => void }) {
+function VideoListEditor({ videos, upload, mediaSrc, onChange }: { videos: SiteVideo[]; upload: UploadFn; mediaSrc: MediaSource; onChange: (videos: SiteVideo[]) => void }) {
   const [busy, setBusy] = useState(false);
 
   function update(index: number, change: Partial<SiteVideo>) {
@@ -236,8 +242,8 @@ function VideoListEditor({ videos, upload, onChange }: { videos: SiteVideo[]; up
           const name = `video ${index + 1}`;
           return (
             <li key={video.id} className="grid grid-cols-[7rem_minmax(0,1fr)] gap-4 rounded-lg border border-border bg-card p-4">
-              <video controls playsInline preload="none" {...(video.poster ? { poster: video.poster } : {})} aria-label={video.title || name} className="aspect-[9/16] w-full rounded-md bg-muted object-contain">
-                <source src={video.url} type="video/mp4" />
+              <video controls playsInline preload="none" {...(video.poster ? { poster: mediaSrc(video.poster) } : {})} aria-label={video.title || name} className="aspect-[9/16] w-full rounded-md bg-muted object-contain">
+                <source src={mediaSrc(video.url)} type="video/mp4" />
               </video>
               <div className="min-w-0 space-y-3">
                 <div className="space-y-2">
@@ -269,13 +275,31 @@ function formatDate(value: string) {
 }
 
 /** Edits a private draft, previews it with the real website sections and publishes it. */
-export function AdminEditor({ initial, published, publishedAt, hasDraft, library, upload, onSaveDraft, onPublish, onDiscardDraft }: AdminEditorProps) {
+export function AdminEditor({ initial, published, publishedAt, hasDraft, library, upload, previewMedia, onSaveDraft, onPublish, onDiscardDraft }: AdminEditorProps) {
   const [content, setContent] = useState(initial);
   const [live, setLive] = useState(published);
   const [liveAt, setLiveAt] = useState(publishedAt);
   const [draftSaved, setDraftSaved] = useState(hasDraft);
   const [dirty, setDirty] = useState(false);
   const [working, setWorking] = useState(false);
+
+  // Unpublished uploads are private, so the editor shows them through short-lived private addresses.
+  const [privateUrls, setPrivateUrls] = useState<Record<string, string>>({});
+  const previewRef = useRef(previewMedia);
+  previewRef.current = previewMedia;
+  const unpublished = useMemo(() => contentMediaPaths(content).filter((path) => !isPublishedMedia(live, path)), [content, live]);
+  const missing = unpublished.filter((path) => !(path in privateUrls)).join("|");
+  useEffect(() => {
+    const load = previewRef.current;
+    if (!missing || !load) return;
+    let cancelled = false;
+    load(missing.split("|")).then((found) => { if (!cancelled) setPrivateUrls((known) => ({ ...known, ...found })); }).catch(() => {});
+    return () => { cancelled = true; };
+  }, [missing]);
+  const mediaSrc = useCallback((url: string) => {
+    const path = mediaPathOf(url);
+    return (path && privateUrls[path]) || url;
+  }, [privateUrls]);
 
   function change(next: SiteContent) {
     setContent(next);
@@ -410,21 +434,21 @@ export function AdminEditor({ initial, published, publishedAt, hasDraft, library
             <Input id="photo-carousel-seconds" type="number" min={2} max={30} step={0.5} value={Number.isNaN(content.photoCarouselSeconds) ? "" : content.photoCarouselSeconds} aria-describedby="photo-carousel-help" onChange={(event) => change({ ...content, photoCarouselSeconds: event.target.valueAsNumber })} />
             <p id="photo-carousel-help" className="text-sm text-muted-foreground">Controls every photo and feedback-video carousel. Default: 3 seconds. Higher numbers rotate more slowly. Choose 2–30 seconds in half-second steps. Save a draft and check Preview before publishing.</p>
           </div>
-          <PhotoListEditor title="Home carousel slides" description="The rotating pictures beside the Home headline, in this order." photos={content.heroSlides} library={library} upload={upload} onChange={(heroSlides) => change({ ...content, heroSlides })} />
+          <PhotoListEditor title="Home carousel slides" description="The rotating pictures beside the Home headline, in this order." photos={content.heroSlides} library={library} upload={upload} mediaSrc={mediaSrc} onChange={(heroSlides) => change({ ...content, heroSlides })} />
         </TabsContent>
 
         <TabsContent value="gallery" className="mt-6">
-          <PhotoListEditor title="Photo gallery" description="The gallery on the Cohort 1 journey page, in this order." photos={content.gallery} library={library} upload={upload} onChange={(gallery) => change({ ...content, gallery })} />
+          <PhotoListEditor title="Photo gallery" description="The gallery on the Cohort 1 journey page, in this order." photos={content.gallery} library={library} upload={upload} mediaSrc={mediaSrc} onChange={(gallery) => change({ ...content, gallery })} />
         </TabsContent>
 
         <TabsContent value="videos" className="mt-6">
-          <VideoListEditor videos={content.videos} upload={upload} onChange={(videos) => change({ ...content, videos })} />
+          <VideoListEditor videos={content.videos} upload={upload} mediaSrc={mediaSrc} onChange={(videos) => change({ ...content, videos })} />
         </TabsContent>
 
         <TabsContent value="preview" className="mt-6">
           <p className="mb-4 text-sm text-muted-foreground">This is how your current edits will look on Home. Only you can see it until you publish.</p>
           <div className="overflow-hidden rounded-lg border border-border">
-            <SiteContentProvider content={content}>
+            <SiteContentProvider content={withMediaSources(content, mediaSrc)}>
               <HomeHero />
               <HomeGallery />
               <CohortVoices />

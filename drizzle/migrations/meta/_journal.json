@@ -71,6 +71,13 @@
       "when": 1798542458186,
       "tag": "0009_add_razorpay_test_markers",
       "breakpoints": true
+    },
+    {
+      "idx": 10,
+      "version": "7",
+      "when": 1798607717294,
+      "tag": "0010_site_media_admin_storage_policies",
+      "breakpoints": true
     }
   ]
 }

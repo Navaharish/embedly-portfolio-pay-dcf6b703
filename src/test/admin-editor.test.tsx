@@ -74,4 +74,18 @@ describe("admin image lists", () => {
     const original = defaultSiteContent.heroSlides.map((photo) => photo.id);
     expect(saved).toEqual([original[1], original[0], ...original.slice(3)]);
   });
+
+  it("shows an unpublished upload through a private address but saves the website address", async () => {
+    const address = "/api/public/media/images/123e4567-e89b-42d3-a456-426614174000.jpg";
+    const first = defaultSiteContent.heroSlides[0]!;
+    const draft = { ...defaultSiteContent, heroSlides: [{ ...first, url: address, alt: "Draft only picture" }] };
+    const previewMedia = vi.fn(async (paths: string[]) => Object.fromEntries(paths.map((path) => [path, "https://private.example/signed.jpg"])));
+    const { onSaveDraft } = setup({ initial: draft, previewMedia });
+    await waitFor(() => expect(previewMedia).toHaveBeenCalledWith(["images/123e4567-e89b-42d3-a456-426614174000.jpg"]));
+    fireEvent.change(screen.getByLabelText("Headline"), { target: { value: "Build real hardware." } });
+    fireEvent.click(screen.getByRole("button", { name: "Save draft" }));
+    await waitFor(() => expect(onSaveDraft).toHaveBeenCalledTimes(1));
+    expect(onSaveDraft.mock.calls[0]?.[0].heroSlides[0]?.url).toBe(address);
+    expect(JSON.stringify(onSaveDraft.mock.calls[0]?.[0])).not.toContain("private.example");
+  });
 });

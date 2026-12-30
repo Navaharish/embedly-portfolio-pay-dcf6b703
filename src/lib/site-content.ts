@@ -20,6 +20,32 @@ export function isUploadMime(value: string): value is UploadMime {
   return Object.hasOwn(UPLOAD_TYPES, value);
 }
 
+/** A fresh, unguessable storage name for one upload; the database accepts only this shape. */
+export function newMediaPath(mime: UploadMime): string {
+  const type = UPLOAD_TYPES[mime];
+  return `${type.folder}/${crypto.randomUUID()}.${type.extension}`;
+}
+
+/** The storage name behind a website media address, or null for any other address. */
+export function mediaPathOf(url: string): string | null {
+  if (!url.startsWith(MEDIA_ROUTE_PREFIX)) return null;
+  const path = url.slice(MEDIA_ROUTE_PREFIX.length);
+  return MEDIA_PATH_PATTERN.test(path) ? path : null;
+}
+
+/** Visitors may open an uploaded file only while published content uses it as a whole address. */
+export function isPublishedMedia(published: unknown, path: string): boolean {
+  if (!MEDIA_PATH_PATTERN.test(path) || published === null || published === undefined) return false;
+  const wanted = `${MEDIA_ROUTE_PREFIX}${path}`;
+  const visit = (value: unknown): boolean => {
+    if (typeof value === "string") return value === wanted;
+    if (Array.isArray(value)) return value.some(visit);
+    if (typeof value === "object" && value !== null) return Object.values(value).some(visit);
+    return false;
+  };
+  return visit(published);
+}
+
 /** Only secure absolute addresses or same-site paths may be published. */
 export function isSafeMediaUrl(value: string): boolean {
   if (value.startsWith("https://")) {
@@ -124,4 +150,25 @@ export function moveItem<T>(items: readonly T[], index: number, direction: -1 | 
 /** Both the designated email and the database admin role are required. */
 export function isContentAdmin(email: string | null | undefined, hasAdminRole: boolean): boolean {
   return hasAdminRole && typeof email === "string" && email.trim().toLowerCase() === CONTENT_ADMIN_EMAIL;
+}
+
+/** Every uploaded file the content refers to, without repeats. */
+export function contentMediaPaths(content: SiteContent): string[] {
+  const urls = [
+    ...content.heroSlides.map((photo) => photo.url),
+    ...content.gallery.map((photo) => photo.url),
+    ...content.videos.flatMap((video) => [video.url, video.poster]),
+  ];
+  return [...new Set(urls.map(mediaPathOf).filter((path): path is string => path !== null))];
+}
+
+/** A display-only copy whose media addresses pass through `source`; never save the result. */
+export function withMediaSources(content: SiteContent, source: (url: string) => string): SiteContent {
+  const photo = (item: SitePhoto): SitePhoto => ({ ...item, url: source(item.url) });
+  return {
+    ...content,
+    heroSlides: content.heroSlides.map(photo),
+    gallery: content.gallery.map(photo),
+    videos: content.videos.map((video) => ({ ...video, url: source(video.url), poster: video.poster ? source(video.poster) : "" })),
+  };
 }

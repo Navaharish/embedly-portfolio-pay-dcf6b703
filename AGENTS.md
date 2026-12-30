@@ -22,4 +22,4 @@
 
 - Keep editable content drafts separate from public publications; require the verified designated admin email and database admin role for content writes so public reads cannot expose drafts.
 
-- Read editable content through the shared site-content provider fed by the root loader, with the code content as fallback; serve admin uploads from private storage through the public media route, with upload slots issued only by the admin-verified server function. This keeps drafts private and the site working when no content is published.
+- Read editable content through the shared site-content provider fed by the root loader, with the code content as fallback; keep admin uploads in private storage, written and previewed with the administrator's own session under storage policies that require the admin role and designated email, and let the public media route serve only files the published content references. This keeps drafts private, re-checks access on every upload and keeps the site working when no content is published.

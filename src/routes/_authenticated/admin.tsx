@@ -1,7 +1,6 @@
 import { useState } from "react";
 import { createFileRoute, useNavigate, useRouter, type ErrorComponentProps } from "@tanstack/react-router";
 import { useQueryClient } from "@tanstack/react-query";
-import { useServerFn } from "@tanstack/react-start";
 import { AdminEditor, type UploadedMedia } from "@/components/admin-editor";
 import { ThemeToggle } from "@/components/site-motion";
 import { Button } from "@/components/ui/button";
@@ -12,12 +11,13 @@ import {
   isContentAdmin,
   isUploadMime,
   MEDIA_BUCKET,
+  MEDIA_ROUTE_PREFIX,
+  newMediaPath,
   parseSiteContent,
   SITE_CONTENT_KEY,
   UPLOAD_TYPES,
   type SiteContent,
 } from "@/lib/site-content";
-import { createMediaUpload } from "@/lib/site-content.functions";
 
 async function loadAdminState(userId: string, email: string) {
   const role = await supabase.from("user_roles").select("role").eq("user_id", userId).eq("role", "admin").maybeSingle();
@@ -77,7 +77,6 @@ function AdminPage() {
   const { userEmail } = Route.useRouteContext();
   const navigate = useNavigate();
   const queryClient = useQueryClient();
-  const requestUpload = useServerFn(createMediaUpload);
   const [signingOut, setSigningOut] = useState(false);
 
   async function signOut() {
@@ -95,10 +94,18 @@ function AdminPage() {
     const type = UPLOAD_TYPES[file.type];
     if (file.size > type.maxBytes) throw new Error(`This file is larger than ${Math.round(type.maxBytes / 1024 / 1024)} MB.`);
     const size = kind === "image" ? await readImageSize(file) : { width: 0, height: 0 };
-    const slot = await requestUpload({ data: { contentType: file.type } });
-    const { error } = await supabase.storage.from(MEDIA_BUCKET).uploadToSignedUrl(slot.path, slot.token, file, { contentType: file.type });
+    // Uploaded as the signed-in administrator: the database checks the role on every upload.
+    const path = newMediaPath(file.type);
+    const { error } = await supabase.storage.from(MEDIA_BUCKET).upload(path, file, { contentType: file.type, upsert: false });
     if (error) throw new Error("The upload did not finish. Please try again.");
-    return { url: slot.url, ...size };
+    return { url: `${MEDIA_ROUTE_PREFIX}${path}`, ...size };
+  }
+
+  /** Short-lived private addresses so the administrator can see uploads that are not published yet. */
+  async function previewMedia(paths: string[]): Promise<Record<string, string>> {
+    const { data, error } = await supabase.storage.from(MEDIA_BUCKET).createSignedUrls(paths, 3600);
+    if (error || !data) return {};
+    return Object.fromEntries(data.flatMap((item) => (item.path && item.signedUrl && !item.error ? [[item.path, item.signedUrl]] : [])));
   }
 
   async function saveDraft(content: SiteContent) {
@@ -135,6 +142,7 @@ function AdminPage() {
       </header>
       {state.authorised ? (
         <AdminEditor
+          previewMedia={previewMedia}
           initial={state.draft ?? state.published ?? defaultSiteContent}
           published={state.published ?? defaultSiteContent}
           publishedAt={state.publishedAt}

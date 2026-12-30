@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import {
-  defaultSiteContent, firstContentError, isContentAdmin, isSafeMediaUrl, MEDIA_PATH_PATTERN, moveItem, parseSiteContent, siteContentSchema,
+  contentMediaPaths, defaultSiteContent, firstContentError, isPublishedMedia, mediaPathOf, newMediaPath, withMediaSources, isContentAdmin, isSafeMediaUrl, MEDIA_PATH_PATTERN, moveItem, parseSiteContent, siteContentSchema,
 } from "@/lib/site-content";
 
 describe("editable website content", () => {
@@ -65,5 +65,33 @@ describe("editable website content", () => {
     expect(MEDIA_PATH_PATTERN.test("videos/123e4567-e89b-42d3-a456-426614174000.mp4")).toBe(true);
     expect(MEDIA_PATH_PATTERN.test("../registrations.csv")).toBe(false);
     expect(MEDIA_PATH_PATTERN.test("images/../../secret.jpg")).toBe(false);
+  });
+
+  it("lets visitors open an uploaded file only while published content uses it", () => {
+    const used = "images/123e4567-e89b-42d3-a456-426614174000.jpg";
+    const draftOnly = "images/aaaaaaaa-e89b-42d3-a456-426614174000.jpg";
+    const published = { videos: [{ poster: `/api/public/media/${used}` }], note: `see /api/public/media/${draftOnly} later` };
+    expect(isPublishedMedia(published, used)).toBe(true);
+    expect(isPublishedMedia(published, draftOnly)).toBe(false);
+    expect(isPublishedMedia(null, used)).toBe(false);
+    expect(isPublishedMedia(published, "../registrations.csv")).toBe(false);
+  });
+
+  it("creates upload names the storage rule accepts and reads them back from addresses", () => {
+    const path = newMediaPath("video/mp4");
+    expect(MEDIA_PATH_PATTERN.test(path)).toBe(true);
+    expect(path.startsWith("videos/")).toBe(true);
+    expect(mediaPathOf(`/api/public/media/${path}`)).toBe(path);
+    expect(mediaPathOf("https://res.cloudinary.com/demo/video.mp4")).toBeNull();
+  });
+
+  it("swaps addresses for display without changing the content that is saved", () => {
+    const path = "images/123e4567-e89b-42d3-a456-426614174000.jpg";
+    const first = defaultSiteContent.heroSlides[0]!;
+    const content = { ...defaultSiteContent, heroSlides: [{ ...first, url: `/api/public/media/${path}` }] };
+    expect(contentMediaPaths(content)).toEqual([path]);
+    const shown = withMediaSources(content, (url) => (mediaPathOf(url) ? "https://private.example/signed" : url));
+    expect(shown.heroSlides[0]?.url).toBe("https://private.example/signed");
+    expect(content.heroSlides[0]?.url).toBe(`/api/public/media/${path}`);
   });
 });
