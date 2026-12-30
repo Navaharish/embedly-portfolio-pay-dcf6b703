@@ -4,8 +4,8 @@ import { Button } from "@/components/ui/button";
 
 export const THEME_STORAGE_KEY = "embeddly-theme";
 
-/** Runs before first paint so a saved dark choice never flashes light. */
-export const THEME_BOOT_SCRIPT = `try{if(localStorage.getItem("${THEME_STORAGE_KEY}")==="dark")document.documentElement.classList.add("dark")}catch(e){}`;
+/** Runs before first paint; dark is the default unless light was explicitly chosen. */
+export const THEME_BOOT_SCRIPT = `try{document.documentElement.classList.toggle("dark",localStorage.getItem("${THEME_STORAGE_KEY}")!=="light")}catch(e){document.documentElement.classList.add("dark")}`;
 
 export function ThemeToggle() {
   const toggle = () => {
