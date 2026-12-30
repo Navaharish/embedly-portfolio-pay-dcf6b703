@@ -41,7 +41,7 @@ export function answerFor(question: string): ChatAnswer {
 
   if (mentions("enrol", "enroll", "register", "registration", "payment", "pay", "razorpay")) {
     return {
-      text: "Review your Basic Plan and Salem venue, enter your details and review your total. Payment is temporarily on hold while the Razorpay fee is updated. Your registration is marked Paid only after Razorpay confirms the payment.",
+      text: "Review your Basic Plan and Salem venue, enter your details and review your total. Then continue to the secure Razorpay page to pay the fee. Your registration is marked Paid only after Razorpay confirms the payment.",
       action: { label: "Start enrolment", to: "/enrol" },
     };
   }

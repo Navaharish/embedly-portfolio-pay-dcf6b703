@@ -31,10 +31,10 @@ describe("registration privacy availability", () => {
     expect(screen.getAllByRole("link", { name: "Privacy Policy" })).toHaveLength(2);
     expect(screen.getByRole("checkbox", { name: /I have read the Privacy Policy/ })).toBeEnabled();
   });
-  it("keeps payment paused and unlabelled outside test mode", () => {
+  it("offers live payment without a test label or a pause notice", () => {
     render(<EnrolmentForm />);
     expect(screen.queryByText(/TEST MODE/)).not.toBeInTheDocument();
-    expect(screen.getByText(/Payment is temporarily unavailable/)).toBeInTheDocument();
+    expect(screen.queryByText(/Payment is temporarily unavailable/)).not.toBeInTheDocument();
   });
   it("labels test checkout clearly when the host offers it", () => {
     checkoutMode = { test: true };

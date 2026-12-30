@@ -1,5 +1,12 @@
 # Security remediation tracker
 
+## Live payments switched on — 30 December 2026
+- [x] Owner approved live payments; checkout opens only for the verified ₹3,800 total and sends students to https://rzp.io/rzp/vfMPGDlQ.
+- [ ] Owner: publish the site so embeddly.in gets the change.
+- [ ] Owner: add the webhook in Razorpay Live Mode (https://embeddly.in/api/public/razorpay-webhook, events payment.captured, payment_link.paid, refund.created, refund.processed) using the same secret saved earlier; without it paid students stay Pending and get no receipt.
+- [ ] Owner: fix the notify.embeddly.in email records (More → Emails) so receipts can be delivered.
+- [ ] A real solved security check and a real payment are still unverified on embeddly.in.
+
 ## Trainer addition and three-second rotation — 30 December 2026
 - [x] Add Navaharish Venkatesh with supplied portrait, role and five responsibilities alongside Akshay on Home, Program, Enrol and Trainer.
 - [x] Remove “Manual navigation” and rotation instruction text from every carousel; preserve arrow controls and reduced-motion behavior.

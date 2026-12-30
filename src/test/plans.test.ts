@@ -25,8 +25,10 @@ describe("single workshop plan", () => {
   it("rejects Chennai submissions", () => expect(registrationSchema.safeParse({ ...valid, location: "chennai" }).success).toBe(false));
   it("rejects kit purchases", () => expect(registrationSchema.safeParse({ ...valid, withKit: true }).success).toBe(false));
   it("uses the owner’s new Live Mode ₹3,800 Razorpay URL", () => expect(paymentLinkFor()).toBe("https://rzp.io/rzp/vfMPGDlQ"));
-  it("keeps all totals paused until separate payment approval", () => {
-    for (const amount of [3800, 4000, 3600, 2900]) {
+  it("opens checkout only for the verified ₹3,800 fee", () => {
+    expect(checkoutReadyFor(3800)).toBe(true);
+    expect(() => requireMatchingCheckout(3800)).not.toThrow();
+    for (const amount of [4000, 3600, 2900, 0]) {
       expect(checkoutReadyFor(amount)).toBe(false);
       expect(() => requireMatchingCheckout(amount)).toThrow("Razorpay fee is updated");
     }

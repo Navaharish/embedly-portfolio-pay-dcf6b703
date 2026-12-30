@@ -40,9 +40,9 @@ export const PAYMENT_LINKS = {
   classic_with_kit: "https://rzp.io/rzp/2DlV17E",
 } as const;
 
-// Hosted page verified at ₹3,800 on 30 December 2026; activation still needs separate approval.
+// Hosted page verified at ₹3,800 on 30 December 2026; owner approved live payments the same day.
 export const CHECKOUT_VERIFIED_AMOUNT_INR = 3800;
-export const PAYMENTS_ENABLED = false;
+export const PAYMENTS_ENABLED = true;
 
 export function totalFor(_plan: PlanId = "basic") {
   return PLANS.basic.price;
