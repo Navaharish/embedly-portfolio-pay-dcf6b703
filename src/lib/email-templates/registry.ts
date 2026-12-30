@@ -1,5 +1,6 @@
 import type { ComponentType } from 'react'
 import { template as paymentConfirmationTemplate } from './payment-confirmation'
+import { paymentAlert, requestAlert, requestConfirmation } from './event-notifications'
 
 export interface TemplateEntry {
   component: ComponentType<any>
@@ -20,4 +21,7 @@ export interface TemplateEntry {
  */
 export const TEMPLATES: Record<string, TemplateEntry> = {
   'payment-confirmation': paymentConfirmationTemplate,
+  'payment-alert': paymentAlert,
+  'request-alert': requestAlert,
+  'request-confirmation': requestConfirmation,
 }

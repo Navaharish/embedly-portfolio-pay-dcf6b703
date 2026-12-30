@@ -1,5 +1,11 @@
 # Security remediation tracker
 
+## Selected automatic emails — 30 December 2026
+- [x] Keep verified-payment student receipts and add a fixed lead@embeddly.in payment alert with separate payment-based deduplication.
+- [x] Add complaint/refund alerts to lead@embeddly.in and reference confirmations to the validated submitter after successful storage; email failures never lose a saved request.
+- [x] All 149 regression tests passed; all three new email templates rendered successfully. Independent security review clean. No actual delivery test while notify.embeddly.in needs attention.
+- [ ] Owner: correct failing records shown in More → Emails; publish the updated app. Inbox delivery remains unverified.
+
 ## Live payments switched on — 30 December 2026
 - [x] Owner approved live payments; checkout opens only for the verified ₹3,800 total and sends students to https://rzp.io/rzp/vfMPGDlQ.
 - [ ] Owner: publish the site so embeddly.in gets the change.

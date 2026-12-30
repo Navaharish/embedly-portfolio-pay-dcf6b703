@@ -15,8 +15,10 @@ export interface RequestDeps {
   now?: () => Date;
   random?: () => Uint8Array;
   /** Tells the owner about a saved request; must never throw. */
-  notify?: (saved: { type: RequestType; id: string; reference: string }) => Promise<unknown>;
+  notify?: (saved: SavedRequest) => Promise<unknown>;
 }
+
+export type SavedRequest = { type: RequestType; id: string; reference: string; fullName: string; email: string };
 
 export const REQUEST_SAVE_FAILED = "We couldn't save your request. Please try again.";
 
@@ -24,6 +26,7 @@ async function saveWithReference(
   type: RequestType,
   deps: RequestDeps,
   insert: (reference: string) => Promise<InsertResult>,
+  contact: { fullName: string; email: string },
 ) {
   const now = deps.now ?? (() => new Date());
   const random = deps.random ?? (() => crypto.getRandomValues(new Uint8Array(6)));
@@ -35,7 +38,7 @@ async function saveWithReference(
     if (result === "duplicate") continue;
     // The request is already stored, so a failed history record must not lose it.
     if (!(await deps.store.audit(type, result.id))) console.error(`[requests] audit record missing for ${type} ${reference}`);
-    await deps.notify?.({ type, id: result.id, reference });
+    await deps.notify?.({ type, id: result.id, reference, ...contact });
     return { reference };
   }
   throw new Error(REQUEST_SAVE_FAILED);
@@ -43,7 +46,7 @@ async function saveWithReference(
 
 export function submitComplaint(input: ComplaintInput, deps: RequestDeps) {
   return saveWithReference("grievance", deps, (reference) =>
-    deps.store.insertGrievance({ reference, full_name: input.fullName, email: input.email, category: input.category, description: input.description }));
+    deps.store.insertGrievance({ reference, full_name: input.fullName, email: input.email, category: input.category, description: input.description }), input);
 }
 
 export function submitRefundRequest(input: RefundRequestInput, deps: RequestDeps) {
@@ -56,7 +59,7 @@ export function submitRefundRequest(input: RefundRequestInput, deps: RequestDeps
       payment_reference: input.paymentReference,
       reason: input.reason,
       explanation: input.explanation || null,
-    }));
+    }), input);
 }
 
 /** Server-role store: the three request tables accept no browser access at all. */
@@ -83,16 +86,13 @@ export async function createRequestStore(): Promise<RequestStore> {
 }
 
 /** Owner alert without the student's details: those stay in the backend tables. */
-export async function notifyOwnerOfRequest(saved: { type: RequestType; id: string; reference: string }) {
-  const { notifyOwner } = await import("@lovable.dev/email-js");
+export async function notifyOwnerOfRequest(saved: SavedRequest) {
+  const { sendTemplateEmail } = await import("./email-templates/send-email");
   const kind = saved.type === "grievance" ? "complaint" : "refund request";
-  const table = saved.type === "grievance" ? "grievances" : "refund_requests";
-  const result = await notifyOwner(
-    {
-      subject: `New Embeddly ${kind}: ${saved.reference}`,
-      text: `A new ${kind} was submitted on the Embeddly website.\n\nReference: ${saved.reference}\n\nOpen the "${table}" table in the Lovable Cloud backend to read it and update its status.`,
-    },
-    { apiKey: process.env["LOVABLE_API_KEY"], idempotencyKey: `${saved.type}-${saved.id}` },
-  );
-  console.log("owner notification", JSON.stringify({ sent: result.sent }));
+  const results = await Promise.allSettled([
+    sendTemplateEmail("request-alert", "lead@embeddly.in", { templateData: { kind, reference: saved.reference }, idempotencyKey: `request-alert-${saved.type}-${saved.id}`, replyTo: "lead@embeddly.in" }),
+    sendTemplateEmail("request-confirmation", saved.email, { templateData: { kind, reference: saved.reference, fullName: saved.fullName }, idempotencyKey: `request-confirmation-${saved.type}-${saved.id}`, replyTo: "lead@embeddly.in" }),
+  ]);
+  // The saved reference remains valid even if either email cannot be delivered.
+  for (const result of results) if (result.status === "rejected") console.error("Request email could not be sent; saved request retained");
 }

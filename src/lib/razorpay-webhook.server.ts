@@ -161,7 +161,7 @@ export async function sendPaymentConfirmation(registration: EmailRegistration, p
   const { EmailAPIError } = await import("@lovable.dev/email-js");
   try {
     const { sendTemplateEmail } = await import("@/lib/email-templates/send-email");
-    const result = await sendTemplateEmail("payment-confirmation", registration.email, {
+    const sends = await Promise.allSettled([sendTemplateEmail("payment-confirmation", registration.email, {
       templateData: {
         fullName: registration.full_name,
         plan: registration.plan === "classic" ? "Classic Plan" : "Basic Plan",
@@ -170,7 +170,17 @@ export async function sendPaymentConfirmation(registration: EmailRegistration, p
       },
       idempotencyKey: `payment-confirmation-${paymentId}`,
       replyTo: RECEIPT_REPLY_TO,
-    });
+    }), sendTemplateEmail("payment-alert", "lead@embeddly.in", {
+      templateData: { fullName: registration.full_name, amountInr: registration.amount_inr, paymentId },
+      idempotencyKey: `payment-alert-${paymentId}`,
+      replyTo: RECEIPT_REPLY_TO,
+    })]);
+    // Attempt both independently; a temporary failure preserves webhook redelivery.
+    const failure = sends.find((send) => send.status === "rejected");
+    if (failure?.status === "rejected") throw failure.reason;
+    const receipt = sends[0];
+    if (!receipt || receipt.status !== "fulfilled") throw new Error("Receipt send did not finish");
+    const result = receipt.value;
     return result.sent ? { sent: true, retryAfterSeconds: null } : { sent: false, reason: result.reason, retryAfterSeconds: null };
   } catch (error) {
     if (error instanceof EmailAPIError) {
