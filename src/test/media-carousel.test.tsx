@@ -2,6 +2,8 @@ import { useEffect, type ReactNode } from "react";
 import { act, cleanup, fireEvent, render, screen } from "@testing-library/react";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { MediaCarousel } from "@/components/media-carousel";
+import { SiteContentProvider } from "@/components/site-content-context";
+import { defaultSiteContent } from "@/lib/site-content";
 
 const api = vi.hoisted(() => ({
   scrollNext: vi.fn(), selectedScrollSnap: () => 0, on: vi.fn(), off: vi.fn(),
@@ -20,6 +22,19 @@ vi.mock("@/components/ui/carousel", () => ({
 afterEach(() => { cleanup(); vi.useRealTimers(); vi.clearAllMocks(); });
 
 describe("photo rotation timing", () => {
+  it("starts every carousel at three seconds by default and honors the admin speed", () => {
+    vi.useFakeTimers();
+    const view = render(<MediaCarousel label="Photos" slides={["A", "B"]} />);
+    act(() => { vi.advanceTimersByTime(2999); });
+    expect(api.scrollNext).not.toHaveBeenCalled();
+    act(() => { vi.advanceTimersByTime(1); });
+    expect(api.scrollNext).toHaveBeenCalledTimes(1);
+    view.rerender(<SiteContentProvider content={{ ...defaultSiteContent, photoCarouselSeconds: 4 }}><MediaCarousel label="Photos" slides={["A", "B"]} /></SiteContentProvider>);
+    act(() => { vi.advanceTimersByTime(3999); });
+    expect(api.scrollNext).toHaveBeenCalledTimes(1);
+    act(() => { vi.advanceTimersByTime(1); });
+    expect(api.scrollNext).toHaveBeenCalledTimes(2);
+  });
   it("uses the chosen seconds and restarts cleanly when the speed changes", () => {
     vi.useFakeTimers();
     const props = { label: "Photos", slides: ["A", "B"], autoPlay: true };

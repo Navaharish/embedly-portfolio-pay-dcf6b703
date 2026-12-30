@@ -1,6 +1,7 @@
 import { Link } from "@tanstack/react-router";
 import { ArrowUpRight, Award, Linkedin, Rocket, Satellite } from "lucide-react";
 import trainer from "@/assets/trainer.png.asset.json";
+import navaharish from "@/assets/navaharish-venkatesh.jpg.asset.json";
 import { CountUp } from "@/components/count-up";
 import { Button } from "@/components/ui/button";
 import { LINKEDIN_URL } from "@/lib/site";
@@ -13,6 +14,7 @@ const trainerStats = [
 
 export function TrainerProfile({ eyebrow = "Meet your trainer" }: { eyebrow?: string }) {
   return (
+    <div>
     <div className="border-y border-border bg-muted py-10 md:py-12">
       <div className="relative grid items-center gap-10 md:grid-cols-[280px_1fr]">
         <div className="relative">
@@ -44,5 +46,27 @@ export function TrainerProfile({ eyebrow = "Meet your trainer" }: { eyebrow?: st
         </div>
       </div>
     </div>
+    <NavaharishProfile />
+    </div>
   );
+}
+
+export function NavaharishProfile() {
+  return <article aria-labelledby="navaharish-trainer-title" className="mt-6 rounded-lg border border-border bg-card p-5 md:p-8">
+    <div className="grid items-start gap-6 md:grid-cols-[200px_minmax(0,1fr)]">
+      <img src={navaharish.url} alt="Navaharish Venkatesh, PCB Design & Embedded Systems Trainer" width={576} height={576} loading="lazy" className="aspect-square w-40 rounded-lg object-cover md:w-full" />
+      <div className="min-w-0">
+        <p className="eyebrow">Meet your trainer</p>
+        <h3 id="navaharish-trainer-title" className="mt-3 text-2xl md:text-3xl">Navaharish Venkatesh</h3>
+        <p className="mt-2 font-medium text-primary">PCB Design &amp; Embedded Systems Trainer</p>
+        <ul className="mt-5 list-disc space-y-2 pl-5 text-sm leading-relaxed text-muted-foreground">
+          <li>Teaching PCB designing fundamentals and practical circuit design.</li>
+          <li>Guiding students through schematic creation and PCB layout.</li>
+          <li>Hands-on training in PCB design tools.</li>
+          <li>Explaining component selection, footprints, routing and PCB fabrication.</li>
+          <li>Mentoring students to develop their own electronic hardware projects.</li>
+        </ul>
+      </div>
+    </div>
+  </article>;
 }

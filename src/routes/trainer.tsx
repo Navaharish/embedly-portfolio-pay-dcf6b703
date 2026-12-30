@@ -7,10 +7,11 @@ import femto from "@/assets/femto-satellite.png.asset.json";
 import news from "@/assets/newspaper.png.asset.json";
 import { PageHero, Section, CTA } from "@/components/site";
 import { meta, LINKEDIN_URL } from "@/lib/site";
+import { NavaharishProfile } from "@/components/trainer-profile";
 
 export const Route = createFileRoute("/trainer")({
   staticData: { sitemap: true },
-  head: () => meta("Trainer Akshay V — Embeddly", "Meet Akshay V, co-founder of Squaroots LLP and world record holder for the smallest, lightest wooden femto-category satellite."),
+  head: () => meta("Trainers Akshay V & Navaharish Venkatesh — Embeddly", "Meet Akshay V and Navaharish Venkatesh, your trainers for hands-on electronics, PCB design and embedded systems at Embeddly."),
   component: Trainer,
 });
 
@@ -32,7 +33,7 @@ const gallery = [
 function Trainer() {
   return (
     <>
-      <PageHero eyebrow="Trainer" title="Learn with Experienced Technical Guidance" />
+      <PageHero eyebrow="Trainers" title="Learn with Experienced Technical Guidance" />
       <Section>
         <div className="grid items-center gap-12 md:grid-cols-[320px_1fr]">
           <img src={trainer.url} alt="Akshay V" className="aspect-square w-full rounded-lg border border-border object-cover" />
@@ -47,6 +48,7 @@ function Trainer() {
           </div>
         </div>
       </Section>
+      <Section className="pt-0"><NavaharishProfile /></Section>
       <Section className="pt-0">
         <h2 className="text-3xl font-bold">Achievements</h2>
         <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">

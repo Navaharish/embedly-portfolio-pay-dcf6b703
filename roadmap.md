@@ -1,5 +1,11 @@
 # Security remediation tracker
 
+## Trainer addition and three-second rotation — 30 December 2026
+- [x] Add Navaharish Venkatesh with supplied portrait, role and five responsibilities alongside Akshay on Home, Program, Enrol and Trainer.
+- [x] Remove “Manual navigation” and rotation instruction text from every carousel; preserve arrow controls and reduced-motion behavior.
+- [x] Owner chose admin-adjustable timing. Apply a shared three-second default to all photo/video carousels; change only the saved publication speed from 2.5 to 3 seconds, preserving its media and other content.
+- [x] Desktop/mobile checks verify both trainers and portrait delivery on Home, Program, Enrol and Trainer; Home photo/video and Experience gallery rotate using 3000ms timers. Clear reduced-motion portrait check passes; all 141 tests pass and build OK. No app deployment or payment activation.
+
 ## Compact Home and automatic carousels — 30 December 2026
 - [x] Remove rotation buttons; start all carousels automatically with reduced-motion support, arrows to stop, and stop on video playback.
 - [x] Reduce Home syllabus to four compact headings and small supplied photos.

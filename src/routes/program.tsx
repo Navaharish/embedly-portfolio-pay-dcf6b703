@@ -70,7 +70,7 @@ function Program() {
       </Section>
       <Section className="pt-0">
         <h2 className="text-3xl font-bold md:text-4xl">Who guides the batch</h2>
-        <p className="mt-3 max-w-2xl text-muted-foreground">The same person runs the sessions end to end — so the guidance students get is hands-on, not just theoretical.</p>
+        <p className="mt-3 max-w-2xl text-muted-foreground">Learn with Akshay V and Navaharish Venkatesh through hands-on electronics, PCB design and embedded systems guidance.</p>
         <div className="mt-8">
           <TrainerProfile eyebrow="Your trainer" />
         </div>

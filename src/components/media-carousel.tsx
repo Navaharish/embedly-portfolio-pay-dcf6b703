@@ -1,4 +1,5 @@
 import { useEffect, useState, type ReactNode } from "react";
+import { useSiteContent } from "@/components/site-content-context";
 import {
   Carousel,
   CarouselContent,
@@ -17,7 +18,9 @@ type MediaCarouselProps = {
 };
 
 /** Touch-friendly carousel with keyboard controls and an explicit motion stop. */
-export function MediaCarousel({ label, slides, slideClassName = "", autoPlay = true, secondsPerPicture = 5.5 }: MediaCarouselProps) {
+export function MediaCarousel({ label, slides, slideClassName = "", autoPlay = true, secondsPerPicture }: MediaCarouselProps) {
+  const { photoCarouselSeconds } = useSiteContent();
+  const rotationSeconds = secondsPerPicture ?? photoCarouselSeconds;
   const [api, setApi] = useState<CarouselApi>();
   const [current, setCurrent] = useState(0);
   const [playing, setPlaying] = useState(false);
@@ -45,9 +48,9 @@ export function MediaCarousel({ label, slides, slideClassName = "", autoPlay = t
 
   useEffect(() => {
     if (!playing || !api) return;
-    const timer = window.setInterval(() => api.scrollNext(), secondsPerPicture * 1000);
+    const timer = window.setInterval(() => api.scrollNext(), rotationSeconds * 1000);
     return () => window.clearInterval(timer);
-  }, [api, playing, secondsPerPicture]);
+  }, [api, playing, rotationSeconds]);
 
   if (slides.length === 0) return null;
 
@@ -77,7 +80,6 @@ export function MediaCarousel({ label, slides, slideClassName = "", autoPlay = t
               {current + 1} / {slides.length}
             </span>
             <div className="flex items-center gap-2">
-              {autoPlay && <span className="text-xs text-muted-foreground">{playing ? "Use arrows to pause" : "Manual navigation"}</span>}
               <div className="flex items-center gap-2" onClickCapture={() => setPlaying(false)}>
                 <CarouselPrevious className="static size-10 translate-y-0" />
                 <CarouselNext className="static size-10 translate-y-0" />

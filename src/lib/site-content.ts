@@ -57,7 +57,7 @@ export const siteVideoSchema = z.object({
 
 export const siteContentSchema = z.object({
   version: z.literal(1),
-  photoCarouselSeconds: z.number().min(2).max(30).multipleOf(0.5).default(5.5),
+  photoCarouselSeconds: z.number().min(2).max(30).multipleOf(0.5).default(3),
   home: z.object({
     headline: z.string().trim().min(1, "The Home headline cannot be empty").max(80),
     highlight: z.string().trim().max(40),
@@ -81,7 +81,7 @@ function toSitePhoto(photo: CohortPhoto, idValue: string): SitePhoto {
 /** The content written in the website's code; shown until the administrator publishes. */
 export const defaultSiteContent: SiteContent = {
   version: 1,
-  photoCarouselSeconds: 5.5,
+  photoCarouselSeconds: 3,
   home: {
     headline: "Don't Just Learn Electronics.",
     highlight: "Build It.",

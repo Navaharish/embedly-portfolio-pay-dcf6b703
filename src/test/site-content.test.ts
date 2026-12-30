@@ -4,9 +4,9 @@ import {
 } from "@/lib/site-content";
 
 describe("editable website content", () => {
-  it("keeps older drafts and publications at 5.5 seconds when speed is absent", () => {
+  it("defaults to three seconds when speed is absent", () => {
     const { photoCarouselSeconds: _speed, ...olderContent } = defaultSiteContent;
-    expect(parseSiteContent(olderContent)?.photoCarouselSeconds).toBe(5.5);
+    expect(parseSiteContent(olderContent)?.photoCarouselSeconds).toBe(3);
   });
 
   it.each([2, 5.5, 10, 30])("accepts shared photo speed %s", (seconds) => {

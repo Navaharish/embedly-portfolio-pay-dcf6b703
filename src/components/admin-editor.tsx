@@ -406,15 +406,15 @@ export function AdminEditor({ initial, published, publishedAt, hasDraft, library
 
         <TabsContent value="carousel" className="mt-6">
           <div className="mb-6 max-w-sm space-y-2 rounded-lg border border-border bg-card p-4">
-            <Label htmlFor="photo-carousel-seconds">Seconds per picture</Label>
+            <Label htmlFor="photo-carousel-seconds">Seconds per slide</Label>
             <Input id="photo-carousel-seconds" type="number" min={2} max={30} step={0.5} value={Number.isNaN(content.photoCarouselSeconds) ? "" : content.photoCarouselSeconds} aria-describedby="photo-carousel-help" onChange={(event) => change({ ...content, photoCarouselSeconds: event.target.valueAsNumber })} />
-            <p id="photo-carousel-help" className="text-sm text-muted-foreground">Controls both Home photo carousels. Higher numbers rotate more slowly. Choose 2–30 seconds in half-second steps. Save a draft and check Preview before publishing.</p>
+            <p id="photo-carousel-help" className="text-sm text-muted-foreground">Controls every photo and feedback-video carousel. Default: 3 seconds. Higher numbers rotate more slowly. Choose 2–30 seconds in half-second steps. Save a draft and check Preview before publishing.</p>
           </div>
           <PhotoListEditor title="Home carousel slides" description="The rotating pictures beside the Home headline, in this order." photos={content.heroSlides} library={library} upload={upload} onChange={(heroSlides) => change({ ...content, heroSlides })} />
         </TabsContent>
 
         <TabsContent value="gallery" className="mt-6">
-          <PhotoListEditor title="Photo gallery" description="The gallery on Home and on the Cohort 1 journey page, in this order." photos={content.gallery} library={library} upload={upload} onChange={(gallery) => change({ ...content, gallery })} />
+          <PhotoListEditor title="Photo gallery" description="The gallery on the Cohort 1 journey page, in this order." photos={content.gallery} library={library} upload={upload} onChange={(gallery) => change({ ...content, gallery })} />
         </TabsContent>
 
         <TabsContent value="videos" className="mt-6">
