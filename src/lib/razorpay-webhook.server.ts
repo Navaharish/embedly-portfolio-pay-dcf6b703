@@ -154,6 +154,9 @@ export async function createWebhookStore(): Promise<WebhookStore> {
   };
 }
 
+/** Monitored inbox that receives students' replies to the receipt. */
+export const RECEIPT_REPLY_TO = "lead@embeddly.in";
+
 export async function sendPaymentConfirmation(registration: EmailRegistration, paymentId: string): Promise<EmailResult> {
   const { EmailAPIError } = await import("@lovable.dev/email-js");
   try {
@@ -166,6 +169,7 @@ export async function sendPaymentConfirmation(registration: EmailRegistration, p
         withKit: registration.with_kit, amountInr: registration.amount_inr, paymentId,
       },
       idempotencyKey: `payment-confirmation-${paymentId}`,
+      replyTo: RECEIPT_REPLY_TO,
     });
     return result.sent ? { sent: true, retryAfterSeconds: null } : { sent: false, reason: result.reason, retryAfterSeconds: null };
   } catch (error) {

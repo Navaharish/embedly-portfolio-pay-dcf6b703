@@ -12,6 +12,7 @@ describe("receipt sender retry contract (no emails sent)", () => {
     await sendPaymentConfirmation(student, "pay_test");
     for (const call of vi.mocked(sendTemplateEmail).mock.calls) {
       expect(call[2]?.idempotencyKey).toBe("payment-confirmation-pay_test");
+      expect(call[2]?.replyTo).toBe("lead@embeddly.in");
       expect(call[2]?.templateData?.['amountInr']).toBe(3800);
     }
     expect(sendTemplateEmail).toHaveBeenCalledTimes(2);
