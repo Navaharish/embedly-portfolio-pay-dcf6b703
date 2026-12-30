@@ -61,7 +61,7 @@ const PaymentConfirmation = ({
             {paymentId ? <Text style={detailLine}><strong>Payment reference:</strong> {paymentId}</Text> : null}
           </Section>
 
-          <Text style={paragraph}><strong>{legacyClassic ? `Your course starts ${KKR_START.toLowerCase()}.` : `Your ${WORKSHOP_NAME} workshop is planned for the ${START_DATE.replace(" (planned)", "").replace(/^First/, "first")}. The exact start day will be confirmed.`}</strong> We look forward to building practical hardware skills with you. Keep this email as your payment receipt.</Text>
+          <Text style={paragraph}><strong>{legacyClassic ? `Your course starts ${KKR_START.toLowerCase()}.` : `Your ${WORKSHOP_NAME} workshop runs ${START_DATE}.`}</strong> We look forward to building practical hardware skills with you. Keep this email as your payment receipt.</Text>
           <Button style={button} href="https://embeddly.in/payment-complete">Back to Embeddly</Button>
           <Hr style={rule} />
           <Text style={footer}><strong>Need help?</strong></Text>

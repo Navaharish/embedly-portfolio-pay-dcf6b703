@@ -29,7 +29,7 @@ function Terms() {
         <ul>
           <li><strong>Program:</strong> {WORKSHOP_NAME} — {PLANS.basic.name}, {PLANS.basic.duration.toLowerCase()}, offline.</li>
           <li><strong>Venue:</strong> {LOCATIONS.salem.address}.</li>
-          <li><strong>Timing:</strong> {START_DATE}. The exact start day will be confirmed to enrolled students.</li>
+          <li><strong>Timing:</strong> {START_DATE}.</li>
         </ul>
         <p>What the plan includes is listed on the <Link to="/program">Training Program</Link> page.</p>
       </LegalSection>

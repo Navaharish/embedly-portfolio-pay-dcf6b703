@@ -29,7 +29,7 @@ describe("payment confirmation email", () => {
     const text = await emailText();
     expect(text).toContain("Thank you for registering");
     expect(text).toContain("Embeddly 2.0");
-    expect(text).toContain("first week of February 2027");
+    expect(text).toContain("February 1–6, 2027");
     expect(text).toContain("Akshay V: +91 82480 74812");
     expect(text).toContain("Navaharish: +91 91502 55738");
   });

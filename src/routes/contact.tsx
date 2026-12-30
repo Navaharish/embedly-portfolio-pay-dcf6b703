@@ -6,7 +6,7 @@ import { meta, LINKEDIN_URL, CONTACT_EMAIL, CONTACT_PHONES, CONTACT_TEL } from "
 
 export const Route = createFileRoute("/contact")({
   staticData: { sitemap: true },
-  head: () => meta("Contact & Register — Embeddly", "Contact the Embeddly 2.0 team about the one-week Salem workshop planned for February 2027, enrolment and fees."),
+  head: () => meta("Contact & Register — Embeddly", `Contact the Embeddly 2.0 team about the one-week Salem workshop running ${START_DATE}, enrolment and fees.`),
   component: Contact,
 });
 

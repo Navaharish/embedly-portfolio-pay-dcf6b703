@@ -63,7 +63,7 @@ export function requireMatchingCheckout(amount: number) {
 }
 
 export const WORKSHOP_NAME = "Embeddly 2.0";
-export const START_DATE = "First week of February 2027 (planned)";
+export const START_DATE = "February 1–6, 2027";
 export const SEATS = 24;
 
 export const inr = (n: number) => `₹${n.toLocaleString("en-IN")}`;

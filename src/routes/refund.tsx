@@ -39,7 +39,7 @@ function Refund() {
       <LegalSection title="2. Cancellation before course commencement">
         <p>Students who request cancellation before the training program begins may be eligible for a refund. The request must be submitted before the official course commencement date.</p>
         <ul>
-          <li>{START_DATE}. The exact start day will be confirmed to enrolled students.</li>
+          <li>The workshop runs {START_DATE}; it begins on February 1, 2027.</li>
           <li>The fee paid is refunded in full. No cancellation deduction applies.</li>
         </ul>
         <p>Any eligible amount is refunded after verification.</p>

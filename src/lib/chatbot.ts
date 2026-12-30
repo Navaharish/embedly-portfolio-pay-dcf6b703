@@ -32,7 +32,7 @@ export function answerFor(question: string): ChatAnswer {
   }
 
   if (mentions("start", "starting", "date", "when", "december", "february")) {
-    return { text: `${WORKSHOP_NAME}: ${START_DATE}. The exact start day will be confirmed.`, action: { label: "Enrol now", to: "/enrol" } };
+    return { text: `${WORKSHOP_NAME}: ${START_DATE}.`, action: { label: "Enrol now", to: "/enrol" } };
   }
 
   if (mentions("duration", "how long", "week")) {

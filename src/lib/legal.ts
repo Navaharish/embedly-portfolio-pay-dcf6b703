@@ -68,7 +68,6 @@ export const LEGAL_PAGES: Record<LegalPageId, LegalPage> = {
       "Certificate conditions (attendance or completion requirements).",
       "Liability limits, governing law and jurisdiction.",
       "Rules of conduct and consequences, beyond the general statement.",
-      "Exact workshop start date.",
     ],
   },
   refund: {
@@ -76,7 +75,6 @@ export const LEGAL_PAGES: Record<LegalPageId, LegalPage> = {
     title: "Refund and Cancellation Policy",
     status: "approved",
     pending: [
-      "The official course commencement date (February 2027 day not fixed).",
       "Whether a refund applies when Embeddly postpones or reschedules.",
       "Statements kept from your document that still commit the company (for example refunding eligible fees if Embeddly cancels, and refunding confirmed duplicate payments) need management approval.",
       "Learning-kit refund section and kit mentions were left out because enrolment no longer sells a kit; confirm whether they are still needed.",
