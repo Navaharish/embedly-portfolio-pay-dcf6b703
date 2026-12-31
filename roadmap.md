@@ -9,8 +9,9 @@
 - [x] "30+ Electronics Components" benefit added; Embedded Kits page at /kits, in both menus and the footer, separate from enrolment.
 - [x] Razorpay root cause: every notice to embeddly.in on 30 Dec was refused (401) because the saved webhook secret does not match the one in Razorpay. One registration from 30 Dec 04:58 UTC is still Pending.
 - [ ] Owner: set the same new secret in Razorpay (webhook → Edit → Secret) and in the secure box here; then publish.
-- [x] Add supplied kit showcase image and Cloudinary video, all individual contents and a separate shared lab equipment list; retain the separate ₹3,500 price and enquiry-only purchase path.
-- [ ] Owner answers pending: purchase method, seller name (Squaroots LLP vs Squaroots Technology LLP), payments list in admin vs backend only.
+- [x] Keep supplied kit image/video and ₹3,500 price; hide detailed individual/shared lists per latest answer; seller confirmed as Squaroots LLP.
+- [ ] Owner answer pending: exact separate ₹3,500 Razorpay kit link and mode.
+- [ ] Add a read-only private admin payments list using existing registration records, without schema changes or manual Paid controls.
 - [ ] After the answer and a backup time: store the Razorpay order number, record failed payments, and (if chosen) add the admin payments list.
 - [ ] A real payment confirming the payment ID is saved and the receipt is sent is still not done; email records for notify.embeddly.in still need fixing.
 

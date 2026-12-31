@@ -1,5 +1,5 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { ArrowUpRight, Check, Package } from "lucide-react";
+import { ArrowUpRight, Package } from "lucide-react";
 import { PageHero, Section } from "@/components/site";
 import { Button } from "@/components/ui/button";
 import { KIT_PRODUCTS, KIT_SELLER, PLANNED_KIT_CATEGORIES, type KitProduct } from "@/lib/kits";
@@ -39,23 +39,6 @@ function KitCard({ kit }: { kit: KitProduct }) {
             Your browser does not support video playback.
           </video>
           <p className="mt-3 text-sm text-muted-foreground">The kit is sold separately from the workshop. Shared lab equipment is available during training only.</p>
-        </section>
-      )}
-      {kit.contents.length > 0 && (
-        <section aria-label="Individual student kit contents" className="border-t border-border p-6">
-          <h4 className="text-xl font-bold">Individual Student Kit Includes</h4>
-          <ul className="mt-5 grid gap-3 text-sm sm:grid-cols-2 lg:grid-cols-3">
-            {kit.contents.map(item => <li key={item} className="flex gap-2"><Check className="mt-0.5 size-4 shrink-0 text-primary" aria-hidden="true" />{item}</li>)}
-          </ul>
-        </section>
-      )}
-      {kit.sharedEquipment.length > 0 && (
-        <section aria-label="Shared lab and project equipment" className="border-t border-border bg-muted/40 p-6">
-          <h4 className="text-xl font-bold">Shared Lab &amp; Project Equipment</h4>
-          <p className="mt-2 text-sm text-muted-foreground">Students also get access to these during training. These shared items are not part of the individual take-home kit.</p>
-          <ul className="mt-5 grid gap-3 text-sm sm:grid-cols-2 lg:grid-cols-3">
-            {kit.sharedEquipment.map(item => <li key={item} className="flex gap-2"><Check className="mt-0.5 size-4 shrink-0 text-primary" aria-hidden="true" />{item}</li>)}
-          </ul>
         </section>
       )}
     </article>
