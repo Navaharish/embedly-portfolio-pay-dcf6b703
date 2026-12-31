@@ -71,7 +71,7 @@ export function EnrolmentForm({ compact = false }: { compact?: boolean }) {
       <div className={showAll ? "space-y-12" : "space-y-5"}>
         <div className={showAll ? "space-y-12" : "space-y-5"}>
           <div>
-            {showAll && <h2 className="text-2xl font-bold">1. Your plan</h2>}
+            {showAll && <h2 className="text-2xl font-bold">1. Your workshop</h2>}
             <div className={`${showAll ? "mt-6" : ""} max-w-2xl`}>
               {showAll ? (
                 <PlanCard id="basic" />
@@ -129,7 +129,7 @@ export function EnrolmentForm({ compact = false }: { compact?: boolean }) {
             <h2 className="text-2xl font-bold">4. Review and pay</h2>
             <h3 className="mt-4 text-lg font-semibold">Order summary</h3>
             <dl className="mt-4 space-y-2 text-sm">
-              <Row k="Plan" v={PLANS.basic.name} />
+              <Row k="Program" v={PLANS.basic.name} />
               <Row k="Duration" v={PLANS.basic.duration} />
               <Row k="Location" v={LOCATIONS.salem.name} />
               <hr className="border-border" />

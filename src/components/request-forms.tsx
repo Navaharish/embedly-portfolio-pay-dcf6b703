@@ -83,7 +83,7 @@ export function ComplaintForm() {
 }
 
 export function RefundRequestForm() {
-  const [form, setForm] = useState({ fullName: "", email: "", courseName: `${WORKSHOP_NAME} — ${PLANS.basic.name}`, paymentReference: "", reason: "", explanation: "" });
+  const [form, setForm] = useState({ fullName: "", email: "", courseName: PLANS.basic.name as string, paymentReference: "", reason: "", explanation: "" });
   const { token, setToken, round, mutation } = useRequestSubmit(useServerFn(createRefundRequest));
   const parsed = refundRequestSchema.safeParse(form);
   if (mutation.data) return <Received kind="refund request" reference={mutation.data.reference} />;

@@ -1,4 +1,5 @@
-import { CalendarDays, Clock, Hand, MapPin } from "lucide-react";
+import { Link } from "@tanstack/react-router";
+import { CalendarDays, Clock, Cpu, Hand, MapPin } from "lucide-react";
 import { CohortTimelinePreview, PhotoGallery } from "@/components/cohort-journey";
 import { RegisterButton, Section } from "@/components/site";
 import { cohortStages } from "@/lib/cohort";
@@ -9,13 +10,25 @@ export function ProgramInformation() {
     <p className="eyebrow">Program information</p>
     <h2 className="mt-4 text-3xl md:text-4xl">Your week at the workbench.</h2>
     <div className="mt-8 grid gap-px overflow-hidden rounded-lg border border-border bg-border md:grid-cols-2">
-      {[[Clock, "Duration", `${PLANS.basic.duration} (${PLANS.basic.name})`], [CalendarDays, "Start date", START_DATE], [Hand, "Mode", "Offline, hands-on learning"], [MapPin, "Venue", LOCATIONS.salem.address]].map(([icon, label, value]) => {
+      {[[Clock, "Duration", PLANS.basic.duration], [CalendarDays, "Start date", START_DATE], [Hand, "Mode", "Offline, hands-on learning"], [MapPin, "Venue", LOCATIONS.salem.address]].map(([icon, label, value]) => {
         const Icon = icon as typeof Clock;
         return <div key={label as string} className="flex gap-4 bg-card p-6"><Icon className="mt-1 size-5 shrink-0 text-primary" /><div className="min-w-0"><p className="text-xs uppercase tracking-wider text-muted-foreground">{label as string}</p><p className="mt-2 font-medium">{value as string}</p></div></div>;
       })}
     </div>
     <div className="mt-6"><RegisterButton /></div>
   </Section>;
+}
+
+/** Components are used during training; a kit to own is a separate purchase. */
+function ComponentsBenefit() {
+  return <article aria-labelledby="components-benefit-title" className="mt-3 flex gap-4 rounded-lg border border-primary/30 bg-card p-4">
+    <Cpu className="mt-1 size-5 shrink-0 text-primary" aria-hidden="true" />
+    <div className="min-w-0">
+      <h3 id="components-benefit-title" className="text-base sm:text-lg">30+ Electronics Components to Practically Work With</h3>
+      <p className="mt-2 text-sm text-muted-foreground">Get hands-on experience working with 30+ electronic components during the training program. Understand how different components work through practical demonstrations and project-based learning.</p>
+      <p className="mt-2 text-sm text-muted-foreground">You use these components during the training; they are not a kit to take home. To own a kit, see <Link to="/kits" className="font-medium text-primary underline">Embedded Kits</Link>, sold separately from the workshop.</p>
+    </div>
+  </article>;
 }
 
 export function LearningOutcomes() {
@@ -29,6 +42,7 @@ export function LearningOutcomes() {
         <div><p className="eyebrow">Make your own board</p><h3 className="mt-4 text-2xl">PCB fabrication</h3><p className="mt-3 text-muted-foreground">Follow a circuit from design to a physical PCB, with hands-on assembly and testing.</p><h3 className="mt-6 font-semibold">An internship certificate</h3><p className="mt-2 text-sm text-muted-foreground">Guaranteed for everyone who completes the workshop.</p><div className="mt-6"><RegisterButton /></div></div>
         <div className="min-w-0">{pcb && <PhotoGallery photos={pcb.photos} label="PCB fabrication learning outcomes" />}</div>
       </div>
+      <ComponentsBenefit />
       <CohortTimelinePreview />
     </div>
   </section>;
@@ -53,6 +67,7 @@ export function HomeSyllabus() {
           </article>;
         })}
       </div>
+      <ComponentsBenefit />
       <p className="mt-4 text-sm text-muted-foreground">Internship certificate guaranteed for workshop completers.</p>
     </div>
   </section>;

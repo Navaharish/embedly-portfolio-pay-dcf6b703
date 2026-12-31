@@ -57,7 +57,7 @@ export function ScrollNavigation() {
             {MENU_ITEMS.map((item, index) => (
               <Button asChild variant="ghost" key={item.to} className="scroll-menu-ring" data-ring={NAV.length - index}>
                 <Link to={item.to} onClick={() => setOpen(false)} aria-label={item.label} aria-current={pathname === item.to ? "page" : undefined}>
-                  <span className="scroll-menu-label">{item.to === "/program" ? "Program" : item.to === "/experience" ? "Experience" : item.label}</span>
+                  <span className="scroll-menu-label">{item.to === "/program" ? "Program" : item.to === "/experience" ? "Experience" : item.to === "/kits" ? "Kits" : item.label}</span>
                 </Link>
               </Button>
             ))}

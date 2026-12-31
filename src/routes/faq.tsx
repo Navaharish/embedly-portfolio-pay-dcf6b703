@@ -11,12 +11,12 @@ export const Route = createFileRoute("/faq")({
 });
 
 const faqs = [
-  ["How long is the program?", `The ${PLANS.basic.name} is a one-week workshop. The standard fee is ${inr(PLANS.basic.price)}.`],
+  ["How long is the program?", `The ${PLANS.basic.name} runs for one week. The fee is ${inr(PLANS.basic.price)}.`],
   ["When does it start?", `Embeddly 2.0 runs ${START_DATE}.`],
   ["Where is it held?", `The workshop is held in Salem at ${LOCATIONS.salem.address}.`],
-  ["Do I get a certificate?", "Yes. The Basic Plan includes an internship and training certificate."],
-  ["Do I have to buy the electronics kit?", "There is no personal-kit purchase option in standard enrolment. Components and tools are available at the training office."],
-  ["How do I enrol?", 'Use any "Enrol Now" button, review your Basic Plan and Salem venue, fill in your details and review your total. Payment will reopen once the Razorpay fee is updated.'],
+  ["Do I get a certificate?", "Yes. The workshop includes an internship and training certificate."],
+  ["Do I have to buy the electronics kit?", "No. The workshop fee does not include a kit to take home, and you do not need one to attend: you work with 30+ components and tools at the training office. Kits to own are sold separately under Embedded Kits."],
+  ["How do I enrol?", 'Use any "Enrol Now" button, review the workshop and Salem venue, fill in your details and review your total, then continue to the secure Razorpay page to pay.'],
 ] as const;
 
 function Faq() {

@@ -19,7 +19,7 @@ export const GRIEVANCE_OFFICER = {
 } as const;
 
 /** Stored with every registration so we know which wording the student agreed to. Change it whenever the Privacy Policy text changes. */
-export const PRIVACY_NOTICE_VERSION = "2026-12-29";
+export const PRIVACY_NOTICE_VERSION = "2026-12-31";
 
 export const COMPLAINT_ACKNOWLEDGEMENT = "3 working days";
 export const COMPLAINT_RESOLUTION = "30 days";

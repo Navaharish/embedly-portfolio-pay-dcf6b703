@@ -3,7 +3,7 @@ import { LOCATIONS, PLANS, START_DATE, WORKSHOP_NAME, inr } from "@/lib/plans";
 
 export type ChatAnswer = {
   text: string;
-  action?: { label: string; to: "/" | "/enrol" | "/program" | "/trainer" | "/contact" };
+  action?: { label: string; to: "/" | "/enrol" | "/program" | "/trainer" | "/contact" | "/kits" };
 };
 
 export function answerFor(question: string): ChatAnswer {
@@ -12,22 +12,22 @@ export function answerFor(question: string): ChatAnswer {
 
   if (mentions("price", "prices", "cost", "fee", "fees", "plan", "promo", "discount", "classic")) {
     return {
-      text: `We offer one ${PLANS.basic.name}: a one-week workshop for ${inr(PLANS.basic.price)}. No promotional discounts are available. Classic is no longer offered in standard enrolment.`,
-      action: { label: "View your plan", to: "/enrol" },
+      text: `We offer one program, the ${PLANS.basic.name}: one week for ${inr(PLANS.basic.price)}. No promotional discounts are available. Classic is no longer offered in standard enrolment.`,
+      action: { label: "View the workshop", to: "/enrol" },
     };
   }
 
   if (mentions("location", "locations", "where", "venue", "chennai", "salem") && !mentions("kit", "compulsory", "mandatory", "components")) {
     return {
-      text: `The Basic Plan workshop takes place in Salem at ${LOCATIONS.salem.address}. There is no location selection in standard enrolment.`,
+      text: `The workshop takes place in Salem at ${LOCATIONS.salem.address}. There is no location selection in standard enrolment.`,
       action: { label: "View the venue", to: "/enrol" },
     };
   }
 
   if (mentions("kit", "compulsory", "mandatory", "components")) {
     return {
-      text: "Standard enrolment no longer offers a personal-kit purchase. Components and tools are available at the training office.",
-      action: { label: "View enrolment", to: "/enrol" },
+      text: "The workshop fee does not include a kit to take home. You work with 30+ components and tools at the training office. Kits to own are sold separately under Embedded Kits and are never added to your enrolment.",
+      action: { label: "View Embedded Kits", to: "/kits" },
     };
   }
 
@@ -36,12 +36,12 @@ export function answerFor(question: string): ChatAnswer {
   }
 
   if (mentions("duration", "how long", "week")) {
-    return { text: `The Basic Plan is a one-week workshop.`, action: { label: "View plans", to: "/program" } };
+    return { text: `${PLANS.basic.name} runs for one week.`, action: { label: "View the program", to: "/program" } };
   }
 
   if (mentions("enrol", "enroll", "register", "registration", "payment", "pay", "razorpay")) {
     return {
-      text: "Review your Basic Plan and Salem venue, enter your details and review your total. Then continue to the secure Razorpay page to pay the fee. Your registration is marked Paid only after Razorpay confirms the payment.",
+      text: "Review the workshop and Salem venue, enter your details and review your total. Then continue to the secure Razorpay page to pay the fee. Your registration is marked Paid only after Razorpay confirms the payment.",
       action: { label: "Start enrolment", to: "/enrol" },
     };
   }

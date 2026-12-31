@@ -231,6 +231,7 @@
 .scroll-menu-ring[data-ring="5"] { --ring-index: 5; }
 .scroll-menu-ring[data-ring="6"] { --ring-index: 6; }
 .scroll-menu-ring[data-ring="7"] { --ring-index: 7; }
+.scroll-menu-ring[data-ring="8"] { --ring-index: 8; }
 .scroll-menu-label {
   position: absolute;
   top: calc(var(--menu-step) / 2);

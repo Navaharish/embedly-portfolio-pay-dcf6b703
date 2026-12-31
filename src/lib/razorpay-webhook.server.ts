@@ -39,7 +39,10 @@ export async function signatureMatches(rawBody: string, secret: string, signatur
 export async function handleRazorpayWebhook(request: Request, deps: WebhookDependencies) {
   if (!deps.secret) return json({ received: false, reason: "webhook_not_configured" }, 503);
   const rawBody = await request.text();
-  if (!(await signatureMatches(rawBody, deps.secret, request.headers.get("x-razorpay-signature") ?? ""))) {
+  const signature = request.headers.get("x-razorpay-signature") ?? "";
+  if (!(await signatureMatches(rawBody, deps.secret, signature))) {
+    // Says only why the notice was refused; never the signature, secret or payload.
+    console.warn("Razorpay notification refused:", signature ? "signature does not match the saved webhook secret" : "no signature was sent (the webhook in Razorpay has no secret)");
     return json({ received: false, reason: "invalid_signature" }, 401);
   }
   let event: unknown;
@@ -164,7 +167,7 @@ export async function sendPaymentConfirmation(registration: EmailRegistration, p
     const sends = await Promise.allSettled([sendTemplateEmail("payment-confirmation", registration.email, {
       templateData: {
         fullName: registration.full_name,
-        plan: registration.plan === "classic" ? "Classic Plan" : "Basic Plan",
+        plan: registration.plan === "classic" ? "Classic Plan" : "Embeddly 2.0 Workshop",
         location: registration.location === "chennai" ? "Chennai" : "Salem",
         withKit: registration.with_kit, amountInr: registration.amount_inr, paymentId,
       },

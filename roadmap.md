@@ -1,5 +1,17 @@
 # Security remediation tracker
 
+## Enhancement and bug-fix brief — 31 December 2026
+- [x] Feedback videos: only the first video on screen autoplays (muted), pauses off screen, one at a time; visitor play/pause wins. Checked at desktop and phone sizes.
+- [x] Carousels also hold while hovered or while the tab is hidden.
+- [x] "Basic" label removed; the single program is "Embeddly 2.0 Workshop".
+- [x] Footer Privacy Policy opens the full policy in a popup (Escape, outside click, Close); /privacy page kept.
+- [x] "30+ Electronics Components" benefit added; Embedded Kits page at /kits, in both menus and the footer, separate from enrolment.
+- [x] Razorpay root cause: every notice to embeddly.in on 30 Dec was refused (401) because the saved webhook secret does not match the one in Razorpay. One registration from 30 Dec 04:58 UTC is still Pending.
+- [ ] Owner: set the same new secret in Razorpay (webhook → Edit → Secret) and in the secure box here; then publish.
+- [ ] Owner answers pending: kit price, photo, contents, purchase method, seller name (Squaroots LLP vs Squaroots Technology LLP), payments list in admin vs backend only.
+- [ ] After the answer and a backup time: store the Razorpay order number, record failed payments, and (if chosen) add the admin payments list.
+- [ ] A real payment confirming the payment ID is saved and the receipt is sent is still not done; email records for notify.embeddly.in still need fixing.
+
 ## Selected automatic emails — 30 December 2026
 - [x] Keep verified-payment student receipts and add a fixed lead@embeddly.in payment alert with separate payment-based deduplication.
 - [x] Add complaint/refund alerts to lead@embeddly.in and reference confirmations to the validated submitter after successful storage; email failures never lose a saved request.

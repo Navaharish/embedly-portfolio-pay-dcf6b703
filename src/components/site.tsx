@@ -5,6 +5,7 @@ import { START_DATE, WORKSHOP_NAME } from "@/lib/plans";
 import { NAV, LINKEDIN_URL } from "@/lib/site";
 import { approvedLegalPages } from "@/lib/legal";
 import { CompanyDetails } from "@/components/company-details";
+import { PrivacyPolicyDialog } from "@/components/privacy-policy";
 import embeddlyLogo from "@/assets/embeddly-logo.png.asset.json";
 import embeddlyLogoDark from "@/assets/embeddly-final-logo.png.asset.json";
 import { ThemeToggle } from "@/components/site-motion";
@@ -47,9 +48,9 @@ export function Header() {
     <header data-testid="site-header" data-hidden={hidden && !open} onFocusCapture={() => setHidden(false)} className={`sticky top-0 z-40 border-b border-border bg-background transition-transform motion-reduce:transition-none focus-within:translate-y-0 ${hidden && !open ? "-translate-y-full" : "translate-y-0"}`}>
       <div className="mx-auto flex max-w-6xl items-center justify-between px-5 py-4">
         <Logo />
-        <nav className="hidden items-center gap-6 lg:flex">
+        <nav className="hidden items-center gap-4 lg:flex xl:gap-6">
           {NAV.map((n) => (
-            <Link key={n.to} to={n.to} className="text-sm text-muted-foreground hover:text-primary" activeProps={{ className: "text-sm font-semibold text-primary" }} activeOptions={{ exact: true }}>
+            <Link key={n.to} to={n.to} className="whitespace-nowrap text-sm text-muted-foreground hover:text-primary" activeProps={{ className: "whitespace-nowrap text-sm font-semibold text-primary" }} activeOptions={{ exact: true }}>
               {n.label}
             </Link>
           ))}
@@ -93,8 +94,11 @@ export function Footer() {
         <div className="flex flex-wrap gap-x-6 gap-y-3 text-sm text-muted-foreground">
           <a href={LINKEDIN_URL} target="_blank" rel="noopener noreferrer" className="hover:text-foreground">LinkedIn</a>
           <Link to="/enrol" className="hover:text-foreground">Enrol</Link>
+          <Link to="/kits" className="hover:text-foreground">Embedded Kits</Link>
           {approvedLegalPages().map((page) => (
-            <Link key={page.path} to={page.path} className="hover:text-foreground">{page.title}</Link>
+            page.path === "/privacy"
+              ? <PrivacyPolicyDialog key={page.path} className="hover:text-foreground" />
+              : <Link key={page.path} to={page.path} className="hover:text-foreground">{page.title}</Link>
           ))}
           <span>© 2026 Squaroots LLP</span>
         </div>

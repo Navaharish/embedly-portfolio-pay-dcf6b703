@@ -14,14 +14,14 @@ function Contact() {
   return (
     <>
       <PageHero eyebrow="Contact & register" title="Secure your seat.">
-        Review your one-week {WORKSHOP_NAME} Basic Plan in Salem, enter your details, then review your fee. {START_DATE}.
+        Review your one-week {WORKSHOP_NAME} workshop in Salem, enter your details, then review your fee. {START_DATE}.
       </PageHero>
       <Section>
         <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
           <Link to="/enrol" className="rounded-lg border border-primary/40 bg-card p-6">
             <CreditCard className="h-6 w-6 text-primary" />
             <h3 className="mt-4 text-lg font-semibold">Enrol Now</h3>
-            <p className="mt-1 text-sm text-muted-foreground">Review your Basic Plan and enrol</p>
+            <p className="mt-1 text-sm text-muted-foreground">Review the workshop and enrol</p>
           </Link>
           <div className="rounded-lg border border-border bg-card p-6">
             <MapPin className="h-6 w-6 text-primary" />

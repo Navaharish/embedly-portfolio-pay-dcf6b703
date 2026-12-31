@@ -18,6 +18,7 @@ import { Route as ContactRouteImport } from './routes/contact'
 import { Route as EnrolRouteImport } from './routes/enrol'
 import { Route as ExperienceRouteImport } from './routes/experience'
 import { Route as FaqRouteImport } from './routes/faq'
+import { Route as KitsRouteImport } from './routes/kits'
 import { Route as PaymentCompleteRouteImport } from './routes/payment-complete'
 import { Route as PcbworkshopRouteImport } from './routes/pcbworkshop'
 import { Route as PrivacyRouteImport } from './routes/privacy'
@@ -73,6 +74,11 @@ const ExperienceRoute = ExperienceRouteImport.update({
 const FaqRoute = FaqRouteImport.update({
   id: '/faq',
   path: '/faq',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const KitsRoute = KitsRouteImport.update({
+  id: '/kits',
+  path: '/kits',
   getParentRoute: () => rootRouteImport,
 } as any)
 const PaymentCompleteRoute = PaymentCompleteRouteImport.update({
@@ -147,6 +153,7 @@ export interface FileRoutesByFullPath {
   '/enrol': typeof EnrolRoute
   '/experience': typeof ExperienceRoute
   '/faq': typeof FaqRoute
+  '/kits': typeof KitsRoute
   '/payment-complete': typeof PaymentCompleteRoute
   '/pcbworkshop': typeof PcbworkshopRoute
   '/privacy': typeof PrivacyRoute
@@ -169,6 +176,7 @@ export interface FileRoutesByTo {
   '/enrol': typeof EnrolRoute
   '/experience': typeof ExperienceRoute
   '/faq': typeof FaqRoute
+  '/kits': typeof KitsRoute
   '/payment-complete': typeof PaymentCompleteRoute
   '/pcbworkshop': typeof PcbworkshopRoute
   '/privacy': typeof PrivacyRoute
@@ -193,6 +201,7 @@ export interface FileRoutesById {
   '/enrol': typeof EnrolRoute
   '/experience': typeof ExperienceRoute
   '/faq': typeof FaqRoute
+  '/kits': typeof KitsRoute
   '/payment-complete': typeof PaymentCompleteRoute
   '/pcbworkshop': typeof PcbworkshopRoute
   '/privacy': typeof PrivacyRoute
@@ -217,6 +226,7 @@ export interface FileRouteTypes {
     | '/enrol'
     | '/experience'
     | '/faq'
+    | '/kits'
     | '/payment-complete'
     | '/pcbworkshop'
     | '/privacy'
@@ -239,6 +249,7 @@ export interface FileRouteTypes {
     | '/enrol'
     | '/experience'
     | '/faq'
+    | '/kits'
     | '/payment-complete'
     | '/pcbworkshop'
     | '/privacy'
@@ -262,6 +273,7 @@ export interface FileRouteTypes {
     | '/enrol'
     | '/experience'
     | '/faq'
+    | '/kits'
     | '/payment-complete'
     | '/pcbworkshop'
     | '/privacy'
@@ -286,6 +298,7 @@ export interface RootRouteChildren {
   EnrolRoute: typeof EnrolRoute
   ExperienceRoute: typeof ExperienceRoute
   FaqRoute: typeof FaqRoute
+  KitsRoute: typeof KitsRoute
   PaymentCompleteRoute: typeof PaymentCompleteRoute
   PcbworkshopRoute: typeof PcbworkshopRoute
   PrivacyRoute: typeof PrivacyRoute
@@ -362,6 +375,13 @@ declare module '@tanstack/react-router' {
       path: '/faq'
       fullPath: '/faq'
       preLoaderRoute: typeof FaqRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/kits': {
+      id: '/kits'
+      path: '/kits'
+      fullPath: '/kits'
+      preLoaderRoute: typeof KitsRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/payment-complete': {
@@ -472,6 +492,7 @@ const rootRouteChildren: RootRouteChildren = {
   EnrolRoute: EnrolRoute,
   ExperienceRoute: ExperienceRoute,
   FaqRoute: FaqRoute,
+  KitsRoute: KitsRoute,
   PaymentCompleteRoute: PaymentCompleteRoute,
   PcbworkshopRoute: PcbworkshopRoute,
   PrivacyRoute: PrivacyRoute,

@@ -24,6 +24,7 @@ export function MediaCarousel({ label, slides, slideClassName = "", autoPlay = t
   const [api, setApi] = useState<CarouselApi>();
   const [current, setCurrent] = useState(0);
   const [playing, setPlaying] = useState(false);
+  const [held, setHeld] = useState(false);
 
   useEffect(() => {
     if (!api) return;
@@ -47,16 +48,19 @@ export function MediaCarousel({ label, slides, slideClassName = "", autoPlay = t
   }, [autoPlay, slides.length]);
 
   useEffect(() => {
-    if (!playing || !api) return;
-    const timer = window.setInterval(() => api.scrollNext(), rotationSeconds * 1000);
+    if (!playing || held || !api) return;
+    // A hidden tab keeps its place; rotation carries on when the visitor returns.
+    const timer = window.setInterval(() => { if (!document.hidden) api.scrollNext(); }, rotationSeconds * 1000);
     return () => window.clearInterval(timer);
-  }, [api, playing, rotationSeconds]);
+  }, [api, playing, held, rotationSeconds]);
 
   if (slides.length === 0) return null;
 
   return (
     <div
       className="media-carousel"
+      onMouseEnter={() => setHeld(true)}
+      onMouseLeave={() => setHeld(false)}
       onPlayCapture={() => setPlaying(false)}
       onPointerDown={(event) => {
         if (event.target instanceof Element && event.target.closest("button")) return;

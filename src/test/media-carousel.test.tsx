@@ -65,6 +65,18 @@ describe("photo rotation timing", () => {
     expect(api.scrollNext).toHaveBeenCalledTimes(1);
   });
 
+  it("holds while the mouse is over it and carries on afterwards", () => {
+    vi.useFakeTimers();
+    const { container } = render(<MediaCarousel label="Photos" slides={["A", "B"]} secondsPerPicture={2} />);
+    const carousel = container.querySelector(".media-carousel")!;
+    fireEvent.mouseEnter(carousel);
+    act(() => { vi.advanceTimersByTime(6000); });
+    expect(api.scrollNext).not.toHaveBeenCalled();
+    fireEvent.mouseLeave(carousel);
+    act(() => { vi.advanceTimersByTime(2000); });
+    expect(api.scrollNext).toHaveBeenCalledTimes(1);
+  });
+
   it("does not start automatically when reduced motion is requested", () => {
     vi.useFakeTimers();
     const original = window.matchMedia;

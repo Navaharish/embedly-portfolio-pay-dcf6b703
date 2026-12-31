@@ -82,7 +82,7 @@ export const template = {
   displayName: "Payment confirmation",
   previewData: {
     fullName: "Aarav",
-    plan: "Basic Plan",
+    plan: "Embeddly 2.0 Workshop",
     location: "Salem",
     withKit: false,
     amountInr: 3800,

@@ -5,7 +5,7 @@ export const KIT_FEE = 3000;
 
 export const PLANS = {
   basic: {
-    name: "Basic Plan",
+    name: "Embeddly 2.0 Workshop",
     price: 3800,
     duration: "1 Week",
     includes: [

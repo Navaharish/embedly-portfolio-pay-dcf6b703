@@ -19,7 +19,7 @@ describe("student kit contents", () => {
 });
 
 describe("chatbot kit answers", () => {
-  it("does not advertise kit purchases in standard enrolment", () => {
-    expect(answerFor("What's in the kit?").text).toContain("no longer offers a personal-kit purchase");
+  it("says kits are sold separately from the workshop", () => {
+    expect(answerFor("What's in the kit?").text).toContain("sold separately under Embedded Kits");
   });
 });

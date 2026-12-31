@@ -12,7 +12,7 @@ export const Route = createFileRoute("/program")({
 });
 
 const details = [
-  [Clock, "Duration", "1 week (Basic Plan)"],
+  [Clock, "Duration", "1 week"],
   [CalendarDays, "Start date", START_DATE],
   [Hand, "Mode", "Offline, hands-on learning"],
   [MapPin, "Venue", "Sai Foundation, Sona College of Technology, Salem"],

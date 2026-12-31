@@ -27,7 +27,7 @@ function Terms() {
 
       <LegalSection title="3. The program">
         <ul>
-          <li><strong>Program:</strong> {WORKSHOP_NAME} — {PLANS.basic.name}, {PLANS.basic.duration.toLowerCase()}, offline.</li>
+          <li><strong>Program:</strong> {PLANS.basic.name}, {PLANS.basic.duration.toLowerCase()}, offline.</li>
           <li><strong>Venue:</strong> {LOCATIONS.salem.address}.</li>
           <li><strong>Timing:</strong> {START_DATE}.</li>
         </ul>

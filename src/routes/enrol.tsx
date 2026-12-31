@@ -10,14 +10,14 @@ import { meta } from "@/lib/site";
 
 export const Route = createFileRoute("/enrol")({
   staticData: { sitemap: true },
-  head: () => meta("Enrol — Embeddly 2.0 Workshop", `Review Embeddly 2.0’s one-week Basic Plan in Salem for ₹3,800, running ${START_DATE}, and enter your details.`),
+  head: () => meta("Enrol — Embeddly 2.0 Workshop", `Review Embeddly 2.0’s one-week workshop in Salem for ₹3,800, running ${START_DATE}, and enter your details.`),
   component: Enrol,
 });
 
 function Enrol() {
   return (
     <>
-      <PageHero eyebrow={`Enrolment · ${START_DATE}`} title={`${WORKSHOP_NAME} — your one-week workshop.`}>Review your Basic Plan and Salem venue, enter your details and check the total before you pay.<div className="mt-6"><Button onClick={() => document.getElementById("enrol-registration")?.scrollIntoView({ behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth" })}>Enrol Now</Button></div></PageHero>
+      <PageHero eyebrow={`Enrolment · ${START_DATE}`} title={`${WORKSHOP_NAME} — your one-week workshop.`}>Review the workshop and Salem venue, enter your details and check the total before you pay.<div className="mt-6"><Button onClick={() => document.getElementById("enrol-registration")?.scrollIntoView({ behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth" })}>Enrol Now</Button></div></PageHero>
       <ProgramInformation />
       <LearningOutcomes />
       <Section><TrainerProfile /></Section>

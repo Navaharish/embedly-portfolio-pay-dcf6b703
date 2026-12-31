@@ -13,6 +13,7 @@ export function photoFrameStyle(photo: GalleryPhoto): CSSProperties {
   return { objectFit: photo.fit ?? 'contain', objectPosition: `${photo.x ?? 50}% ${photo.y ?? 50}%`, padding: `${photo.padding ?? 0}px` };
 }
 import { MediaCarousel } from '@/components/media-carousel';
+import { useFirstVisibleVideoAutoplay } from '@/components/video-autoplay';
 
 export function PhotoGallery({ photos, label, priority = false, autoPlay = true, secondsPerPicture, slideClassName = "sm:basis-1/2 lg:basis-1/3", imageClassName = "aspect-[4/3]" }: { photos: GalleryPhoto[]; label: string; priority?: boolean; autoPlay?: boolean; secondsPerPicture?: number; slideClassName?: string; imageClassName?: string }) {
   const { photoCarouselSeconds } = useSiteContent();
@@ -55,6 +56,8 @@ export function PhotoGallery({ photos, label, priority = false, autoPlay = true,
 
 export function CohortVoices() {
   const { videos } = useSiteContent();
+  const carousel = useRef<HTMLDivElement>(null);
+  useFirstVisibleVideoAutoplay(carousel, videos.map(video => video.url).join('|'));
   if (videos.length === 0) return null;
   const slides = videos.map(video => <figure key={video.id} className="overflow-hidden rounded-xl border border-border bg-card">
     <video controls playsInline preload="none" {...(video.poster ? { poster: video.poster } : {})} aria-label={video.title} className="aspect-[9/16] w-full bg-muted object-contain">
@@ -66,7 +69,7 @@ export function CohortVoices() {
     <p className="eyebrow">Student feedback</p>
     <h2 id="cohort-voices-title" className="mt-5 text-3xl md:text-5xl">Voices of Cohort 1</h2>
     <p className="mt-5 max-w-xl text-muted-foreground">Hear the experience directly from the students who took part.</p>
-    <div className="mt-10"><MediaCarousel label="Student feedback videos" slides={slides} slideClassName="sm:basis-1/2" /></div>
+    <div className="mt-10" ref={carousel}><MediaCarousel label="Student feedback videos" slides={slides} slideClassName="sm:basis-1/2" /></div>
     <div className="mt-8"><Button asChild><Link to="/enrol" hash="enrol-registration">Enrol Now <ArrowUpRight /></Link></Button></div>
   </section>;
 }

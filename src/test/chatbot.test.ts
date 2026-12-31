@@ -2,13 +2,16 @@ import { describe, expect, it } from "vitest";
 import { answerFor } from "@/lib/chatbot";
 
 describe("website chatbot answers", () => {
-  it("quotes the single Basic Plan with no promotional discounts", () => {
+  it("quotes the single workshop with no promotional discounts", () => {
     expect(answerFor("What is the price?").text).toContain("₹3,800");
     expect(answerFor("What is the discount?").text).toContain("No promotional discounts are available");
   });
 
-  it("does not offer kit purchases", () => {
-    expect(answerFor("Is the kit compulsory?").text).toContain("no longer offers a personal-kit purchase");
+  it("keeps kits separate from enrolment", () => {
+    const answer = answerFor("Is the kit compulsory?");
+    expect(answer.text).toContain("does not include a kit to take home");
+    expect(answer.text).toContain("never added to your enrolment");
+    expect(answer.action?.to).toBe("/kits");
   });
 
   it("gives the confirmed course start date", () => {
