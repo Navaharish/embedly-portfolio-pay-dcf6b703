@@ -19,8 +19,8 @@ export const KIT_PRODUCTS: readonly KitProduct[] = [
   {
     id: "basic-embedded-electronics-kit",
     name: "Basic Embedded Electronics Kit",
-    description: "An electronics kit to own and practise with at home. The full contents and price will be published here.",
-    priceInr: null,
+    description: "An electronics kit to own and practise with at home. The full contents will be published here.",
+    priceInr: 3500,
     image: null,
     contents: [],
     purchaseUrl: null,
