@@ -2,6 +2,7 @@ import { useState } from "react";
 import { createFileRoute, useNavigate, useRouter, type ErrorComponentProps } from "@tanstack/react-router";
 import { useQueryClient } from "@tanstack/react-query";
 import { AdminEditor, type UploadedMedia } from "@/components/admin-editor";
+import { AdminPayments } from "@/components/admin-payments";
 import { ThemeToggle } from "@/components/site-motion";
 import { Button } from "@/components/ui/button";
 import { supabase } from "@/integrations/supabase/client";
@@ -78,6 +79,7 @@ function AdminPage() {
   const navigate = useNavigate();
   const queryClient = useQueryClient();
   const [signingOut, setSigningOut] = useState(false);
+  const [view, setView] = useState<"content" | "payments">("content");
 
   async function signOut() {
     setSigningOut(true);
@@ -141,6 +143,12 @@ function AdminPage() {
         </div>
       </header>
       {state.authorised ? (
+        <>
+        <nav aria-label="Admin sections" className="mx-auto flex max-w-6xl gap-3 px-5 pt-6">
+          <Button variant={view === "content" ? "default" : "outline"} aria-pressed={view === "content"} onClick={() => setView("content")}>Website content</Button>
+          <Button variant={view === "payments" ? "default" : "outline"} aria-pressed={view === "payments"} onClick={() => setView("payments")}>Payments</Button>
+        </nav>
+        <div hidden={view !== "content"}>
         <AdminEditor
           previewMedia={previewMedia}
           initial={state.draft ?? state.published ?? defaultSiteContent}
@@ -153,6 +161,9 @@ function AdminPage() {
           onPublish={publish}
           onDiscardDraft={discardDraft}
         />
+        </div>
+        {view === "payments" && <AdminPayments />}
+        </>
       ) : (
         <div className="mx-auto max-w-md px-5 py-24 text-center">
           <h1 className="text-2xl">This account cannot manage content</h1>

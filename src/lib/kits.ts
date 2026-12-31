@@ -23,7 +23,7 @@ export const KIT_PRODUCTS: readonly KitProduct[] = [
     id: "basic-embedded-electronics-kit",
     name: "Basic Embedded Electronics Kit",
     description: "An electronics kit to own, build with and practise with at home — from development boards and sensors to soldering tools and safety essentials.",
-    priceInr: 3500,
+    priceInr: 3450,
     image: { url: kitShowcase.url, alt: "Embeddly Basic Embedded Electronics Kit showcase with development boards, sensors and electronic components" },
     video: {
       url: "https://res.cloudinary.com/hjzxpuhr/video/upload/v1798688401/Get_30_Electronics_Components_with_Your_EMBEDDLY_Course_Dont_just_learn_electronics._Get_th.mp4",
@@ -43,7 +43,8 @@ export const KIT_PRODUCTS: readonly KitProduct[] = [
       "PCB Drilling Machines (2)", "PCB Chemicals & Distilled Water", "PCB Storage Boxes & Kit Boxes",
       "Teaching Board", "Photo Sheets", "Junction Boxes (2)", "Cutters (2)", "24 AWG Solid-Core Wires (2 sets)",
     ],
-    purchaseUrl: null,
+    // Hosted page verified 31 December 2026: Live Mode, INR 345000 paise.
+    purchaseUrl: "https://rzp.io/rzp/HXVjytU",
   },
 ];
 

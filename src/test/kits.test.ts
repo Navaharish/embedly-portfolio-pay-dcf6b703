@@ -3,8 +3,11 @@ import { KIT_PRODUCTS } from "@/lib/kits";
 import { PAYMENT_LINKS, totalFor } from "@/lib/plans";
 
 describe("Embedded Kits stay separate from the workshop", () => {
-  it("prices the Basic Embedded Electronics Kit at ₹3,500", () => {
-    expect(KIT_PRODUCTS.find(kit => kit.id === "basic-embedded-electronics-kit")?.priceInr).toBe(3500);
+  it("prices the Basic Embedded Electronics Kit at ₹3,450", () => {
+    expect(KIT_PRODUCTS.find(kit => kit.id === "basic-embedded-electronics-kit")?.priceInr).toBe(3450);
+  });
+  it("uses the separate owner-supplied kit checkout", () => {
+    expect(KIT_PRODUCTS.find(kit => kit.id === "basic-embedded-electronics-kit")?.purchaseUrl).toBe("https://rzp.io/rzp/HXVjytU");
   });
   it("never sends a kit buyer to a workshop payment page", () => {
     const workshopLinks: string[] = Object.values(PAYMENT_LINKS);
