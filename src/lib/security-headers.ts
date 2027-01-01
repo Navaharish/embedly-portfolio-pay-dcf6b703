@@ -29,19 +29,26 @@ export function withSecurityHeaders(response: Response, request: Request) {
   const isLocal = url.hostname === "localhost" || url.hostname === "127.0.0.1";
   const isPublicHttps = url.protocol === "https:" && !isLocal && !isPreviewHostname(url.hostname);
 
-  response.headers.set("X-Content-Type-Options", "nosniff");
-  response.headers.set("Referrer-Policy", "strict-origin-when-cross-origin");
-  response.headers.set("Permissions-Policy", "camera=(), microphone=(), geolocation=(), payment=()");
-  response.headers.set("Content-Security-Policy-Report-Only", REPORT_ONLY_CSP);
+  // Fetched and redirect responses can have immutable headers, so copy before modifying.
+  const securedResponse = new Response(response.body, {
+    status: response.status,
+    statusText: response.statusText,
+    headers: response.headers,
+  });
+
+  securedResponse.headers.set("X-Content-Type-Options", "nosniff");
+  securedResponse.headers.set("Referrer-Policy", "strict-origin-when-cross-origin");
+  securedResponse.headers.set("Permissions-Policy", "camera=(), microphone=(), geolocation=(), payment=()");
+  securedResponse.headers.set("Content-Security-Policy-Report-Only", REPORT_ONLY_CSP);
 
   if (isPublicHttps) {
-    response.headers.set("X-Frame-Options", "DENY");
-    response.headers.set("Strict-Transport-Security", "max-age=63072000; includeSubDomains");
+    securedResponse.headers.set("X-Frame-Options", "DENY");
+    securedResponse.headers.set("Strict-Transport-Security", "max-age=63072000; includeSubDomains");
   } else {
     // The Lovable editor must be able to frame recognised preview hosts.
-    response.headers.delete("X-Frame-Options");
-    response.headers.delete("Strict-Transport-Security");
+    securedResponse.headers.delete("X-Frame-Options");
+    securedResponse.headers.delete("Strict-Transport-Security");
   }
 
-  return response;
+  return securedResponse;
 }
